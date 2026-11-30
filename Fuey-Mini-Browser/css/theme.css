@@ -5,13 +5,14 @@
 --r-sm:8px;--r-md:12px;--r-lg:16px;--r-pill:999px;
 --font-scale:1;--btn-scale:1;
 --home-bg-image:none;
---glass-bg:rgba(255,255,255,.78);
---glass-strong:rgba(255,255,255,.97);
+--home-bg-size:cover;
+--glass-bg:rgba(255,255,255,.6);
+--glass-strong:rgba(255,255,255,.88);
 --glass-border:rgba(255,255,255,.55);
 --glass-blur:blur(24px) saturate(170%);
 }
 @supports (background:color-mix(in srgb,#fff 70%,transparent)){
-:root{--glass-bg:color-mix(in srgb,var(--bg-elev) 78%,transparent);--glass-strong:color-mix(in srgb,var(--bg) 97%,transparent);--glass-border:color-mix(in srgb,var(--text) 14%,transparent)}
+:root{--glass-bg:color-mix(in srgb,var(--bg-elev) 62%,transparent);--glass-strong:color-mix(in srgb,var(--bg) 88%,transparent);--glass-border:color-mix(in srgb,var(--text) 14%,transparent)}
 }
 [data-theme="light"]{color-scheme:light;
 --bg:#ffffff;--bg-elev:#f5f6f8;--bg-hover:#ecedf0;--bg-active:#e0e2e6;

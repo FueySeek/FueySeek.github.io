@@ -112,7 +112,7 @@
             ar: "قيد الإنشاء . . ."
         };
         let currentLang = localStorage.getItem("fuey-lang") || "en";
-        let gameVersion = "v26.11.28.0";
+        let gameVersion = "v26.11.30.0";
         let gameRunning = false;
         let gameInstance = null;
         window.startDinoGame=startDinoGame;
@@ -145,15 +145,17 @@
             if (payload.theme) {
                 document.documentElement.setAttribute("data-theme", payload.theme);
                 document.documentElement.style.colorScheme = payload.theme;
+                try { localStorage.setItem("fuey-theme", payload.theme); } catch (e) {}
             }
             if (payload.handed) document.documentElement.setAttribute("data-handed", payload.handed);
             if (payload.version) {
                 gameVersion = payload.version;
                 if (gameInstance && gameInstance.updateVersion) gameInstance.updateVersion(payload.version);
             }
-            if (payload.lang && payload.lang !== currentLang) {
+            if (payload.lang) {
                 currentLang = payload.lang;
-                localStorage.setItem("fuey-lang", currentLang);
+                document.documentElement.lang = currentLang;
+                try { localStorage.setItem("fuey-lang", currentLang); } catch (e) {}
                 applyNotesLang();
                 if (gameInstance && gameInstance.updateLang) gameInstance.updateLang(currentLang);
                 reportHeight();

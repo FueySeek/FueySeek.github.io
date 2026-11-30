@@ -3,7 +3,7 @@
 ![Static](https://img.shields.io/badge/static-HTML%20%2F%20CSS%20%2F%20JS-1a73e8)
 ![Languages](https://img.shields.io/badge/languages-13-34c759)
 ![No backend](https://img.shields.io/badge/backend-none-8b5cf6)
-![License](https://img.shields.io/badge/license-TBD-d93025)
+![License](https://img.shields.io/badge/license-AGPL--3.0-1a73e8)
 
 A local-first, static, mobile-friendly browser front end.  
 一个本地优先、纯静态、面向移动端的浏览器前端。
@@ -71,7 +71,7 @@ assets/                 图标等静态资源
 
 ### 许可证
 
-仓库目前没有 `LICENSE` 文件。开源前请补充明确的许可证（例如 MIT、Apache-2.0 或自定义许可证），并确认字体、图片、游戏素材的再分发许可。
+本项目使用 **GNU Affero General Public License v3.0（AGPL-3.0）**，完整协议见根目录 [LICENSE](LICENSE)。分发、修改和通过网络提供服务时，请遵守 AGPL-3.0 的源码开放要求，并确认字体、图片、游戏素材的再分发许可。
 
 ---
 
@@ -84,7 +84,7 @@ Fuey Mini Browser 是一個純靜態、本地優先的瀏覽器前端，提供�
 - 語言：支援 13 種介面語言
 - 外掛：內建外掛與 ZIP 匯入
 - 遊戲：離線小恐龍，主題、語言、版本與主介面同步
-- 授權：目前未加入 `LICENSE`，開源前請補上
+- 授權：AGPL-3.0，詳見 `LICENSE`
 
 完整 API 與已知問題請見下方 [Public API](#public-api--公开-api) 與 [Known Issues](#known-issues--已知问题)。
 
@@ -98,7 +98,7 @@ Fuey Mini Browser 者，純靜態、本地優先之旅遊器前端也。具分�
 - 數據：常時用 `localStorage`，無痕用 `sessionStorage`
 - 語：十三種
 - 戲：離線小恐龍，主題、語、版本與主界面相通
-- 授權：今無 `LICENSE`，開源前當補
+- 授權：AGPL-3.0，詳見 `LICENSE`
 
 API 與已知之弊，見下 [Public API](#public-api--公开-api)、[Known Issues](#known-issues--已知问题)。
 
@@ -133,7 +133,7 @@ Deploy to GitHub Pages, Cloudflare Pages, Nginx or any static host. Opening `ind
 
 ### License
 
-No `LICENSE` file is present yet. Add one before publishing. Check the licenses of bundled fonts, images and game assets.
+This project is licensed under **AGPL-3.0**. See [LICENSE](LICENSE). Check the licenses of bundled fonts, images and game assets.
 
 ---
 
@@ -145,7 +145,7 @@ Fuey Mini Browser は静的配信できるローカル優先のブラウザフ�
 - データ：通常は `localStorage`、シークレットは `sessionStorage`
 - 言語：13 言語
 - ゲーム：テーマ・言語・バージョンを同期
-- ライセンス：`LICENSE` 未追加。公開前に追加してください
+- ライセンス：AGPL-3.0（`LICENSE` 参照）
 
 API と既知の問題は下の [Public API](#public-api--公开-api) と [Known Issues](#known-issues--已知问题) を参照してください。
 
@@ -159,7 +159,7 @@ Fuey Mini Browser는 정적 호스팅이 가능한 로컬 우선 브라우저 �
 - 데이터: 일반 모드는 `localStorage`, 시크릿 모드는 `sessionStorage`
 - 언어: 13개
 - 게임: 테마·언어·버전 동기화
-- 라이선스: `LICENSE` 없음. 공개 전 추가 필요
+- 라이선스: AGPL-3.0 (`LICENSE` 참조)
 
 API와 알려진 문제는 아래 [Public API](#public-api--公开-api), [Known Issues](#known-issues--已知问题)를 참고하세요.
 
@@ -173,7 +173,7 @@ Fuey Mini Browser est une interface de navigateur statique et locale-first : ong
 - Données : `localStorage` en normal, `sessionStorage` en navigation privée
 - Langues : 13
 - Jeu : thème, langue et version synchronisés
-- Licence : aucun `LICENSE` pour l’instant
+- Licence : AGPL-3.0 (voir `LICENSE`)
 
 Voir [Public API](#public-api--公开-api) et [Known Issues](#known-issues--已知问题).
 
@@ -187,7 +187,7 @@ Fuey Mini Browser ist ein statisches, lokal orientiertes Browser-Frontend mit Ta
 - Daten: normal `localStorage`, Inkognito `sessionStorage`
 - Sprachen: 13
 - Spiel: Theme, Sprache und Version synchron
-- Lizenz: noch keine `LICENSE`-Datei
+- Lizenz: AGPL-3.0 (siehe `LICENSE`)
 
 Siehe [Public API](#public-api--公开-api) und [Known Issues](#known-issues--已知问题).
 
@@ -201,7 +201,7 @@ Fuey Mini Browser es un frontend de navegador estático y local-first con pesta�
 - Datos: `localStorage` normal, `sessionStorage` en incógnito
 - Idiomas: 13
 - Juego: tema, idioma y versión sincronizados
-- Licencia: falta `LICENSE`
+- Licencia: AGPL-3.0 (ver `LICENSE`)
 
 Consulta [Public API](#public-api--公开-api) y [Known Issues](#known-issues--已知问题).
 
@@ -215,7 +215,7 @@ Fuey Mini Browser — статический локальный браузерн
 - Данные: `localStorage` обычно, `sessionStorage` в инкогнито
 - Языки: 13
 - Игра: синхронизация темы, языка и версии
-- Лицензия: `LICENSE` пока нет
+- Лицензия: AGPL-3.0 (см. `LICENSE`)
 
 См. [Public API](#public-api--公开-api) и [Known Issues](#known-issues--已知问题).
 
@@ -229,7 +229,7 @@ Fuey Mini Browser é um frontend de navegador estático e local-first com abas, 
 - Dados: `localStorage` normal, `sessionStorage` anônimo
 - Idiomas: 13
 - Jogo: tema, idioma e versão sincronizados
-- Licença: falta `LICENSE`
+- Licença: AGPL-3.0 (ver `LICENSE`)
 
 Veja [Public API](#public-api--公开-api) e [Known Issues](#known-issues--已知问题).
 
@@ -243,7 +243,7 @@ Fuey Mini Browser è un frontend browser statico e local-first con schede, ricer
 - Dati: `localStorage` normale, `sessionStorage` in incognito
 - Lingue: 13
 - Gioco: tema, lingua e versione sincronizzati
-- Licenza: manca `LICENSE`
+- Licenza: AGPL-3.0 (vedi `LICENSE`)
 
 Vedi [Public API](#public-api--公开-api) e [Known Issues](#known-issues--已知问题).
 
@@ -257,7 +257,7 @@ Fuey Mini Browser واجهة متصفح ثابتة تعمل محلياً، وت�
 - البيانات: `localStorage` عادةً، و`sessionStorage` في التصفح المتخفي
 - اللغات: 13
 - اللعبة: تزامن السمة واللغة والإصدار
-- الترخيص: لا يوجد `LICENSE` بعد
+- الترخيص: AGPL-3.0 (انظر `LICENSE`)
 
 راجع [Public API](#public-api--公开-api) و[Known Issues](#known-issues--已知问题).
 
@@ -481,7 +481,7 @@ my-plugin.zip
 
 ```js
 window.FUEY_UPDATE = {
-  version: "v26.11.28.0",
+  version: "v26.11.30.0",
   url: "https://github.com/FueySeek/Fuey-Mini-Browser"
 };
 ```
@@ -504,7 +504,7 @@ iframe.contentWindow.postMessage({
   theme: 'dark',        // 'light' | 'dark'
   handed: 'right',      // 'left' | 'right'
   lang: 'en',           // game language code
-  version: 'v26.11.28.0'
+  version: 'v26.11.30.0'
 }, '*');
 ```
 
@@ -597,4 +597,4 @@ Custom themes may also set `--home-bg-image` to a data URL. Built-in theme IDs: 
 
 ## License / 许可证
 
-No `LICENSE` file is currently included. Add a license before publishing, and verify the redistribution terms of bundled fonts, provider logos, wallpapers and game assets.
+This project is licensed under **AGPL-3.0**; see [LICENSE](LICENSE). Verify the redistribution terms of bundled fonts, provider logos, wallpapers and game assets.

@@ -132,6 +132,24 @@
     Object.keys(EXTRA14).forEach(function(l){D[l]=Object.assign({},D[l],EXTRA14[l])});
     var EXTRA15={'en-US':{download:'Download',browseFiles:'Browse files'},'zh-CN':{download:'下载',browseFiles:'浏览文件'},'zh-TW':{download:'下載',browseFiles:'瀏覽檔案'},'ja-JP':{download:'ダウンロード',browseFiles:'ファイルを見る'},'ko-KR':{download:'다운로드',browseFiles:'파일 보기'},'fr-FR':{download:'Télécharger',browseFiles:'Parcourir les fichiers'},'de-DE':{download:'Herunterladen',browseFiles:'Dateien ansehen'},'es-ES':{download:'Descargar',browseFiles:'Ver archivos'},'ru-RU':{download:'Скачать',browseFiles:'Просмотр файлов'},'pt-BR':{download:'Baixar',browseFiles:'Ver arquivos'},'it-IT':{download:'Scarica',browseFiles:'Sfoglia file'},'ar-SA':{download:'تنزيل',browseFiles:'تصفح الملفات'},'lzh':{download:'下載',browseFiles:'覽卷'}};
     Object.keys(EXTRA15).forEach(function(l){D[l]=Object.assign({},D[l],EXTRA15[l])});
+    var EXTRA16={'en-US':{textColor:'Text color',bgCustom:'Custom',bgUploadHint:'Choose an image to use as the home background.'},'zh-CN':{textColor:'文字颜色',bgCustom:'自定义',bgUploadHint:'选择一张图片作为主页背景。'},'zh-TW':{textColor:'文字顏色',bgCustom:'自訂',bgUploadHint:'選擇一張圖片作為首頁背景。'},'ja-JP':{textColor:'文字色',bgCustom:'カスタム',bgUploadHint:'ホーム背景に使う画像を選択してください。'},'ko-KR':{textColor:'글자 색',bgCustom:'사용자 지정',bgUploadHint:'홈 배경으로 사용할 이미지를 선택하세요.'},'fr-FR':{textColor:'Couleur du texte',bgCustom:'Personnalisé',bgUploadHint:'Choisissez une image pour le fond d’accueil.'},'de-DE':{textColor:'Textfarbe',bgCustom:'Benutzerdefiniert',bgUploadHint:'Wählen Sie ein Bild als Startseitenhintergrund.'},'es-ES':{textColor:'Color del texto',bgCustom:'Personalizado',bgUploadHint:'Elige una imagen para el fondo de inicio.'},'ru-RU':{textColor:'Цвет текста',bgCustom:'Свой фон',bgUploadHint:'Выберите изображение для фона главной.'},'pt-BR':{textColor:'Cor do texto',bgCustom:'Personalizado',bgUploadHint:'Escolha uma imagem para o fundo inicial.'},'it-IT':{textColor:'Colore testo',bgCustom:'Personalizzato',bgUploadHint:'Scegli un’immagine per lo sfondo home.'},'ar-SA':{textColor:'لون النص',bgCustom:'مخصص',bgUploadHint:'اختر صورة لخلفية الصفحة الرئيسية.'},'lzh':{textColor:'字色',bgCustom:'自訂',bgUploadHint:'擇一圖以為首頁之底。'}};
+    Object.keys(EXTRA16).forEach(function(l){D[l]=Object.assign({},D[l],EXTRA16[l])});
+    var EXTRA17={'en-US':{pluginImported:'Plugin imported',pluginFail:'Plugin failed to start',pluginSettings:'Plugin settings',previewCode:'Preview',aiActionDone:'Browser action executed'},'zh-CN':{pluginImported:'插件导入成功',pluginFail:'插件启动失败',pluginSettings:'插件设置',previewCode:'预览',aiActionDone:'浏览器操作已执行'},'zh-TW':{pluginImported:'外掛匯入成功',pluginFail:'外掛啟動失敗',pluginSettings:'外掛設定',previewCode:'預覽',aiActionDone:'瀏覽器操作已執行'},'ja-JP':{pluginImported:'プラグインをインポートしました',pluginFail:'プラグインの起動に失敗しました',pluginSettings:'プラグイン設定',previewCode:'プレビュー',aiActionDone:'ブラウザ操作を実行しました'},'ko-KR':{pluginImported:'플러그인을 가져왔습니다',pluginFail:'플러그인 시작 실패',pluginSettings:'플러그인 설정',previewCode:'미리보기',aiActionDone:'브라우저 작업을 실행했습니다'},'fr-FR':{pluginImported:'Plugin importé',pluginFail:'Échec du démarrage du plugin',pluginSettings:'Réglages du plugin',previewCode:'Aperçu',aiActionDone:'Action navigateur exécutée'},'de-DE':{pluginImported:'Plugin importiert',pluginFail:'Plugin konnte nicht starten',pluginSettings:'Plugin-Einstellungen',previewCode:'Vorschau',aiActionDone:'Browser-Aktion ausgeführt'},'es-ES':{pluginImported:'Plugin importado',pluginFail:'No se pudo iniciar el plugin',pluginSettings:'Ajustes del plugin',previewCode:'Vista previa',aiActionDone:'Acción del navegador ejecutada'},'ru-RU':{pluginImported:'Плагин импортирован',pluginFail:'Не удалось запустить плагин',pluginSettings:'Настройки плагина',previewCode:'Предпросмотр',aiActionDone:'Действие браузера выполнено'},'pt-BR':{pluginImported:'Plugin importado',pluginFail:'Falha ao iniciar o plugin',pluginSettings:'Configurações do plugin',previewCode:'Prévia',aiActionDone:'Ação do navegador executada'},'it-IT':{pluginImported:'Plugin importato',pluginFail:'Avvio plugin non riuscito',pluginSettings:'Impostazioni plugin',previewCode:'Anteprima',aiActionDone:'Azione browser eseguita'},'ar-SA':{pluginImported:'تم استيراد الإضافة',pluginFail:'تعذر تشغيل الإضافة',pluginSettings:'إعدادات الإضافة',previewCode:'معاينة',aiActionDone:'تم تنفيذ إجراء المتصفح'},'lzh':{pluginImported:'插件已入',pluginFail:'插件啟動不成',pluginSettings:'插件之設',previewCode:'覽',aiActionDone:'已行'}};
+    Object.keys(EXTRA17).forEach(function(l){D[l]=Object.assign({},D[l],EXTRA17[l])});
+    var EXTRA18={'en-US':{compatMode:'Compatibility mode'},'zh-CN':{compatMode:'兼容模式'},'zh-TW':{compatMode:'相容模式'},'ja-JP':{compatMode:'互換モード'},'ko-KR':{compatMode:'호환 모드'},'fr-FR':{compatMode:'Mode compatibilité'},'de-DE':{compatMode:'Kompatibilitätsmodus'},'es-ES':{compatMode:'Modo compatibilidad'},'ru-RU':{compatMode:'Режим совместимости'},'pt-BR':{compatMode:'Modo compatibilidade'},'it-IT':{compatMode:'Modalità compatibilità'},'ar-SA':{compatMode:'وضع التوافق'},'lzh':{compatMode:'兼容'}};
+    Object.keys(EXTRA18).forEach(function(l){D[l]=Object.assign({},D[l],EXTRA18[l])});
+    var EXTRA19={'en-US':{deleteConfirm:'Delete this item? This cannot be undone.',deleted:'Deleted',deleteBackgroundConfirm:'Delete this custom background?'},'zh-CN':{deleteConfirm:'确认删除此项？此操作无法撤销。',deleted:'已删除',deleteBackgroundConfirm:'确认删除这张自定义背景？'},'zh-TW':{deleteConfirm:'確認刪除此項？此操作無法復原。',deleted:'已刪除',deleteBackgroundConfirm:'確認刪除這張自訂背景？'},'ja-JP':{deleteConfirm:'この項目を削除しますか？元に戻せません。',deleted:'削除しました',deleteBackgroundConfirm:'このカスタム背景を削除しますか？'},'ko-KR':{deleteConfirm:'이 항목을 삭제할까요? 되돌릴 수 없습니다.',deleted:'삭제됨',deleteBackgroundConfirm:'이 사용자 지정 배경을 삭제할까요?'},'fr-FR':{deleteConfirm:'Supprimer cet élément ? Action irréversible.',deleted:'Supprimé',deleteBackgroundConfirm:'Supprimer ce fond personnalisé ?'},'de-DE':{deleteConfirm:'Dieses Element löschen? Nicht rückgängig machbar.',deleted:'Gelöscht',deleteBackgroundConfirm:'Diesen benutzerdefinierten Hintergrund löschen?'},'es-ES':{deleteConfirm:'¿Eliminar este elemento? No se puede deshacer.',deleted:'Eliminado',deleteBackgroundConfirm:'¿Eliminar este fondo personalizado?'},'ru-RU':{deleteConfirm:'Удалить этот элемент? Это необратимо.',deleted:'Удалено',deleteBackgroundConfirm:'Удалить этот пользовательский фон?'},'pt-BR':{deleteConfirm:'Excluir este item? Não pode ser desfeito.',deleted:'Excluído',deleteBackgroundConfirm:'Excluir este fundo personalizado?'},'it-IT':{deleteConfirm:'Eliminare questo elemento? Irreversibile.',deleted:'Eliminato',deleteBackgroundConfirm:'Eliminare questo sfondo personalizzato?'},'ar-SA':{deleteConfirm:'حذف هذا العنصر؟ لا يمكن التراجع.',deleted:'تم الحذف',deleteBackgroundConfirm:'حذف هذه الخلفية المخصصة؟'},'lzh':{deleteConfirm:'欲除此項乎？不可復也。',deleted:'已除',deleteBackgroundConfirm:'欲除此自訂之底乎？'}};
+    Object.keys(EXTRA19).forEach(function(l){D[l]=Object.assign({},D[l],EXTRA19[l])});
+    var EXTRA22={'en-US':{dragImageHint:'Drag the preview to reposition'},'zh-CN':{dragImageHint:'拖动预览可调整位置'},'zh-TW':{dragImageHint:'拖動預覽可調整位置'},'ja-JP':{dragImageHint:'プレビューをドラッグして位置調整'},'ko-KR':{dragImageHint:'미리보기를 드래그해 위치 조정'},'fr-FR':{dragImageHint:'Faites glisser l’aperçu pour repositionner'},'de-DE':{dragImageHint:'Vorschau ziehen, um zu positionieren'},'es-ES':{dragImageHint:'Arrastra la vista previa para recolocar'},'ru-RU':{dragImageHint:'Перетащите для изменения положения'},'pt-BR':{dragImageHint:'Arraste a prévia para reposicionar'},'it-IT':{dragImageHint:'Trascina l’anteprima per riposizionare'},'ar-SA':{dragImageHint:'اسحب المعاينة لتغيير الموضع'},'lzh':{dragImageHint:'拖覽以易其位'}};
+    Object.keys(EXTRA22).forEach(function(l){D[l]=Object.assign({},D[l],EXTRA22[l])});
+    var EXTRA23={'en-US':{voiceModel:'Voice model',voiceHint:'Speech playback uses the browser voice; provider and model are saved for compatible speech APIs.'},'zh-CN':{voiceModel:'语音模型',voiceHint:'朗读使用浏览器语音；厂商与模型会保存，供兼容的语音接口使用。'},'zh-TW':{voiceModel:'語音模型',voiceHint:'朗讀使用瀏覽器語音；廠商與模型會保存。'},'ja-JP':{voiceModel:'音声モデル',voiceHint:'読み上げはブラウザ音声を使用します。'},'ko-KR':{voiceModel:'음성 모델',voiceHint:'읽기는 브라우저 음성을 사용합니다.'},'fr-FR':{voiceModel:'Modèle vocal',voiceHint:'La lecture utilise la voix du navigateur.'},'de-DE':{voiceModel:'Sprachmodell',voiceHint:'Die Wiedergabe nutzt die Browser-Stimme.'},'es-ES':{voiceModel:'Modelo de voz',voiceHint:'La lectura usa la voz del navegador.'},'ru-RU':{voiceModel:'Голосовая модель',voiceHint:'Озвучивание использует голос браузера.'},'pt-BR':{voiceModel:'Modelo de voz',voiceHint:'A leitura usa a voz do navegador.'},'it-IT':{voiceModel:'Modello vocale',voiceHint:'La lettura usa la voce del browser.'},'ar-SA':{voiceModel:'نموذج الصوت',voiceHint:'تستخدم القراءة صوت المتصفح.'},'lzh':{voiceModel:'聲模',voiceHint:'讀用旅遊器之聲。'}};
+    Object.keys(EXTRA23).forEach(function(l){D[l]=Object.assign({},D[l],EXTRA23[l])});
+    var EXTRA24={'en-US':{bookmarkGroups:'Bookmark groups',defaultFolder:'Default bookmarks'},'zh-CN':{bookmarkGroups:'书签组',defaultFolder:'默认收藏夹'},'zh-TW':{bookmarkGroups:'書籤群組',defaultFolder:'預設收藏夾'},'ja-JP':{bookmarkGroups:'ブックマークグループ',defaultFolder:'既定のブックマーク'},'ko-KR':{bookmarkGroups:'북마크 그룹',defaultFolder:'기본 북마크'},'fr-FR':{bookmarkGroups:'Groupes de favoris',defaultFolder:'Favoris par défaut'},'de-DE':{bookmarkGroups:'Lesezeichen-Gruppen',defaultFolder:'Standard-Lesezeichen'},'es-ES':{bookmarkGroups:'Grupos de marcadores',defaultFolder:'Marcadores predeterminados'},'ru-RU':{bookmarkGroups:'Группы закладок',defaultFolder:'Закладки по умолчанию'},'pt-BR':{bookmarkGroups:'Grupos de favoritos',defaultFolder:'Favoritos padrão'},'it-IT':{bookmarkGroups:'Gruppi segnalibri',defaultFolder:'Segnalibri predefiniti'},'ar-SA':{bookmarkGroups:'مجموعات الإشارات',defaultFolder:'الإشارات الافتراضية'},'lzh':{bookmarkGroups:'書籤之組',defaultFolder:'常藏'}};
+    Object.keys(EXTRA24).forEach(function(l){D[l]=Object.assign({},D[l],EXTRA24[l])});
+    var EXTRA20={'en-US':{newChat:'New chat',chatHistory:'Chat history',noChatHistory:'No saved chats',speak:'Read aloud',regenerate:'Regenerate'},'zh-CN':{newChat:'新建对话',chatHistory:'历史对话',noChatHistory:'暂无历史对话',speak:'朗读',regenerate:'重新生成'},'zh-TW':{newChat:'新增對話',chatHistory:'歷史對話',noChatHistory:'尚無歷史對話',speak:'朗讀',regenerate:'重新產生'},'ja-JP':{newChat:'新しい会話',chatHistory:'会話履歴',noChatHistory:'履歴はありません',speak:'読み上げ',regenerate:'再生成'},'ko-KR':{newChat:'새 대화',chatHistory:'대화 기록',noChatHistory:'저장된 대화 없음',speak:'읽기',regenerate:'다시 생성'},'fr-FR':{newChat:'Nouvelle conversation',chatHistory:'Historique',noChatHistory:'Aucun historique',speak:'Lire',regenerate:'Régénérer'},'de-DE':{newChat:'Neuer Chat',chatHistory:'Chatverlauf',noChatHistory:'Kein Verlauf',speak:'Vorlesen',regenerate:'Neu erzeugen'},'es-ES':{newChat:'Nuevo chat',chatHistory:'Historial',noChatHistory:'Sin historial',speak:'Leer',regenerate:'Regenerar'},'ru-RU':{newChat:'Новый чат',chatHistory:'История чатов',noChatHistory:'Истории нет',speak:'Озвучить',regenerate:'Сгенерировать заново'},'pt-BR':{newChat:'Novo chat',chatHistory:'Histórico',noChatHistory:'Sem histórico',speak:'Ouvir',regenerate:'Gerar novamente'},'it-IT':{newChat:'Nuova chat',chatHistory:'Cronologia',noChatHistory:'Nessuna cronologia',speak:'Leggi',regenerate:'Rigenera'},'ar-SA':{newChat:'دردشة جديدة',chatHistory:'سجل الدردشات',noChatHistory:'لا يوجد سجل',speak:'قراءة',regenerate:'إعادة التوليد'},'lzh':{newChat:'新對',chatHistory:'對史',noChatHistory:'無史',speak:'讀',regenerate:'復生'}};
+    Object.keys(EXTRA20).forEach(function(l){D[l]=Object.assign({},D[l],EXTRA20[l])});
+    var EXTRA21={'en-US':{attachImage:'Choose image',attachFile:'Choose file',attachFolder:'Choose folder'},'zh-CN':{attachImage:'选择图片',attachFile:'选择文件',attachFolder:'选择文件夹'},'zh-TW':{attachImage:'選擇圖片',attachFile:'選擇檔案',attachFolder:'選擇資料夾'},'ja-JP':{attachImage:'画像を選択',attachFile:'ファイルを選択',attachFolder:'フォルダーを選択'},'ko-KR':{attachImage:'이미지 선택',attachFile:'파일 선택',attachFolder:'폴더 선택'},'fr-FR':{attachImage:'Choisir une image',attachFile:'Choisir un fichier',attachFolder:'Choisir un dossier'},'de-DE':{attachImage:'Bild wählen',attachFile:'Datei wählen',attachFolder:'Ordner wählen'},'es-ES':{attachImage:'Elegir imagen',attachFile:'Elegir archivo',attachFolder:'Elegir carpeta'},'ru-RU':{attachImage:'Выбрать изображение',attachFile:'Выбрать файл',attachFolder:'Выбрать папку'},'pt-BR':{attachImage:'Escolher imagem',attachFile:'Escolher arquivo',attachFolder:'Escolher pasta'},'it-IT':{attachImage:'Scegli immagine',attachFile:'Scegli file',attachFolder:'Scegli cartella'},'ar-SA':{attachImage:'اختيار صورة',attachFile:'اختيار ملف',attachFolder:'اختيار مجلد'},'lzh':{attachImage:'擇圖',attachFile:'擇卷',attachFolder:'擇匣'}};
+    Object.keys(EXTRA21).forEach(function(l){D[l]=Object.assign({},D[l],EXTRA21[l])});
     
     var MORE_LANGS={
     'de-DE':{newTab:'Neuer Tab',back:'Zurück',forward:'Vorwärts',reload:'Neu laden',search:'Suchen',searchOrUrl:'Suchen oder URL eingeben',searchWeb:'Web durchsuchen',ai:'Ai',settings:'Einstellungen',cancel:'Abbrechen',confirm:'OK',save:'Speichern',delete:'Löschen',add:'Hinzufügen',edit:'Bearbeiten',close:'Schließen',copy:'Kopieren',show:'Anzeigen',hide:'Ausblenden',more:'Mehr',history:'Verlauf',downloads:'Downloads',passwords:'Passwörter',translate:'Übersetzen',help:'Hilfe',appearance:'Darstellung',searchSection:'Suche',aiSection:'Ai & Übersetzung',accessibility:'Barrierefreiheit',dataSection:'Daten',theme:'Design',language:'Sprache',font:'Schrift',followSystem:'System',engine:'Suchmaschine',customEngine:'Eigene Suchmaschine',leftHand:'Linkshänder-Modus',none:'Keine',small:'Klein',medium:'Mittel',large:'Groß',xlarge:'Sehr groß',provider:'Anbieter',endpoint:'Endpunkt',apiKey:'API-Schlüssel',chatSection:'Chat',chatModel:'Chat-Modell',temperature:'Temperatur',thinking:'Denkmodus',transSection:'Übersetzung',transModel:'Übersetzungsmodell',transTarget:'Zielsprache',export:'Exportieren',import:'Importieren',plugins:'Plugins',clearAll:'Alle Daten löschen',userAgreement:'Nutzungsbedingungen',agree:'Zustimmen',decline:'Ablehnen',name:'Name',url:'URL',username:'Benutzername',password:'Passwort',customTheme:'Eigenes Design',themeName:'Designname',backgroundColor:'Hintergrundfarbe',primaryColor:'Primärfarbe',accentColor:'Akzentfarbe',uploadImage:'Bild hochladen',chooseImage:'Bild wählen',noImage:'Kein Bild',uploading:'Wird gelesen…',recentSearches:'Zuletzt besucht',clearSearchHistory:'Suchverlauf löschen',searchHistoryCleared:'Suchverlauf gelöscht',fontLicenses:'Schriftlizenzen',offlineGame:'Offline-Spiel',builtinPlugins:'Integrierte Plugins',homeBackground:'Startseiten-Hintergrund',github:'GitHub'},
@@ -167,6 +185,38 @@
     'lzh':{tourStartTitle:'自此始',tourStartText:'於址欄書址或所尋，按 Enter 即啟。',tourTabsTitle:'頁',tourTabsText:'諸頁皆聚於此，啟之可易、閉、新。',tourMoreTitle:'眾',tourMoreText:'書籤、閱歷、插件、離線戲與設置皆在眾。',tourAiTitle:'Ai 助',tourAiText:'Ai 可總、譯今頁，亦可答問。',tourReadyTitle:'備矣',tourReadyText:'欲易主題、語、字或首頁底，可於設置調之。',tourSettings:'往設置',tourDone:'成',tourSkip:'略',tourNext:'次'}
     };
     Object.keys(TOUR_I18N).forEach(function(code){D[code]=Object.assign({},D[code],TOUR_I18N[code])});
+    var EXTRA_UI={
+    'zh-CN':{languageModels:'语言模型',voiceModels:'语音模型',audioModel:'音频模型',customBgName:'自定义主页背景',customThemeName:'自定义外观',nameExists:'名称已存在，请换一个',replaceImage:'更换图片',appearanceTourTitle:'设置你的外观',appearanceTourText:'选择你喜欢的主题、主页背景、语言和字体，之后也能在设置里修改。',chooseThis:'选择这个！',noThanks:'不了，谢谢',engineTourTitle:'选择搜索引擎',engineTourText:'选一个你常用的搜索引擎，随时可以更改。',aiTourTitle:'配置你的 AI',aiTourText:'填写服务商、接口地址和密钥，用于对话与翻译。',accessTourTitle:'辅助功能',accessTourText:'按需要调整字号、按钮大小和操作习惯。',doneTitle:'大功告成！',doneText:'现在你可以使用你的 Fuey Mini Browser 了',startExperience:'开始体验',deleteGroup:'删除分组',deleteGroupConfirm:'确认删除这个分组？组内标签页会保留。'},
+    'zh-TW':{languageModels:'語言模型',voiceModels:'語音模型',audioModel:'音訊模型',customBgName:'自訂首頁背景',customThemeName:'自訂外觀',nameExists:'名稱已存在，請換一個',replaceImage:'更換圖片',appearanceTourTitle:'設定你的外觀',appearanceTourText:'選擇你喜歡的主題、首頁背景、語言和字型，之後也能在設定裡修改。',chooseThis:'選擇這個！',noThanks:'不了，謝謝',engineTourTitle:'選擇搜尋引擎',engineTourText:'選一個你常用的搜尋引擎，隨時可以更改。',aiTourTitle:'設定你的 AI',aiTourText:'填寫服務商、介面位址和金鑰，用於對話與翻譯。',accessTourTitle:'輔助功能',accessTourText:'按需要調整字級、按鈕大小和操作習慣。',doneTitle:'大功告成！',doneText:'現在你可以使用你的 Fuey Mini Browser 了',startExperience:'開始體驗',deleteGroup:'刪除群組',deleteGroupConfirm:'確認刪除這個群組？組內分頁會保留。'},
+    'lzh':{languageModels:'語模',voiceModels:'聲模',audioModel:'音模',customBgName:'自定主頁底',customThemeName:'自定外觀',nameExists:'此名已用，請易之',replaceImage:'易圖',appearanceTourTitle:'定外觀',appearanceTourText:'擇主題、主頁底、語與字，後可於設置改之。',chooseThis:'取此！',noThanks:'不必，謝',engineTourTitle:'擇搜索引擎',engineTourText:'擇常用之引擎，後可易之。',aiTourTitle:'設 AI',aiTourText:'填廠商、接口與密鑰，以對話與譯。',accessTourTitle:'輔助',accessTourText:'調字號、按鈕與操作之習。',doneTitle:'大功告成！',doneText:'今可用 Fuey Mini Browser 矣',startExperience:'始用之',deleteGroup:'刪組',deleteGroupConfirm:'刪此組乎？組內之頁仍存。'},
+    'en-US':{languageModels:'Language models',voiceModels:'Voice models',audioModel:'Audio model',customBgName:'Custom home background',customThemeName:'Custom appearance',nameExists:'That name is already in use',replaceImage:'Change image',appearanceTourTitle:'Set up your look',appearanceTourText:'Pick a theme, home background, language and font. You can change them later.',chooseThis:'Choose this!',noThanks:'No, thanks',engineTourTitle:'Choose a search engine',engineTourText:'Pick the search engine you use most. You can change it anytime.',aiTourTitle:'Configure your AI',aiTourText:'Enter the provider, endpoint and key used for chat and translation.',accessTourTitle:'Accessibility',accessTourText:'Adjust text size, button size and handedness to your liking.',doneTitle:'All done!',doneText:'You can now use your Fuey Mini Browser',startExperience:'Start exploring',deleteGroup:'Delete group',deleteGroupConfirm:'Delete this group? Its tabs will be kept.'},
+    'ja-JP':{languageModels:'言語モデル',voiceModels:'音声モデル',audioModel:'オーディオモデル',customBgName:'カスタムホーム背景',customThemeName:'カスタム外観',nameExists:'この名前は既に使われています',replaceImage:'画像を変更',appearanceTourTitle:'外観を設定',appearanceTourText:'テーマ、ホーム背景、言語、フォントを選べます。後から設定で変更できます。',chooseThis:'これを選ぶ！',noThanks:'いいえ、結構です',engineTourTitle:'検索エンジンを選択',engineTourText:'よく使う検索エンジンを選んでください。いつでも変更できます。',aiTourTitle:'AI を設定',aiTourText:'プロバイダー、エンドポイント、キーを入力してチャットと翻訳に使います。',accessTourTitle:'アクセシビリティ',accessTourText:'文字サイズ、ボタンサイズ、操作の好みを調整できます。',doneTitle:'完了！',doneText:'これで Fuey Mini Browser を使えます',startExperience:'始める',deleteGroup:'グループを削除',deleteGroupConfirm:'このグループを削除しますか？タブは保持されます。'},
+    'ko-KR':{languageModels:'언어 모델',voiceModels:'음성 모델',audioModel:'오디오 모델',customBgName:'사용자 지정 홈 배경',customThemeName:'사용자 지정 모양',nameExists:'이미 사용 중인 이름입니다',replaceImage:'이미지 변경',appearanceTourTitle:'모양 설정',appearanceTourText:'테마, 홈 배경, 언어, 글꼴을 선택하세요. 나중에 설정에서 변경할 수 있습니다.',chooseThis:'이걸로 선택!',noThanks:'아니요, 괜찮습니다',engineTourTitle:'검색 엔진 선택',engineTourText:'자주 쓰는 검색 엔진을 선택하세요. 언제든 변경할 수 있습니다.',aiTourTitle:'AI 설정',aiTourText:'대화와 번역에 사용할 공급자, 엔드포인트, 키를 입력하세요.',accessTourTitle:'접근성',accessTourText:'글자 크기, 버튼 크기, 조작 방식을 조정하세요.',doneTitle:'완료!',doneText:'이제 Fuey Mini Browser를 사용할 수 있습니다',startExperience:'시작하기',deleteGroup:'그룹 삭제',deleteGroupConfirm:'이 그룹을 삭제할까요? 탭은 유지됩니다.'},
+    'fr-FR':{languageModels:'Modèles de langue',voiceModels:'Modèles vocaux',audioModel:'Modèle audio',customBgName:'Fond d’accueil personnalisé',customThemeName:'Apparence personnalisée',nameExists:'Ce nom est déjà utilisé',replaceImage:'Changer l’image',appearanceTourTitle:'Personnalisez votre apparence',appearanceTourText:'Choisissez un thème, un fond d’accueil, une langue et une police. Modifiable ensuite.',chooseThis:'Choisir ceci !',noThanks:'Non merci',engineTourTitle:'Choisir un moteur de recherche',engineTourText:'Choisissez votre moteur habituel. Modifiable à tout moment.',aiTourTitle:'Configurer votre IA',aiTourText:'Renseignez le fournisseur, l’adresse et la clé pour le chat et la traduction.',accessTourTitle:'Accessibilité',accessTourText:'Ajustez la taille du texte, des boutons et le mode main.',doneTitle:'Terminé !',doneText:'Vous pouvez maintenant utiliser votre Fuey Mini Browser',startExperience:'Commencer',deleteGroup:'Supprimer le groupe',deleteGroupConfirm:'Supprimer ce groupe ? Ses onglets seront conservés.'},
+    'de-DE':{languageModels:'Sprachmodelle',voiceModels:'Sprachmodelle',audioModel:'Audiomodell',customBgName:'Benutzerdefinierter Startseitenhintergrund',customThemeName:'Benutzerdefiniertes Design',nameExists:'Dieser Name ist bereits vergeben',replaceImage:'Bild ändern',appearanceTourTitle:'Aussehen einrichten',appearanceTourText:'Wähle Theme, Startseitenhintergrund, Sprache und Schrift. Später in den Einstellungen änderbar.',chooseThis:'Dies wählen!',noThanks:'Nein, danke',engineTourTitle:'Suchmaschine wählen',engineTourText:'Wähle deine übliche Suchmaschine. Jederzeit änderbar.',aiTourTitle:'KI einrichten',aiTourText:'Anbieter, Endpunkt und Schlüssel für Chat und Übersetzung eingeben.',accessTourTitle:'Barrierefreiheit',accessTourText:'Textgröße, Schaltflächengröße und Bedienung anpassen.',doneTitle:'Fertig!',doneText:'Du kannst deinen Fuey Mini Browser jetzt verwenden',startExperience:'Loslegen',deleteGroup:'Gruppe löschen',deleteGroupConfirm:'Diese Gruppe löschen? Die Tabs bleiben erhalten.'},
+    'es-ES':{languageModels:'Modelos de lenguaje',voiceModels:'Modelos de voz',audioModel:'Modelo de audio',customBgName:'Fondo de inicio personalizado',customThemeName:'Apariencia personalizada',nameExists:'Ese nombre ya está en uso',replaceImage:'Cambiar imagen',appearanceTourTitle:'Configura tu aspecto',appearanceTourText:'Elige tema, fondo de inicio, idioma y fuente. Puedes cambiarlo después.',chooseThis:'¡Elegir esto!',noThanks:'No, gracias',engineTourTitle:'Elige un buscador',engineTourText:'Elige el buscador que más uses. Puedes cambiarlo cuando quieras.',aiTourTitle:'Configura tu IA',aiTourText:'Introduce proveedor, dirección y clave para chat y traducción.',accessTourTitle:'Accesibilidad',accessTourText:'Ajusta el tamaño del texto, los botones y la mano de uso.',doneTitle:'¡Listo!',doneText:'Ya puedes usar tu Fuey Mini Browser',startExperience:'Empezar',deleteGroup:'Eliminar grupo',deleteGroupConfirm:'¿Eliminar este grupo? Sus pestañas se conservarán.'},
+    'ru-RU':{languageModels:'Языковые модели',voiceModels:'Голосовые модели',audioModel:'Аудиомодель',customBgName:'Свой фон главной',customThemeName:'Своё оформление',nameExists:'Это имя уже занято',replaceImage:'Сменить изображение',appearanceTourTitle:'Настройте вид',appearanceTourText:'Выберите тему, фон главной, язык и шрифт. Потом это можно изменить в настройках.',chooseThis:'Выбрать это!',noThanks:'Нет, спасибо',engineTourTitle:'Выберите поисковик',engineTourText:'Выберите привычный поисковик. Его можно сменить в любое время.',aiTourTitle:'Настройте ИИ',aiTourText:'Укажите провайдера, адрес и ключ для чата и перевода.',accessTourTitle:'Доступность',accessTourText:'Настройте размер текста, кнопок и руку.',doneTitle:'Готово!',doneText:'Теперь вы можете пользоваться Fuey Mini Browser',startExperience:'Начать',deleteGroup:'Удалить группу',deleteGroupConfirm:'Удалить эту группу? Вкладки сохранятся.'},
+    'pt-BR':{languageModels:'Modelos de linguagem',voiceModels:'Modelos de voz',audioModel:'Modelo de áudio',customBgName:'Fundo inicial personalizado',customThemeName:'Aparência personalizada',nameExists:'Esse nome já está em uso',replaceImage:'Trocar imagem',appearanceTourTitle:'Configure sua aparência',appearanceTourText:'Escolha tema, fundo inicial, idioma e fonte. Você pode mudar depois.',chooseThis:'Escolher este!',noThanks:'Não, obrigado',engineTourTitle:'Escolha um mecanismo de busca',engineTourText:'Escolha o mecanismo que mais usa. Pode mudar quando quiser.',aiTourTitle:'Configure sua IA',aiTourText:'Informe provedor, endereço e chave para chat e tradução.',accessTourTitle:'Acessibilidade',accessTourText:'Ajuste o tamanho do texto, dos botões e a mão de uso.',doneTitle:'Tudo pronto!',doneText:'Agora você pode usar seu Fuey Mini Browser',startExperience:'Começar',deleteGroup:'Excluir grupo',deleteGroupConfirm:'Excluir este grupo? As abas serão mantidas.'},
+    'it-IT':{languageModels:'Modelli linguistici',voiceModels:'Modelli vocali',audioModel:'Modello audio',customBgName:'Sfondo home personalizzato',customThemeName:'Aspetto personalizzato',nameExists:'Questo nome è già in uso',replaceImage:'Cambia immagine',appearanceTourTitle:'Configura l’aspetto',appearanceTourText:'Scegli tema, sfondo home, lingua e font. Potrai cambiarli nelle impostazioni.',chooseThis:'Scegli questo!',noThanks:'No, grazie',engineTourTitle:'Scegli un motore di ricerca',engineTourText:'Scegli il motore che usi di più. Puoi cambiarlo quando vuoi.',aiTourTitle:'Configura la tua IA',aiTourText:'Inserisci provider, endpoint e chiave per chat e traduzione.',accessTourTitle:'Accessibilità',accessTourText:'Regola dimensione del testo, dei pulsanti e la mano.',doneTitle:'Fatto!',doneText:'Ora puoi usare il tuo Fuey Mini Browser',startExperience:'Inizia',deleteGroup:'Elimina gruppo',deleteGroupConfirm:'Eliminare questo gruppo? Le schede saranno mantenute.'},
+    'ar-SA':{languageModels:'نماذج اللغة',voiceModels:'نماذج الصوت',audioModel:'نموذج الصوت',customBgName:'خلفية رئيسية مخصصة',customThemeName:'مظهر مخصص',nameExists:'هذا الاسم مستخدم بالفعل',replaceImage:'تغيير الصورة',appearanceTourTitle:'اضبط مظهرك',appearanceTourText:'اختر السمة وخلفية الصفحة الرئيسية واللغة والخط. يمكنك تغييرها لاحقاً.',chooseThis:'اختر هذا!',noThanks:'لا، شكراً',engineTourTitle:'اختر محرك البحث',engineTourText:'اختر محرك البحث الذي تستخدمه غالباً. يمكنك تغييره في أي وقت.',aiTourTitle:'اضبط الذكاء الاصطناعي',aiTourText:'أدخل المزوّد والعنوان والمفتاح للدردشة والترجمة.',accessTourTitle:'إمكانية الوصول',accessTourText:'اضبط حجم النص والأزرار ويد الاستخدام.',doneTitle:'تم كل شيء!',doneText:'يمكنك الآن استخدام Fuey Mini Browser',startExperience:'ابدأ التجربة',deleteGroup:'حذف المجموعة',deleteGroupConfirm:'حذف هذه المجموعة؟ ستبقى علامات التبويب.'}
+    };
+    Object.keys(EXTRA_UI).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_UI[code])});
+    var EXTRA_MORE={
+    'zh-CN':{selectFolder:'选择文件夹',folderShared:'已共享文件夹（{n} 个文件）',folderReadPrompt:'请阅读我共享文件夹中的文件，并总结或回答。',chooseFont:'选择字体',groupColor:'标签组颜色',customColor:'自定义颜色',exportChoose:'选择要导出的数据',selectAll:'全选',exportSelected:'导出所选',exportBookmarks:'书签',exportShortcuts:'快捷方式'},
+    'zh-TW':{selectFolder:'選擇資料夾',folderShared:'已共享資料夾（{n} 個檔案）',folderReadPrompt:'請閱讀我共享資料夾中的檔案，並總結或回答。',chooseFont:'選擇字型',groupColor:'標籤群組顏色',customColor:'自訂顏色',exportChoose:'選擇要匯出的資料',selectAll:'全選',exportSelected:'匯出所選',exportBookmarks:'書籤',exportShortcuts:'捷徑'},
+    'lzh':{selectFolder:'擇夾',folderShared:'已共夾（{n} 檔）',folderReadPrompt:'請閱吾所共之夾，總而答之。',chooseFont:'擇字',groupColor:'組色',customColor:'自定色',exportChoose:'擇所出之數據',selectAll:'盡擇',exportSelected:'出所擇',exportBookmarks:'書籤',exportShortcuts:'捷徑'},
+    'en-US':{selectFolder:'Select folder',folderShared:'Folder shared ({n} files)',folderReadPrompt:'Read the files in my shared folder, then summarize or answer.',chooseFont:'Choose font',groupColor:'Tab group color',customColor:'Custom color',exportChoose:'Choose what to export',selectAll:'Select all',exportSelected:'Export selected',exportBookmarks:'Bookmarks',exportShortcuts:'Shortcuts'},
+    'ja-JP':{selectFolder:'フォルダーを選択',folderShared:'フォルダーを共有中（{n} ファイル）',folderReadPrompt:'共有フォルダーのファイルを読み、要約または回答してください。',chooseFont:'フォントを選択',groupColor:'タブグループの色',customColor:'カスタム色',exportChoose:'エクスポートするデータを選択',selectAll:'すべて選択',exportSelected:'選択項目をエクスポート',exportBookmarks:'ブックマーク',exportShortcuts:'ショートカット'},
+    'ko-KR':{selectFolder:'폴더 선택',folderShared:'폴더 공유됨({n}개 파일)',folderReadPrompt:'공유 폴더의 파일을 읽고 요약하거나 답해 주세요.',chooseFont:'글꼴 선택',groupColor:'탭 그룹 색상',customColor:'사용자 지정 색상',exportChoose:'내보낼 데이터 선택',selectAll:'모두 선택',exportSelected:'선택 항목 내보내기',exportBookmarks:'북마크',exportShortcuts:'바로가기'},
+    'fr-FR':{selectFolder:'Choisir un dossier',folderShared:'Dossier partagé ({n} fichiers)',folderReadPrompt:'Lis les fichiers de mon dossier partagé, puis résume ou réponds.',chooseFont:'Choisir la police',groupColor:'Couleur du groupe',customColor:'Couleur personnalisée',exportChoose:'Choisir les données à exporter',selectAll:'Tout sélectionner',exportSelected:'Exporter la sélection',exportBookmarks:'Favoris',exportShortcuts:'Raccourcis'},
+    'de-DE':{selectFolder:'Ordner auswählen',folderShared:'Ordner geteilt ({n} Dateien)',folderReadPrompt:'Lies die Dateien in meinem geteilten Ordner und fasse zusammen oder antworte.',chooseFont:'Schrift wählen',groupColor:'Gruppenfarbe',customColor:'Eigene Farbe',exportChoose:'Zu exportierende Daten wählen',selectAll:'Alle auswählen',exportSelected:'Auswahl exportieren',exportBookmarks:'Lesezeichen',exportShortcuts:'Verknüpfungen'},
+    'es-ES':{selectFolder:'Elegir carpeta',folderShared:'Carpeta compartida ({n} archivos)',folderReadPrompt:'Lee los archivos de mi carpeta compartida y resume o responde.',chooseFont:'Elegir fuente',groupColor:'Color del grupo',customColor:'Color personalizado',exportChoose:'Elegir qué exportar',selectAll:'Seleccionar todo',exportSelected:'Exportar selección',exportBookmarks:'Marcadores',exportShortcuts:'Atajos'},
+    'ru-RU':{selectFolder:'Выбрать папку',folderShared:'Папка открыта ({n} файлов)',folderReadPrompt:'Прочитай файлы в моей общей папке и кратко ответь.',chooseFont:'Выбрать шрифт',groupColor:'Цвет группы',customColor:'Свой цвет',exportChoose:'Что экспортировать',selectAll:'Выбрать всё',exportSelected:'Экспортировать выбранное',exportBookmarks:'Закладки',exportShortcuts:'Ярлыки'},
+    'pt-BR':{selectFolder:'Escolher pasta',folderShared:'Pasta compartilhada ({n} arquivos)',folderReadPrompt:'Leia os arquivos da minha pasta compartilhada e resuma ou responda.',chooseFont:'Escolher fonte',groupColor:'Cor do grupo',customColor:'Cor personalizada',exportChoose:'Escolher o que exportar',selectAll:'Selecionar tudo',exportSelected:'Exportar selecionado',exportBookmarks:'Favoritos',exportShortcuts:'Atalhos'},
+    'it-IT':{selectFolder:'Scegli cartella',folderShared:'Cartella condivisa ({n} file)',folderReadPrompt:'Leggi i file della mia cartella condivisa e riassumi o rispondi.',chooseFont:'Scegli font',groupColor:'Colore del gruppo',customColor:'Colore personalizzato',exportChoose:'Scegli cosa esportare',selectAll:'Seleziona tutto',exportSelected:'Esporta selezione',exportBookmarks:'Segnalibri',exportShortcuts:'Scorciatoie'},
+    'ar-SA':{selectFolder:'اختر مجلداً',folderShared:'تمت مشاركة المجلد ({n} ملفات)',folderReadPrompt:'اقرأ الملفات في مجلدي المشترك ثم لخّص أو أجب.',chooseFont:'اختر الخط',groupColor:'لون المجموعة',customColor:'لون مخصص',exportChoose:'اختر البيانات للتصدير',selectAll:'تحديد الكل',exportSelected:'تصدير المحدد',exportBookmarks:'الإشارات',exportShortcuts:'الاختصارات'}
+    };
+    Object.keys(EXTRA_MORE).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_MORE[code])});
         C.LANGS=[{code:'system',name:'System'},{code:'zh-CN',name:'简体中文'},{code:'zh-TW',name:'繁體中文'},{code:'lzh',name:'文言文'},{code:'en-US',name:'English'},{code:'ja-JP',name:'日本語'},{code:'ko-KR',name:'한국어'},{code:'fr-FR',name:'Français'},{code:'de-DE',name:'Deutsch'},{code:'es-ES',name:'Español'},{code:'ru-RU',name:'Русский'},{code:'pt-BR',name:'Português'},{code:'it-IT',name:'Italiano'},{code:'ar-SA',name:'العربية'}];
     
     C.resolveLang=function(lang){
@@ -196,8 +246,15 @@
     if(vars)Object.keys(vars).forEach(function(k){str=str.replace(new RegExp('\\{'+k+'\\}','g'),vars[k])});
     return str;
     };
+    C.tIn=function(code,key,vars){
+    var lang=C.resolveLang(code);
+    var dict=D[lang]||D['en-US'];
+    var str=dict[key]||D['en-US'][key]||key;
+    if(vars)Object.keys(vars).forEach(function(k){str=str.replace(new RegExp('\\{'+k+'\\}','g'),vars[k])});
+    return str;
+    };
     
-    C.ENGINES={google:{label:'Google',url:'https://www.google.com/search?q='},bing:{label:'Bing',url:'https://www.bing.com/search?q='},baidu:{label:'Baidu',url:'https://www.baidu.com/s?wd='},duckduckgo:{label:'DuckDuckGo',url:'https://duckduckgo.com/?q='},github:{label:'GitHub',url:'https://github.com/search?q=',type:'github'}};
+    C.ENGINES={google:{label:'Google',url:'https://www.google.com/search?q='},bing:{label:'Bing',url:'https://www.bing.com/search?q='},baidu:{label:'Baidu',url:'https://www.baidu.com/s?wd='},duckduckgo:{label:'DuckDuckGo',url:'https://duckduckgo.com/?q='}};
     C.SEARCH_DOMAINS=['google.com','bing.com','baidu.com','duckduckgo.com','github.com','google.co.jp','google.co.kr','google.com.hk','google.co.uk','google.fr','google.de','google.es','google.ru','google.it','google.ca','google.com.br','google.com.au','search.yahoo.com'];
     
     C.THEMES=[
@@ -271,8 +328,80 @@
     {id:'code',label:'aiGoalCode',prompt:'You are a senior software engineer inside Fuey Mini Browser. Provide correct, runnable code and short explanations. Point out edge cases without over-explaining.'}
     ];
     C.getPersona=function(id){return C.AI_PERSONAS.find(function(p){return p.id===id})||C.AI_PERSONAS[0]};
-    C.GROUP_COLORS=[{id:'red',value:'#e5484d'},{id:'orange',value:'#f7a142'},{id:'yellow',value:'#f2c94c'},{id:'green',value:'#4eac5b'},{id:'blue',value:'#4a8cff'},{id:'purple',value:'#b794f6'},{id:'gray',value:'#8b8d93'},{id:'pink',value:'#f472b6'}];
+    C.GROUP_COLORS=[{id:'red',value:'#e5484d'},{id:'orange',value:'#f76808'},{id:'amber',value:'#f59e0b'},{id:'yellow',value:'#f2c94c'},{id:'lime',value:'#a3d139'},{id:'green',value:'#4eac5b'},{id:'emerald',value:'#10b981'},{id:'teal',value:'#14b8a6'},{id:'cyan',value:'#06b6d4'},{id:'sky',value:'#38bdf8'},{id:'blue',value:'#4a8cff'},{id:'indigo',value:'#6366f1'},{id:'violet',value:'#8b5cf6'},{id:'purple',value:'#b794f6'},{id:'fuchsia',value:'#d946ef'},{id:'pink',value:'#f472b6'},{id:'rose',value:'#f43f5e'},{id:'brown',value:'#a16207'},{id:'tan',value:'#d6a06a'},{id:'olive',value:'#808000'},{id:'forest',value:'#166534'},{id:'mint',value:'#6ee7b7'},{id:'turquoise',value:'#2dd4bf'},{id:'steel',value:'#607d8b'},{id:'slate',value:'#64748b'},{id:'gray',value:'#8b8d93'},{id:'silver',value:'#c0c4cc'},{id:'navy',value:'#1e3a8a'},{id:'royal',value:'#2f4bd6'},{id:'cobalt',value:'#0047ab'},{id:'plum',value:'#7e22ce'},{id:'magenta',value:'#c026d3'},{id:'crimson',value:'#dc143c'},{id:'coral',value:'#ff7f50'},{id:'gold',value:'#d4af37'},{id:'chocolate',value:'#7b3f00'}];
     
+    function decodeNameBytes(dv,offset,length,platform){
+    var out='';
+    if(platform===3||platform===0){
+    for(var i=0;i+1<length;i+=2)out+=String.fromCharCode(dv.getUint16(offset+i));
+    }else{
+    for(var j=0;j<length;j++)out+=String.fromCharCode(dv.getUint8(offset+j));
+    }
+    return out.replace(/\u0000/g,'').trim();
+    }
+    function parseNameTable(dv,offset,length){
+    try{
+    var count=dv.getUint16(offset+2);
+    var storage=dv.getUint16(offset+4);
+    var best=null,bestScore=-1;
+    for(var i=0;i<count;i++){
+    var p=offset+6+i*12;
+    var platform=dv.getUint16(p);
+    var nameId=dv.getUint16(p+6);
+    if(nameId!==4&&nameId!==1&&nameId!==6)continue;
+    var score=nameId===4?6:(nameId===1?4:2);
+    if(platform===3)score+=3;
+    if(platform===1)score+=1;
+    if(score<=bestScore)continue;
+    var len=dv.getUint16(p+8);
+    var off=dv.getUint16(p+10);
+    if(!len)continue;
+    var text=decodeNameBytes(dv,offset+storage+off,len,platform);
+    if(text){best=text;bestScore=score}
+    }
+    return best||'';
+    }catch(e){return''}
+    }
+    function sfntName(dv,base){
+    try{
+    var numTables=dv.getUint16(base+4);
+    for(var i=0;i<numTables;i++){
+    var rec=base+12+i*16;
+    if(dv.getUint32(rec)!==0x6E616D65)continue;
+    return parseNameTable(dv,dv.getUint32(rec+8),dv.getUint32(rec+12));
+    }
+    }catch(e){}
+    return'';
+    }
+    function woffName(dv){
+    try{
+    var numTables=dv.getUint16(12);
+    for(var i=0;i<numTables;i++){
+    var rec=44+i*20;
+    if(dv.getUint32(rec)!==0x6E616D65)continue;
+    var offset=dv.getUint32(rec+4);
+    var compLength=dv.getUint32(rec+8);
+    var origLength=dv.getUint32(rec+12);
+    if(compLength>=origLength)return parseNameTable(dv,offset,origLength);
+    var compressed=new Uint8Array(dv.buffer,dv.byteOffset+offset,compLength);
+    var stream=new DecompressionStream('deflate');
+    var writer=stream.writable.getWriter();
+    writer.write(compressed);writer.close();
+    return new Response(stream.readable).arrayBuffer().then(function(buf){
+    return parseNameTable(new DataView(buf),0,origLength);
+    }).catch(function(){return''});
+    }
+    }catch(e){}
+    return Promise.resolve('');
+    }
+    C.fontNameFromBuffer=function(buffer){
+    var dv=new DataView(buffer);
+    if(buffer.byteLength<4)return Promise.resolve('');
+    var tag=dv.getUint32(0);
+    if(tag===0x774F4646)return Promise.resolve(woffName(dv));
+    if(tag===0x774F4632)return Promise.resolve('');
+    return Promise.resolve(sfntName(dv,0));
+    };
     C.uid=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)};
     C.escapeHtml=function(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
     C.initial=function(n){var t=String(n||'').trim();return t?t[0].toUpperCase():'?'};
@@ -325,7 +454,7 @@
     .catch(function(){})
     .then(function(){delete titleWait[url]});
     };
-    C.isGithubEngine=function(engine){return engine==='github'};
+    C.isGithubEngine=function(){return false};
     C.githubToken=function(){return String(C.settingsStore.get().githubToken||'').trim()};
     C.githubHeaders=function(token){var h={'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};if(token)h.Authorization='Bearer '+token;return h};
     C.modelsEndpoint=function(endpoint){
@@ -368,8 +497,8 @@
     
     var INC=new URLSearchParams(location.search).has('incognito');
     var STORAGE=INC?sessionStorage:localStorage;
-    var PREFIX='fuey.v26.11.28.0.';
-    C.VERSION='v26.11.28.0';
+    var PREFIX='fuey.v26.11.30.0.';
+    C.VERSION='v26.11.30.0';
     C.isIncognito=INC;
     
     function readStore(name,fb){try{var raw=STORAGE.getItem(PREFIX+name);if(raw===null)return fb;var p=JSON.parse(raw);return p&&typeof p==='object'?p:fb}catch(e){return fb}}
@@ -389,8 +518,22 @@
     subscribe:function(fn){listeners.add(fn);return function(){listeners.delete(fn)}}
     };
     }
+    C.customFontsStore=createStore('customFonts',{items:[]});
+    C.installCustomFonts=function(){
+    var style=document.getElementById('fuey-custom-fonts');
+    if(!style){style=document.createElement('style');style.id='fuey-custom-fonts';document.head.append(style)}
+    style.textContent=(C.customFontsStore.get().items||[]).map(function(f){
+    return'@font-face{font-family:\''+f.family+'\';src:url('+f.data+');font-display:swap}';
+    }).join('\n');
+    };
+    C.allFonts=function(){
+    return C.FONTS.concat((C.customFontsStore.get().items||[]).map(function(f){
+    return{id:f.id,name:f.name,stack:'\''+f.family+'\',sans-serif',custom:true};
+    }));
+    };
+    C.installCustomFonts();
     
-    C.settingsStore=createStore('settings',{theme:'system',engine:'google',customEngine:{label:'Custom',url:''},githubToken:'',language:'system',zoom:100,bookmarksBarVisible:true,fontFamily:'system',fontScale:1,buttonScale:1,colorBlind:'none',leftHanded:false,homeBackground:'none',cameraOffset:24,fullscreenHideToolbar:false,aiWorkLabel:true,settingsTab:'appearance'});
+    C.settingsStore=createStore('settings',{theme:'system',engine:'google',customEngine:{label:'Custom',url:''},githubToken:'',language:'system',zoom:100,bookmarksBarVisible:true,fontFamily:'system',fontScale:1,buttonScale:1,colorBlind:'none',leftHanded:false,homeBackground:'none',homeBackgroundCustom:'',homeBackgroundPos:'50% 50%',customBackgrounds:[],cameraOffset:24,fullscreenHideToolbar:false,aiWorkLabel:true,settingsTab:'appearance'});
     C.HOME_BACKGROUNDS=[
     {id:'none',nameKey:'bgDefault',file:'',tone:'none'},
     {id:'snow',nameKey:'bgSnow',file:'background.png',tone:'snow'},
@@ -398,7 +541,7 @@
     {id:'danxia',nameKey:'bgDanxia',file:'background_2.png',tone:'danxia'},
     {id:'fluid',nameKey:'bgFluid',file:'background_3.png',tone:'fluid'}
     ];
-    C.aiStore=createStore('ai',{provider:'custom',endpoint:'',apiKey:'',chat:{model:'',temperature:.7,thinking:'medium',persona:'general'},translate:{model:'',temperature:.3,thinking:'off',target:'zh-CN'}});
+    C.aiStore=createStore('ai',{provider:'custom',endpoint:'',apiKey:'',chat:{model:'',temperature:.7,thinking:'medium',persona:'general'},translate:{model:'',temperature:.3,thinking:'off',target:'zh-CN'},voice:{provider:'openai',endpoint:'',apiKey:'',model:''}});
     C.githubStore=createStore('github',{query:'',items:[],total:0,message:''});
     C.titlesStore=createStore('titles',{items:{}});
     C.builtinPluginsStore=createStore('builtinPlugins',{enabled:{}});
@@ -407,10 +550,11 @@
     {id:'camera-safe',nameKey:'pluginCamera',descKey:'pluginCameraDesc'},
     {id:'ai-work',nameKey:'pluginAiWork',descKey:'pluginAiWorkDesc'}
     ];
-    C.bookmarksStore=createStore('bookmarks',{items:[]});
+    C.bookmarksStore=createStore('bookmarks',{items:[],groups:[{id:'default',name:'默认收藏夹'}]});
     C.shortcutsStore=createStore('shortcuts',{items:[]});
     C.passwordsStore=createStore('passwords',{items:[]});
     C.chatStore=createStore('chat',{messages:[]});
+    C.chatHistoryStore=createStore('chatHistory',{items:[]});
     C.historyStore=createStore('history',{items:[]});
     C.downloadsStore=createStore('downloads',{items:[]});
     C.customThemesStore=createStore('customThemes',{items:[]});
@@ -535,7 +679,7 @@
     var overlay=document.createElement('div');
     overlay.className='modal-overlay';
     overlay.innerHTML='<div class="modal">'+
-    '<div class="modal-head"><h3 class="modal-title"></h3><button class="modal-close" type="button" data-close>×</button></div>'+
+    '<div class="modal-head"><h3 class="modal-title"></h3><button class="modal-close" type="button" data-close aria-label="'+C.t('close')+'" title="'+C.t('close')+'">'+C.ICONS.x+'</button></div>'+
     '<div class="modal-body"></div>'+
     '<div class="modal-foot"><button class="btn" type="button" data-cancel></button><button class="btn btn--primary" type="button" data-confirm></button></div>'+
     '</div>';
@@ -639,6 +783,7 @@
     return'<button class="select-option'+(i.value===value?' is-active':'')+'" type="button" data-value="'+C.escapeHtml(i.value)+'">'+
     '<span class="select-label">'+C.escapeHtml(i.label)+'</span>'+
     (i.fontFamily?'<span class="select-font-sample">Aa 汉字</span>':'')+
+    (i.action?'<span class="select-action" role="button" tabindex="0" data-action="'+C.escapeHtml(i.value)+'" aria-label="'+C.escapeHtml(i.actionLabel||'')+'" title="'+C.escapeHtml(i.actionLabel||'')+'">'+C.ICONS.trash+'</span>':'')+
     (i.value===value?'<svg class="check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>':'')+
     '</button>';
     }).join('');
@@ -673,6 +818,12 @@
     openSelect={menu:menu,trigger:trigger};
     });
     menu.addEventListener('click',function(e){
+    var act=e.target.closest('[data-action]');
+    if(act){
+    e.preventDefault();e.stopPropagation();
+    if(options.onAction)options.onAction(act.dataset.action);
+    return;
+    }
     var opt=e.target.closest('[data-value]');
     if(!opt)return;
     value=opt.dataset.value;
@@ -716,7 +867,15 @@
     eye:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
     eyeOff:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10 10 0 0 1 12 20c-7 0-11-8-11-8a18 18 0 0 1 5.06-5.94M9.9 4.24A9 9 0 0 1 12 4c7 0 11 8 11 8a18 18 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="m1 1 22 22"/></svg>',
     trash:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
+    x:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    refresh:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 4v5h-5"/></svg>',
     copy:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+    speaker:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg>',
+    attach:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5 12.5 20a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 1 1 5 5L10.5 18a2 2 0 0 1-2.8-2.8l8-8"/></svg>',
+    image:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>',
+    edit:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L20 8l-4-4L4 16v4z"/><path d="m13 7 4 4"/></svg>',
+    file:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5"/></svg>',
+    folder:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 2h9v12H3z"/></svg>',
     window:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>',
     incognito:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M6 12a3 3 0 1 0 6 0M12 12a3 3 0 1 0 6 0"/><path d="M9 7l3-3 3 3"/></svg>',
     zoom:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6M8 11h6M11 8v6"/></svg>',
