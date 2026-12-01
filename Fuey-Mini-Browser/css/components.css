@@ -113,4 +113,4 @@ textarea.input{height:auto;padding:12px 14px;line-height:1.6;resize:vertical;min
 .btn{height:calc(36px * var(--btn-scale));padding:0 14px;font-size:calc(13px * var(--font-scale))}
 .input{height:calc(38px * var(--btn-scale));font-size:calc(13px * var(--font-scale))}
 .search-history{max-height:240px}
-}
+}.input::placeholder{color:var(--text-faint)}

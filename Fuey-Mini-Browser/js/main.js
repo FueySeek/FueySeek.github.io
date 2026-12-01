@@ -4,6 +4,9 @@
     var B=window.Browser;
     
     function applyLang(){document.documentElement.lang=C.resolveLang(C.settingsStore.get().language)}
+    function flagStore(){return C.isIncognito?sessionStorage:localStorage}
+    function getFlag(key){try{return flagStore().getItem(key)}catch(e){return null}}
+    function setFlag(key,value){try{flagStore().setItem(key,value)}catch(e){}}
     C.settingsStore.subscribe(applyLang);
     applyLang();
     
@@ -228,13 +231,13 @@ Ai 之答與外來之文或有不確不全，要事請自核；第三方之頁�
     };
     
     function showAgreement(){
-    if(localStorage.getItem('fuey.agreed')==='1')return;
+    if(getFlag('fuey.agreed')==='1')return;
     var settingLang=C.settingsStore.get().language||'system';
     var lang=C.resolveLang(settingLang);
     var text=window.App.getAgreement(lang);
     var overlay=document.createElement('div');
     overlay.className='agreement-overlay';
-    var langItems=C.LANGS.map(function(l){return{value:l.code,label:l.code==='system'?C.t('language')+' · System':l.name}});
+    var langItems=C.LANGS.map(function(l){return{value:l.code,label:l.code==='system'?C.t('followSystem'):l.name}});
     overlay.innerHTML='<div class="agreement-card">'+
     '<div class="agreement-head"><div class="agreement-title">'+C.t('userAgreement')+'</div><div class="agreement-lang-slot" data-lang-slot></div></div>'+
     '<div class="agreement-body">'+C.escapeHtml(text)+'</div>'+
@@ -257,7 +260,7 @@ Ai 之答與外來之文或有不確不全，要事請自核；第三方之頁�
     overlay.querySelector('[data-lang-slot]').append(langSel.el);
     overlay.querySelector('[data-decline]').addEventListener('click',function(){C.toast(C.t('agreementDeclined'),'error')});
     overlay.querySelector('[data-agree]').addEventListener('click',function(){
-    localStorage.setItem('fuey.agreed','1');
+    setFlag('fuey.agreed','1');
     C.settingsStore.set({language:chosenLang});
     if(C.resolveLang(chosenLang)!==C.resolveLang(settingLang)){location.reload();return}
     C.closeAllSelects();
@@ -267,8 +270,8 @@ Ai 之答與外來之文或有不確不全，要事請自核；第三方之頁�
     }
     
     function maybeOnboard(){
-    if(localStorage.getItem('fuey.agreed')!=='1')return false;
-    if(localStorage.getItem('fuey.onboarded')==='1')return false;
+    if(getFlag('fuey.agreed')!=='1')return false;
+    if(getFlag('fuey.onboarded')==='1')return false;
     showOnboarding();
     return true;
     }
@@ -279,22 +282,29 @@ Ai 之答與外來之文或有不確不全，要事請自核；第三方之頁�
     {target:'#toolbar [data-tabs-btn]',fallback:'#tabs-bar',title:C.t('tourTabsTitle'),text:C.t('tourTabsText')},
     {target:'.ai-btn',title:C.t('tourAiTitle'),text:C.t('tourAiText')},
     {target:'#toolbar [data-menu-btn]',title:C.t('tourMoreTitle'),text:C.t('tourMoreText')},
-    {prepare:function(){openSettingsTab('appearance')},target:'.theme-dots',title:C.t('appearanceTourTitle'),text:C.t('appearanceTourText')},
-    {prepare:function(){openSettingsTab('search')},target:'[data-sel="engine"]',title:C.t('engineTourTitle'),text:C.t('engineTourText'),open:'engine'},
+    {prepare:function(){openSettingsTab('appearance')},target:'.theme-dots',kind:'appearance',title:C.t('appearanceTourTitle'),text:C.t('appearanceTourText')},
+    {prepare:function(){openSettingsTab('search')},target:'[data-sel="engine"]',kind:'engine',title:C.t('engineTourTitle'),text:C.t('engineTourText')},
+    {prepare:function(){openSettingsTab('search')},target:'[data-github-token]',title:C.t('githubToken'),text:C.t('githubTokenHint')},
     {prepare:function(){openSettingsTab('ai')},target:'[data-provider-picker]',title:C.t('aiTourTitle'),text:C.t('aiTourText')},
-    {prepare:function(){openSettingsTab('accessibility')},target:'[data-sel="btn-size"]',title:C.t('accessTourTitle'),text:C.t('accessTourText')}
+    {prepare:function(){openSettingsTab('ai');setTimeout(function(){var b=document.querySelector('[data-ai-cat-btn="language"]');if(b)b.click()},120)},target:'[data-chat-model]',title:C.t('chatModel'),text:C.t('modelPlaceholder')},
+    {prepare:function(){openSettingsTab('ai');setTimeout(function(){var b=document.querySelector('[data-ai-cat-btn="language"]');if(b)b.click()},120)},target:'[data-trans-model]',title:C.t('transSection'),text:C.t('transDisclaimer')},
+    {prepare:function(){openSettingsTab('ai');setTimeout(function(){var b=document.querySelector('[data-ai-cat-btn="voice"]');if(b)b.click()},120)},target:'[data-voice-picker]',title:C.t('voiceModels'),text:C.t('voiceHint')},
+    {prepare:function(){openSettingsTab('accessibility')},target:'[data-sel="btn-size"]',title:C.t('accessTourTitle'),text:C.t('accessTourText')},
+    {prepare:function(){openSettingsTab('user')},target:'[data-user-name]',title:C.t('userConfig'),text:C.t('userName')}
     ];
     var index=0;
     var prepared=false;
-    var opened='';
     var layer=document.createElement('div');
     layer.className='tour-layer';
     var hole=document.createElement('div');
     hole.className='tour-hole';
     var tip=document.createElement('div');
     tip.className='tour-tip';
+    var blocks=[];
+    for(var bi=0;bi<4;bi++){var bd=document.createElement('div');bd.className='tour-block';layer.append(bd);blocks.push(bd)}
     layer.append(hole,tip);
     document.body.append(layer);
+    document.body.classList.add('tour-lock');
     function openSettingsTab(name){
     var route=window.Browser&&window.Browser.currentEntry?window.Browser.currentEntry():null;
     if(!route||route.route!=='/settings')window.Browser.navigatePage('/settings');
@@ -303,30 +313,95 @@ Ai 之答與外來之文或有不確不全，要事請自核；第三方之頁�
     if(btn)btn.click();
     },60);
     }
+    function stopWheel(e){if(index>=4&&!(e.target&&e.target.closest&&(e.target.closest('.tour-tip')||e.target.closest('.select-menu'))))e.preventDefault()}
+    document.addEventListener('wheel',stopWheel,{passive:false});
+    document.addEventListener('touchmove',stopWheel,{passive:false});
     function finish(){
     document.removeEventListener('resize',place);
+    document.removeEventListener('wheel',stopWheel);
+    document.removeEventListener('touchmove',stopWheel);
+    document.body.classList.remove('tour-lock');
     layer.remove();
-    localStorage.setItem('fuey.onboarded','1');
+    setFlag('fuey.onboarded','1');
     if(window.Browser)window.Browser.navigatePage('/home');
     setTimeout(function(){C.checkUpdate(true)},450);
     }
     function showFinish(){
     document.removeEventListener('resize',place);
+    document.removeEventListener('wheel',stopWheel);
+    document.removeEventListener('touchmove',stopWheel);
+    document.body.classList.remove('tour-lock');
     layer.innerHTML='<div class="onboard-finish"><img src="./images/logo.png" alt="Fuey Mini Browser"><h2>'+C.t('doneTitle')+'</h2><p>'+C.t('doneText')+'</p><button class="btn btn--primary" type="button" data-ob-start>'+C.t('startExperience')+'</button></div>';
     layer.querySelector('[data-ob-start]').addEventListener('click',finish);
+    }
+    function lookForm(step){
+    var s=C.settingsStore.get();
+    if(step.kind==='appearance'){
+    var themes=C.THEMES.map(function(t){
+    return'<button class="theme-dot'+(s.theme===t.id?' is-active':'')+'" type="button" data-tour-theme="'+t.id+'" title="'+t.label+'" style="--dot-bg:'+t.bg+';--dot-ac:'+t.ac+'"></button>';
+    }).join('');
+    return'<div class="tour-form"><div class="tour-field"><span>'+C.t('appearance')+'</span><div class="tour-dots">'+themes+'</div></div>'+
+    '<div class="tour-field"><span>'+C.t('homeBackground')+'</span><div data-tour-bg></div></div>'+
+    '<div class="tour-field"><span>'+C.t('homeTitle')+'</span><div data-tour-title></div></div>'+
+    '<div class="tour-field"><span>'+C.t('language')+'</span><div data-tour-lang></div></div>'+
+    '<div class="tour-field"><span>'+C.t('font')+'</span><div data-tour-font></div></div></div>';
+    }
+    if(step.kind==='engine'){
+    return'<div class="tour-form"><div class="tour-field"><span>'+C.t('engine')+'</span><div data-tour-engine></div></div></div>';
+    }
+    return'';
+    }
+    function bindLook(){
+    tip.querySelectorAll('[data-tour-theme]').forEach(function(b){
+    b.addEventListener('click',function(){
+    C.settingsStore.set({theme:b.dataset.tourTheme});
+    tip.querySelectorAll('[data-tour-theme]').forEach(function(x){x.classList.toggle('is-active',x===b)});
+    });
+    });
+    var s=C.settingsStore.get();
+    var bgSlot=tip.querySelector('[data-tour-bg]');
+    if(bgSlot){
+    var bgs=[{value:'none',label:C.t('bgDefault')}].concat(C.HOME_BACKGROUNDS.filter(function(b){return b.id!=='none'}).map(function(b){return{value:b.id,label:C.t(b.nameKey)}}));
+    (s.customBackgrounds||[]).forEach(function(it){bgs.push({value:'custom:'+it.id,label:it.name||C.t('bgCustom')})});
+    var bgSel=C.createSelect({value:s.homeBackground||'none',items:bgs,width:'100%',zIndex:8000,onChange:function(v){C.settingsStore.set({homeBackground:v})}});
+    bgSlot.append(bgSel.el);
+    }
+    var titleSlot=tip.querySelector('[data-tour-title]');
+    if(titleSlot){
+    var titles=[{value:'Fuey Mini Browser',label:'Fuey Mini Browser'},{value:'Florist',label:'Florist'}];
+    if(s.customHomeTitle)titles.push({value:s.customHomeTitle,label:s.customHomeTitle});
+    var titleSel=C.createSelect({value:s.homeTitle||'Fuey Mini Browser',items:titles,width:'100%',zIndex:8000,onChange:function(v){C.settingsStore.set({homeTitle:v})}});
+    titleSlot.append(titleSel.el);
+    }
+    var langSlot=tip.querySelector('[data-tour-lang]');
+    if(langSlot){
+    var langSel=C.createSelect({value:s.language,items:C.LANGS.map(function(l){return{value:l.code,label:l.name}}),width:'100%',zIndex:8000,onChange:function(v){C.settingsStore.set({language:v})}});
+    langSlot.append(langSel.el);
+    }
+    var fontSlot=tip.querySelector('[data-tour-font]');
+    if(fontSlot){
+    var fontSel=C.createSelect({value:s.fontFamily,items:C.allFonts().map(function(f){return{value:f.id,label:f.name,fontFamily:f.stack}}),width:'100%',zIndex:8000,onChange:function(v){C.settingsStore.set({fontFamily:v})}});
+    fontSlot.append(fontSel.el);
+    }
+    var engineSlot=tip.querySelector('[data-tour-engine]');
+    if(engineSlot){
+    var engineSel=C.createSelect({value:s.engine,items:Object.keys(C.ENGINES).map(function(k){return{value:k,label:C.ENGINES[k].label}}),width:'100%',zIndex:8000,onChange:function(v){C.settingsStore.set({engine:v})}});
+    engineSlot.append(engineSel.el);
+    }
     }
     function place(){
     var step=steps[index];
     if(step.prepare&&!prepared){
     prepared=true;
     step.prepare();
-    setTimeout(place,260);
+    setTimeout(place,280);
     return;
     }
     var target=null;
     if(step.target)target=document.querySelector(step.target);
     if((!target||target.offsetParent===null)&&step.fallback)target=document.querySelector(step.fallback);
     if(target&&target.offsetParent===null)target=null;
+    if(target&&index>=4){try{target.scrollIntoView({block:'center',behavior:'instant'})}catch(e){}}
     var rect=target?target.getBoundingClientRect():null;
     if(rect){
     hole.style.display='block';
@@ -337,12 +412,22 @@ Ai 之答與外來之文或有不確不全，要事請自核；第三方之頁�
     }else{
     hole.style.display='none';
     }
+    if(rect){
+    blocks[0].style.cssText='position:fixed;left:0;top:0;width:100%;height:'+Math.max(0,rect.top-6)+'px';
+    blocks[1].style.cssText='position:fixed;left:0;top:'+(rect.bottom+6)+'px;width:100%;bottom:0';
+    blocks[2].style.cssText='position:fixed;left:0;top:'+Math.max(0,rect.top-6)+'px;width:'+Math.max(0,rect.left-6)+'px;height:'+(rect.height+12)+'px';
+    blocks[3].style.cssText='position:fixed;left:'+(rect.right+6)+'px;top:'+Math.max(0,rect.top-6)+'px;right:0;height:'+(rect.height+12)+'px';
+    }else{
+    blocks[0].style.cssText='position:fixed;inset:0';blocks[1].style.cssText='display:none';blocks[2].style.cssText='display:none';blocks[3].style.cssText='display:none';
+    }
     var dots='';
     for(var i=0;i<steps.length;i++)dots+='<span class="tour-dot'+(i===index?' is-active':'')+'"></span>';
     var label=index===steps.length-1?C.t('tourDone'):C.t('tourNext');
-    tip.innerHTML='<h4>'+step.title+'</h4><p>'+step.text+'</p><div class="tour-actions"><button class="tour-skip" type="button" data-skip>'+C.t('tourSkip')+'</button><div class="tour-dots">'+dots+'</div><button class="btn btn--primary" type="button" data-next>'+label+'</button></div>';
+    var form=lookForm(step);
+    tip.className='tour-tip'+(form?' has-form':'');
+    tip.innerHTML='<h4>'+step.title+'</h4><p>'+step.text+'</p>'+form+'<div class="tour-actions"><button class="tour-skip" type="button" data-skip>'+C.t('tourSkip')+'</button><div class="tour-dots">'+dots+'</div><button class="btn btn--primary" type="button" data-next>'+label+'</button></div>';
     if(rect){
-    var left=Math.min(Math.max(12,rect.left),window.innerWidth-322);
+    var left=Math.min(Math.max(12,rect.left),window.innerWidth-(form?380:322));
     tip.style.left=left+'px';
     tip.style.top=(rect.bottom+12)+'px';
     tip.style.bottom='auto';
@@ -350,15 +435,13 @@ Ai 之答與外來之文或有不確不全，要事請自核；第三方之頁�
     tip.style.left='calc(50% - 155px)';
     tip.style.top='calc(50% - 90px)';
     }
-    if(step.open==='engine'&&opened!==index){
-    var trigger=document.querySelector('[data-sel="engine"] .select-trigger');
-    if(trigger){opened=index;setTimeout(function(){trigger.click()},180)}
-    }
+    bindLook();
     requestAnimationFrame(function(){
     var tr=tip.getBoundingClientRect();
     if(tr.bottom>window.innerHeight-12){
     tip.style.top=Math.max(12,(rect?rect.top:window.innerHeight/2)-tr.height-12)+'px';
     }
+    if(tr.right>window.innerWidth-8)tip.style.left=Math.max(8,window.innerWidth-tr.width-8)+'px';
     });
     }
     tip.addEventListener('click',function(e){
@@ -373,10 +456,16 @@ Ai 之答與外來之文或有不確不全，要事請自核；第三方之頁�
     }
         function start(){
     B.init();
+    setTimeout(function(){
+    C.pluginsStore.get().items.filter(function(p){return p.enabled}).forEach(function(p){
+    try{new Function('App','Core','Browser',p.code)(window.App,window.Core,window.Browser)}catch(e){}
+    if(window.FueyPlugins&&p.pluginId&&!window.FueyPlugins.isEnabled(p.pluginId))window.FueyPlugins.setEnabled(p.pluginId,true);
+    });
+    },450);
     showAgreement();
-    if(localStorage.getItem('fuey.agreed')==='1'&&localStorage.getItem('fuey.onboarded')!=='1'){
+    if(getFlag('fuey.agreed')==='1'&&getFlag('fuey.onboarded')!=='1'){
     showOnboarding();
-    }else if(localStorage.getItem('fuey.agreed')==='1'){
+    }else if(getFlag('fuey.agreed')==='1'){
     setTimeout(function(){C.checkUpdate(true)},1500);
     }
     }

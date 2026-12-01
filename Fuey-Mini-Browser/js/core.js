@@ -217,6 +217,48 @@
     'ar-SA':{selectFolder:'اختر مجلداً',folderShared:'تمت مشاركة المجلد ({n} ملفات)',folderReadPrompt:'اقرأ الملفات في مجلدي المشترك ثم لخّص أو أجب.',chooseFont:'اختر الخط',groupColor:'لون المجموعة',customColor:'لون مخصص',exportChoose:'اختر البيانات للتصدير',selectAll:'تحديد الكل',exportSelected:'تصدير المحدد',exportBookmarks:'الإشارات',exportShortcuts:'الاختصارات'}
     };
     Object.keys(EXTRA_MORE).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_MORE[code])});
+    var EXTRA_VOICE={
+    'zh-CN':{voiceName:'音色',voiceSpeed:'语速',voiceTest:'测试语音',voiceTestOk:'语音测试成功',voiceTestFail:'语音测试失败：{msg}',voiceTestNeed:'请先填写语音接口和模型',ttsGenerating:'正在生成语音…',ttsFail:'语音合成失败',ttsNotConfigured:'未配置语音模型',ttsBrowserFallback:'未配置语音模型，已使用浏览器语音'},
+    'zh-TW':{voiceName:'音色',voiceSpeed:'語速',voiceTest:'測試語音',voiceTestOk:'語音測試成功',voiceTestFail:'語音測試失敗：{msg}',voiceTestNeed:'請先填寫語音介面與模型',ttsGenerating:'正在生成語音…',ttsFail:'語音合成失敗',ttsNotConfigured:'未設定語音模型',ttsBrowserFallback:'未設定語音模型，已使用瀏覽器語音'},
+    'lzh':{voiceName:'聲',voiceSpeed:'聲速',voiceTest:'試聲',voiceTestOk:'聲成',voiceTestFail:'聲敗：{msg}',voiceTestNeed:'先書接口與模',ttsGenerating:'正製聲…',ttsFail:'製聲敗',ttsNotConfigured:'未設聲模',ttsBrowserFallback:'未設聲模，用遊器之聲'},
+    'en-US':{voiceName:'Voice',voiceSpeed:'Speed',voiceTest:'Test voice',voiceTestOk:'Voice test passed',voiceTestFail:'Voice test failed: {msg}',voiceTestNeed:'Enter the voice endpoint and model first',ttsGenerating:'Generating speech…',ttsFail:'Speech generation failed',ttsNotConfigured:'Voice model is not configured',ttsBrowserFallback:'Voice model not configured; using browser speech'},
+    'ja-JP':{voiceName:'声',voiceSpeed:'速度',voiceTest:'音声をテスト',voiceTestOk:'音声テスト成功',voiceTestFail:'音声テスト失敗：{msg}',voiceTestNeed:'先に音声エンドポイントとモデルを入力してください',ttsGenerating:'音声を生成中…',ttsFail:'音声生成に失敗しました',ttsNotConfigured:'音声モデルが設定されていません',ttsBrowserFallback:'音声モデル未設定のためブラウザ音声を使用します'},
+    'ko-KR':{voiceName:'음색',voiceSpeed:'속도',voiceTest:'음성 테스트',voiceTestOk:'음성 테스트 성공',voiceTestFail:'음성 테스트 실패: {msg}',voiceTestNeed:'먼저 음성 엔드포인트와 모델을 입력하세요',ttsGenerating:'음성 생성 중…',ttsFail:'음성 생성 실패',ttsNotConfigured:'음성 모델이 설정되지 않았습니다',ttsBrowserFallback:'음성 모델이 없어 브라우저 음성을 사용합니다'},
+    'fr-FR':{voiceName:'Voix',voiceSpeed:'Vitesse',voiceTest:'Tester la voix',voiceTestOk:'Test vocal réussi',voiceTestFail:'Échec du test vocal : {msg}',voiceTestNeed:'Renseignez d’abord l’adresse et le modèle vocal',ttsGenerating:'Génération de la voix…',ttsFail:'Échec de la synthèse vocale',ttsNotConfigured:'Modèle vocal non configuré',ttsBrowserFallback:'Modèle vocal absent ; voix du navigateur utilisée'},
+    'de-DE':{voiceName:'Stimme',voiceSpeed:'Geschwindigkeit',voiceTest:'Stimme testen',voiceTestOk:'Stimmentest erfolgreich',voiceTestFail:'Stimmentest fehlgeschlagen: {msg}',voiceTestNeed:'Zuerst Endpunkt und Modell eingeben',ttsGenerating:'Sprache wird erzeugt…',ttsFail:'Sprachausgabe fehlgeschlagen',ttsNotConfigured:'Sprachmodell nicht konfiguriert',ttsBrowserFallback:'Kein Sprachmodell; Browserstimme wird verwendet'},
+    'es-ES':{voiceName:'Voz',voiceSpeed:'Velocidad',voiceTest:'Probar voz',voiceTestOk:'Prueba de voz correcta',voiceTestFail:'Prueba de voz fallida: {msg}',voiceTestNeed:'Introduce primero el endpoint y el modelo de voz',ttsGenerating:'Generando voz…',ttsFail:'Error al generar la voz',ttsNotConfigured:'Modelo de voz no configurado',ttsBrowserFallback:'Sin modelo de voz; se usa la voz del navegador'},
+    'ru-RU':{voiceName:'Голос',voiceSpeed:'Скорость',voiceTest:'Проверить голос',voiceTestOk:'Проверка голоса успешна',voiceTestFail:'Ошибка проверки голоса: {msg}',voiceTestNeed:'Сначала укажите адрес и модель голоса',ttsGenerating:'Создание речи…',ttsFail:'Не удалось создать речь',ttsNotConfigured:'Голосовая модель не настроена',ttsBrowserFallback:'Модель не настроена; используется голос браузера'},
+    'pt-BR':{voiceName:'Voz',voiceSpeed:'Velocidade',voiceTest:'Testar voz',voiceTestOk:'Teste de voz aprovado',voiceTestFail:'Falha no teste de voz: {msg}',voiceTestNeed:'Informe primeiro o endpoint e o modelo de voz',ttsGenerating:'Gerando voz…',ttsFail:'Falha ao gerar voz',ttsNotConfigured:'Modelo de voz não configurado',ttsBrowserFallback:'Sem modelo de voz; usando a voz do navegador'},
+    'it-IT':{voiceName:'Voce',voiceSpeed:'Velocità',voiceTest:'Prova voce',voiceTestOk:'Test voce riuscito',voiceTestFail:'Test voce fallito: {msg}',voiceTestNeed:'Inserisci prima endpoint e modello vocale',ttsGenerating:'Generazione voce…',ttsFail:'Generazione voce non riuscita',ttsNotConfigured:'Modello vocale non configurato',ttsBrowserFallback:'Modello vocale assente; uso la voce del browser'},
+    'ar-SA':{voiceName:'الصوت',voiceSpeed:'السرعة',voiceTest:'اختبار الصوت',voiceTestOk:'نجح اختبار الصوت',voiceTestFail:'فشل اختبار الصوت: {msg}',voiceTestNeed:'أدخل عنوان الصوت والطراز أولاً',ttsGenerating:'جارٍ إنشاء الصوت…',ttsFail:'فشل إنشاء الصوت',ttsNotConfigured:'لم يتم إعداد طراز الصوت',ttsBrowserFallback:'لا يوجد طراز صوت؛ سيُستخدم صوت المتصفح'}
+    };
+    Object.keys(EXTRA_VOICE).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_VOICE[code])});
+    var EXTRA_USER={
+    'zh-CN':{user:'用户',userConfig:'用户配置',userName:'用户名',requirePassword:'在做出重要抉择时使用密码',setPasswordHint:'请设置一个密码，防止我做出一些后悔的事',passwordMismatch:'两次输入的密码不一致',passwordTooShort:'密码至少需要 4 位',changePassword:'修改密码',passwordSet:'密码已设置',enterPassword:'请输入密码以继续',wrongPassword:'密码错误'},
+    'zh-TW':{user:'使用者',userConfig:'使用者設定',userName:'使用者名稱',requirePassword:'做出重要決定時使用密碼',setPasswordHint:'請設定一個密碼，防止我做出一些後悔的事',passwordMismatch:'兩次輸入的密碼不一致',passwordTooShort:'密碼至少需要 4 位',changePassword:'修改密碼',passwordSet:'密碼已設定',enterPassword:'請輸入密碼以繼續',wrongPassword:'密碼錯誤'},
+    'lzh':{user:'用戶',userConfig:'用戶之設',userName:'用戶名',requirePassword:'要決之時用密',setPasswordHint:'請設一密，防吾行悔事',passwordMismatch:'二密不合',passwordTooShort:'密至少四位',changePassword:'改密',passwordSet:'密已設',enterPassword:'請入密以續',wrongPassword:'密誤'},
+    'en-US':{user:'User',userConfig:'User profile',userName:'User name',requirePassword:'Use a password for important decisions',setPasswordHint:'Set a password to stop me from doing something I might regret',passwordMismatch:'The passwords do not match',passwordTooShort:'Password must be at least 4 characters',changePassword:'Change password',passwordSet:'Password set',enterPassword:'Enter your password to continue',wrongPassword:'Incorrect password'},
+    'ja-JP':{user:'ユーザー',userConfig:'ユーザー設定',userName:'ユーザー名',requirePassword:'重要な決定にパスワードを使う',setPasswordHint:'後悔しないよう、パスワードを設定してください',passwordMismatch:'パスワードが一致しません',passwordTooShort:'パスワードは4文字以上必要です',changePassword:'パスワードを変更',passwordSet:'パスワードを設定しました',enterPassword:'続行するにはパスワードを入力してください',wrongPassword:'パスワードが違います'},
+    'ko-KR':{user:'사용자',userConfig:'사용자 설정',userName:'사용자 이름',requirePassword:'중요한 결정에 비밀번호 사용',setPasswordHint:'후회할 일을 막기 위해 비밀번호를 설정하세요',passwordMismatch:'비밀번호가 일치하지 않습니다',passwordTooShort:'비밀번호는 4자 이상이어야 합니다',changePassword:'비밀번호 변경',passwordSet:'비밀번호가 설정되었습니다',enterPassword:'계속하려면 비밀번호를 입력하세요',wrongPassword:'비밀번호가 틀렸습니다'},
+    'fr-FR':{user:'Utilisateur',userConfig:'Profil utilisateur',userName:'Nom d’utilisateur',requirePassword:'Utiliser un mot de passe pour les décisions importantes',setPasswordHint:'Définissez un mot de passe pour éviter un regret',passwordMismatch:'Les mots de passe ne correspondent pas',passwordTooShort:'Le mot de passe doit contenir au moins 4 caractères',changePassword:'Changer le mot de passe',passwordSet:'Mot de passe défini',enterPassword:'Saisissez votre mot de passe pour continuer',wrongPassword:'Mot de passe incorrect'},
+    'de-DE':{user:'Benutzer',userConfig:'Benutzerprofil',userName:'Benutzername',requirePassword:'Passwort für wichtige Entscheidungen verwenden',setPasswordHint:'Lege ein Passwort fest, damit ich nichts Bereutes tue',passwordMismatch:'Die Passwörter stimmen nicht überein',passwordTooShort:'Das Passwort muss mindestens 4 Zeichen haben',changePassword:'Passwort ändern',passwordSet:'Passwort festgelegt',enterPassword:'Passwort eingeben, um fortzufahren',wrongPassword:'Falsches Passwort'},
+    'es-ES':{user:'Usuario',userConfig:'Perfil de usuario',userName:'Nombre de usuario',requirePassword:'Usar contraseña en decisiones importantes',setPasswordHint:'Define una contraseña para evitar que haga algo de lo que me arrepienta',passwordMismatch:'Las contraseñas no coinciden',passwordTooShort:'La contraseña debe tener al menos 4 caracteres',changePassword:'Cambiar contraseña',passwordSet:'Contraseña establecida',enterPassword:'Introduce tu contraseña para continuar',wrongPassword:'Contraseña incorrecta'},
+    'ru-RU':{user:'Пользователь',userConfig:'Профиль пользователя',userName:'Имя пользователя',requirePassword:'Использовать пароль для важных решений',setPasswordHint:'Задайте пароль, чтобы я не сделал то, о чём вы пожалеете',passwordMismatch:'Пароли не совпадают',passwordTooShort:'Пароль должен быть не короче 4 символов',changePassword:'Изменить пароль',passwordSet:'Пароль установлен',enterPassword:'Введите пароль, чтобы продолжить',wrongPassword:'Неверный пароль'},
+    'pt-BR':{user:'Usuário',userConfig:'Perfil do usuário',userName:'Nome de usuário',requirePassword:'Usar senha em decisões importantes',setPasswordHint:'Defina uma senha para evitar que eu faça algo lamentável',passwordMismatch:'As senhas não coincidem',passwordTooShort:'A senha precisa ter pelo menos 4 caracteres',changePassword:'Alterar senha',passwordSet:'Senha definida',enterPassword:'Digite sua senha para continuar',wrongPassword:'Senha incorreta'},
+    'it-IT':{user:'Utente',userConfig:'Profilo utente',userName:'Nome utente',requirePassword:'Usa una password per le decisioni importanti',setPasswordHint:'Imposta una password per evitare scelte di cui pentirti',passwordMismatch:'Le password non coincidono',passwordTooShort:'La password deve avere almeno 4 caratteri',changePassword:'Cambia password',passwordSet:'Password impostata',enterPassword:'Inserisci la password per continuare',wrongPassword:'Password errata'},
+    'ar-SA':{user:'المستخدم',userConfig:'ملف المستخدم',userName:'اسم المستخدم',requirePassword:'استخدام كلمة مرور للقرارات المهمة',setPasswordHint:'عيّن كلمة مرور لمنع اتخاذ قرار تندم عليه',passwordMismatch:'كلمتا المرور غير متطابقتين',passwordTooShort:'يجب ألا تقل كلمة المرور عن 4 أحرف',changePassword:'تغيير كلمة المرور',passwordSet:'تم تعيين كلمة المرور',enterPassword:'أدخل كلمة المرور للمتابعة',wrongPassword:'كلمة المرور غير صحيحة'}
+    };
+    Object.keys(EXTRA_USER).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_USER[code])});
+    var EXTRA_POS={
+    'zh-CN':{positionX:'左右',positionY:'上下'},'zh-TW':{positionX:'左右',positionY:'上下'},'lzh':{positionX:'左右',positionY:'上下'},'en-US':{positionX:'Horizontal',positionY:'Vertical'},'ja-JP':{positionX:'左右',positionY:'上下'},'ko-KR':{positionX:'좌우',positionY:'상하'},'fr-FR':{positionX:'Horizontal',positionY:'Vertical'},'de-DE':{positionX:'Horizontal',positionY:'Vertikal'},'es-ES':{positionX:'Horizontal',positionY:'Vertical'},'ru-RU':{positionX:'По горизонтали',positionY:'По вертикали'},'pt-BR':{positionX:'Horizontal',positionY:'Vertical'},'it-IT':{positionX:'Orizzontale',positionY:'Verticale'},'ar-SA':{positionX:'أفقي',positionY:'عمودي'}
+    };
+    Object.keys(EXTRA_POS).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_POS[code])});
+    var EXTRA_FOLLOW={ 'zh-CN':{followSystem:'跟随系统'},'zh-TW':{followSystem:'跟隨系統'},'lzh':{followSystem:'隨系統'},'en-US':{followSystem:'Follow system'},'ja-JP':{followSystem:'システムに従う'},'ko-KR':{followSystem:'시스템 설정'},'fr-FR':{followSystem:'Suivre le système'},'de-DE':{followSystem:'Systemeinstellung'},'es-ES':{followSystem:'Seguir sistema'},'ru-RU':{followSystem:'Как в системе'},'pt-BR':{followSystem:'Seguir sistema'},'it-IT':{followSystem:'Segui sistema'},'ar-SA':{followSystem:'حسب النظام'} };
+    Object.keys(EXTRA_FOLLOW).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_FOLLOW[code])});
+    var EXTRA_TITLE={'zh-CN':{homeTitle:'主页标题',customTitle:'自定义标题'},'zh-TW':{homeTitle:'首頁標題',customTitle:'自訂標題'},'lzh':{homeTitle:'主頁題',customTitle:'自定題'},'en-US':{homeTitle:'Home title',customTitle:'Custom title'},'ja-JP':{homeTitle:'ホームタイトル',customTitle:'カスタムタイトル'},'ko-KR':{homeTitle:'홈 제목',customTitle:'사용자 지정 제목'},'fr-FR':{homeTitle:'Titre d’accueil',customTitle:'Titre personnalisé'},'de-DE':{homeTitle:'Startseitentitel',customTitle:'Eigener Titel'},'es-ES':{homeTitle:'Título de inicio',customTitle:'Título personalizado'},'ru-RU':{homeTitle:'Заголовок главной',customTitle:'Свой заголовок'},'pt-BR':{homeTitle:'Título inicial',customTitle:'Título personalizado'},'it-IT':{homeTitle:'Titolo home',customTitle:'Titolo personalizzato'},'ar-SA':{homeTitle:'عنوان الصفحة الرئيسية',customTitle:'عنوان مخصص'}};
+    Object.keys(EXTRA_TITLE).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_TITLE[code])});
+    var EXTRA_CURRENT={'zh-CN':{currentChat:'当前对话',thinkingEmpty:'模型未返回思考内容'},'zh-TW':{currentChat:'目前對話',thinkingEmpty:'模型未回傳思考內容'},'lzh':{currentChat:'今談',thinkingEmpty:'模未出思'},'en-US':{currentChat:'Current chat',thinkingEmpty:'The model returned no thinking content'},'ja-JP':{currentChat:'現在の会話',thinkingEmpty:'モデルは思考内容を返しませんでした'},'ko-KR':{currentChat:'현재 대화',thinkingEmpty:'모델이 사고 내용을 반환하지 않았습니다'},'fr-FR':{currentChat:'Conversation actuelle',thinkingEmpty:'Le modèle n’a renvoyé aucun raisonnement'},'de-DE':{currentChat:'Aktuelle Unterhaltung',thinkingEmpty:'Das Modell hat keinen Denktext zurückgegeben'},'es-ES':{currentChat:'Conversación actual',thinkingEmpty:'El modelo no devolvió contenido de pensamiento'},'ru-RU':{currentChat:'Текущий чат',thinkingEmpty:'Модель не вернула рассуждения'},'pt-BR':{currentChat:'Conversa atual',thinkingEmpty:'O modelo não retornou conteúdo de raciocínio'},'it-IT':{currentChat:'Chat attuale',thinkingEmpty:'Il modello non ha restituito contenuto di ragionamento'},'ar-SA':{currentChat:'المحادثة الحالية',thinkingEmpty:'لم يُرجع النموذج محتوى تفكير'}};
+    Object.keys(EXTRA_CURRENT).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_CURRENT[code])});
         C.LANGS=[{code:'system',name:'System'},{code:'zh-CN',name:'简体中文'},{code:'zh-TW',name:'繁體中文'},{code:'lzh',name:'文言文'},{code:'en-US',name:'English'},{code:'ja-JP',name:'日本語'},{code:'ko-KR',name:'한국어'},{code:'fr-FR',name:'Français'},{code:'de-DE',name:'Deutsch'},{code:'es-ES',name:'Español'},{code:'ru-RU',name:'Русский'},{code:'pt-BR',name:'Português'},{code:'it-IT',name:'Italiano'},{code:'ar-SA',name:'العربية'}];
     
     C.resolveLang=function(lang){
@@ -497,8 +539,8 @@
     
     var INC=new URLSearchParams(location.search).has('incognito');
     var STORAGE=INC?sessionStorage:localStorage;
-    var PREFIX='fuey.v26.11.30.0.';
-    C.VERSION='v26.11.30.0';
+    var PREFIX='fuey.v26.12.1.0.';
+    C.VERSION='v26.12.1.0';
     C.isIncognito=INC;
     
     function readStore(name,fb){try{var raw=STORAGE.getItem(PREFIX+name);if(raw===null)return fb;var p=JSON.parse(raw);return p&&typeof p==='object'?p:fb}catch(e){return fb}}
@@ -533,7 +575,27 @@
     };
     C.installCustomFonts();
     
-    C.settingsStore=createStore('settings',{theme:'system',engine:'google',customEngine:{label:'Custom',url:''},githubToken:'',language:'system',zoom:100,bookmarksBarVisible:true,fontFamily:'system',fontScale:1,buttonScale:1,colorBlind:'none',leftHanded:false,homeBackground:'none',homeBackgroundCustom:'',homeBackgroundPos:'50% 50%',customBackgrounds:[],cameraOffset:24,fullscreenHideToolbar:false,aiWorkLabel:true,settingsTab:'appearance'});
+    C.settingsStore=createStore('settings',{theme:'system',engine:'google',customEngine:{label:'Custom',url:''},githubToken:'',language:'system',zoom:100,bookmarksBarVisible:true,fontFamily:'system',fontScale:1,buttonScale:1,colorBlind:'none',leftHanded:false,homeTitle:'Fuey Mini Browser',customHomeTitle:'',homeBackground:'none',homeBackgroundCustom:'',homeBackgroundPos:'50% 50%',customBackgrounds:[],cameraOffset:24,fullscreenHideToolbar:false,aiWorkLabel:true,settingsTab:'appearance'});
+    C.userStore=createStore('user',{items:[],activeId:''});
+    C.ensureUsers=function(){
+    var s=C.userStore.get();
+    if(!s.items||!s.items.length){
+    var id=C.uid();
+    C.userStore.set({items:[{id:id,name:s.name||'',passwordHash:s.passwordHash||'',requirePassword:!!s.requirePassword}],activeId:id});
+    }
+    };
+    C.getActiveUser=function(){
+    C.ensureUsers();
+    var s=C.userStore.get();
+    var u=(s.items||[]).find(function(x){return x.id===s.activeId});
+    if(!u&&s.items.length){u=s.items[0];C.userStore.set({activeId:u.id})}
+    return u||null;
+    };
+    C.updateActiveUser=function(patch){
+    var u=C.getActiveUser();
+    if(!u)return;
+    C.userStore.set(function(s){return{items:s.items.map(function(x){return x.id===u.id?Object.assign({},x,patch):x})}});
+    };
     C.HOME_BACKGROUNDS=[
     {id:'none',nameKey:'bgDefault',file:'',tone:'none'},
     {id:'snow',nameKey:'bgSnow',file:'background.png',tone:'snow'},
@@ -541,7 +603,7 @@
     {id:'danxia',nameKey:'bgDanxia',file:'background_2.png',tone:'danxia'},
     {id:'fluid',nameKey:'bgFluid',file:'background_3.png',tone:'fluid'}
     ];
-    C.aiStore=createStore('ai',{provider:'custom',endpoint:'',apiKey:'',chat:{model:'',temperature:.7,thinking:'medium',persona:'general'},translate:{model:'',temperature:.3,thinking:'off',target:'zh-CN'},voice:{provider:'openai',endpoint:'',apiKey:'',model:''}});
+    C.aiStore=createStore('ai',{provider:'custom',endpoint:'',apiKey:'',chat:{model:'',temperature:.7,thinking:'medium',persona:'general'},translate:{model:'',temperature:.3,thinking:'off',target:'zh-CN'},voice:{provider:'openai',endpoint:'',apiKey:'',model:'',voice:'alloy',speed:1}});
     C.githubStore=createStore('github',{query:'',items:[],total:0,message:''});
     C.titlesStore=createStore('titles',{items:{}});
     C.builtinPluginsStore=createStore('builtinPlugins',{enabled:{}});
@@ -572,8 +634,8 @@
     
     var MASTER='fuey.master.';
     function getMasterKey(){
-    var raw=localStorage.getItem(MASTER);
-    if(!raw){var bytes=crypto.getRandomValues(new Uint8Array(32));raw=btoa(String.fromCharCode.apply(null,bytes));localStorage.setItem(MASTER,raw)}
+    var raw=STORAGE.getItem(MASTER);
+    if(!raw){var bytes=crypto.getRandomValues(new Uint8Array(32));raw=btoa(String.fromCharCode.apply(null,bytes));STORAGE.setItem(MASTER,raw)}
     return crypto.subtle.importKey('raw',Uint8Array.from(atob(raw),function(c){return c.charCodeAt(0)}),'AES-GCM',false,['encrypt','decrypt']);
     }
     
@@ -748,8 +810,39 @@
     next(0);
     };
     
+    C.hashText=function(text){
+    var value=String(text||'');
+    if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+    return crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,'0')}).join('');
+    });
+    }
+    var h=0;for(var i=0;i<value.length;i++){h=(h*31+value.charCodeAt(i))|0}
+    return Promise.resolve('fallback'+Math.abs(h));
+    };
+    C.askPassword=function(onOk,targetHash){
+    var body=document.createElement('div');
+    body.innerHTML='<div class="modal-field"><span class="modal-field-label">'+C.t('enterPassword')+'</span><input class="input" type="password" data-verify-password autocomplete="off"></div>';
+    var modal=C.openModal({title:C.t('enterPassword'),body:body,confirmText:C.t('confirm'),onConfirm:function(){
+    var value=body.querySelector('[data-verify-password]').value;
+    var user=C.getActiveUser();
+    var hash=targetHash||(user?user.passwordHash:'');
+    C.hashText(value).then(function(h){
+    if(h===hash){modal.close();onOk()}else{C.toast(C.t('wrongPassword'),'error')}
+    });
+    return false;
+    }});
+    };
     C.confirmDialog=function(text,onConfirm,opts){
     opts=opts||{};
+    var user=C.getActiveUser();
+    if(user&&user.requirePassword&&user.passwordHash){
+    C.askPassword(function(){C.openConfirmModal(text,onConfirm,opts)});
+    return;
+    }
+    return C.openConfirmModal(text,onConfirm,opts);
+    };
+    C.openConfirmModal=function(text,onConfirm,opts){
     var body=document.createElement('div');
     body.className='confirm-message';
     body.textContent=text;
@@ -770,6 +863,7 @@
     el.append(trigger);
     var menu=document.createElement('div');
     menu.className='select-menu';
+    if(options.zIndex)menu.style.zIndex=options.zIndex;
     menu.hidden=true;
     document.body.append(menu);
     var value=options.value;
@@ -898,4 +992,64 @@
     external:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg>',
     game:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a5 5 0 0 1 5 5v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a5 5 0 0 1 5-5z"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18 11h.01"/></svg>'
     };
+    C.initCustomScrollbars=function(){
+    if(document.querySelector('.fuey-scroll-thumb'))return;
+    var thumb=document.createElement('div');
+    thumb.className='fuey-scroll-thumb';
+    document.body.append(thumb);
+    var active=null,drag=null,timer=null;
+    function docEl(){return document.scrollingElement||document.documentElement}
+    function canScroll(el){return el&&el.nodeType===1&&el.scrollHeight>el.clientHeight+2}
+    function hide(){thumb.classList.remove('is-visible')}
+    function show(el){
+    if(!canScroll(el))return;
+    active=el;
+    var rect=el===docEl()?{top:0,right:window.innerWidth,bottom:window.innerHeight}:el.getBoundingClientRect();
+    var trackTop=rect.top+4;
+    var trackH=Math.max(20,(rect.bottom-rect.top)-8);
+    var th=Math.max(28,trackH*(el.clientHeight/el.scrollHeight));
+    var maxScroll=el.scrollHeight-el.clientHeight;
+    var top=trackTop+(maxScroll?el.scrollTop/maxScroll:0)*(trackH-th);
+    thumb.style.top=Math.max(2,top)+'px';
+    thumb.style.height=th+'px';
+    thumb.style.left=(rect.right-11)+'px';
+    thumb.classList.add('is-visible');
+    clearTimeout(timer);
+    timer=setTimeout(hide,1100);
+    }
+    document.addEventListener('scroll',function(e){
+    var el=e.target;
+    if(el===document)el=docEl();
+    if(canScroll(el))show(el);
+    },true);
+    document.addEventListener('wheel',function(e){
+    var el=e.target;
+    while(el&&el!==document.body){
+    if(canScroll(el)){show(el);return}
+    el=el.parentElement;
+    }
+    show(docEl());
+    },{passive:true,capture:true});
+    document.addEventListener('input',function(){hide()},true);
+    document.addEventListener('focusin',function(e){if(e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName))hide()},true);
+    thumb.addEventListener('pointerdown',function(e){
+    if(!active)return;
+    e.preventDefault();
+    drag={y:e.clientY,scroll:active.scrollTop,el:active};
+    thumb.setPointerCapture(e.pointerId);
+    });
+    thumb.addEventListener('pointermove',function(e){
+    if(!drag)return;
+    var rect=drag.el===docEl()?{height:window.innerHeight}:drag.el.getBoundingClientRect();
+    var trackH=Math.max(20,rect.height-8);
+    var th=Math.max(28,trackH*(drag.el.clientHeight/drag.el.scrollHeight));
+    var maxScroll=drag.el.scrollHeight-drag.el.clientHeight;
+    drag.el.scrollTop=drag.scroll+(e.clientY-drag.y)*maxScroll/Math.max(1,trackH-th);
+    show(drag.el);
+    });
+    function end(){drag=null}
+    thumb.addEventListener('pointerup',end);
+    thumb.addEventListener('pointercancel',end);
+    };
+    C.initCustomScrollbars();
     })();

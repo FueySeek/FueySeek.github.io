@@ -1,1 +1,1 @@
-window.FUEY_UPDATE={"version":"v26.11.30.0","url":"https://github.com/FueySeek/Fuey-Mini-Browser","notes":"Fuey Mini Browser update channel"};
+window.FUEY_UPDATE={"version":"v26.12.1.0","url":"https://github.com/FueySeek/Fuey-Mini-Browser","notes":"Fuey Mini Browser update channel"};

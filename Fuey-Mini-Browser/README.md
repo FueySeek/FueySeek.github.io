@@ -10,7 +10,7 @@ A local-first, static, mobile-friendly browser front end.
 
 [简体中文](#简体中文) · [繁體中文](#繁體中文) · [文言文](#文言文) · [English](#english) · [日本語](#日本語) · [한국어](#한국어) · [Français](#français) · [Deutsch](#deutsch) · [Español](#español) · [Русский](#русский) · [Português](#português) · [Italiano](#italiano) · [العربية](#العربية)
 
-> API reference, plugin development and known issues are documented once below in [Public API](#public-api--公开-api) and [Known Issues](#known-issues--已知问题).
+> API reference, plugin development and known issues are documented once below in [Public API](#public-api--公开-api), [Plugin development](#plugin-development--插件开发) and [Known Issues](#known-issues--已知问题).
 
 ---
 
@@ -464,16 +464,358 @@ Upload from Settings → Plugins → Add:
 ```text
 my-plugin.zip
 ├── index.js
-└── manifest.json   (optional)
+└── manifest.json
 ```
 
-`manifest.json`:
+The two files must be at the ZIP root, not inside a folder. `manifest.json` must contain an `id` that exactly matches the id passed to `FueyPlugins.register()`. See [Plugin development](#plugin-development--插件开发) for the full manifest schema, lifecycle, settings, examples and limitations.
+
+### Plugin development / 插件开发
+
+Fuey Mini Browser 支持两种插件：
+
+- 内置插件：位于 `plugins/`，随项目源码加载。
+- 外部插件：在「插件」页面导入 ZIP，不需要修改项目源码。
+
+插件运行在主页面，拥有与页面脚本相同的权限：可以访问 DOM、`localStorage`、网络请求和 `App` / `Core` / `Browser` API。只应安装可信来源的插件。
+
+#### 运行机制
+
+外部插件入口由 `index.js` 提供，实际执行方式等价于：
+
+```js
+new Function('App', 'Core', 'Browser', code)(
+  window.App,
+  window.Core,
+  window.Browser
+);
+```
+
+入口代码必须调用：
+
+```js
+window.FueyPlugins.register(id, {
+  activate: function (manual) {},
+  deactivate: function () {}
+});
+```
+
+`id` 必须与 `manifest.json` 的 `id` 完全一致。否则插件页面上的开关无法正确停用插件。
+
+`activate(manual)` 的 `manual` 含义：
+
+- `true`：用户从插件页面手动启用。
+- `false`：页面启动时自动恢复已启用插件。
+
+`deactivate()` 必须移除 `activate()` 添加的所有内容：DOM、`<style>`、事件监听、定时器、`MutationObserver`、网络轮询以及全屏/媒体流等浏览器状态。
+
+刷新后已启用的外部插件会自动执行。`activate()` 必须可重复调用而不重复插入 UI：
+
+```js
+function activate() {
+  if (root) return;
+}
+```
+
+#### ZIP 结构
+
+ZIP 根目录必须直接包含：
+
+```text
+my-plugin.zip
+├── manifest.json
+└── index.js
+```
+
+不能是：
+
+```text
+my-plugin.zip
+└── my-plugin/
+    ├── manifest.json
+    └── index.js
+```
+
+导入器只读取 ZIP 根部的 `index.js` 和 `manifest.json`。如果 `index.js` 位于子目录，会提示 `index.js missing`。
+
+ZIP 中的其他文件不会在运行时提供给插件。插件样式、图片和字体必须内联到 `index.js`，或使用远程 HTTPS / Data URL。
+
+#### manifest.json
 
 ```json
-{ "name": "My Plugin", "version": "1.0.0" }
+{
+  "id": "com.example.hello",
+  "name": "Hello Button",
+  "version": "1.0.0",
+  "settings": {
+    "text": "Hello"
+  }
+}
 ```
 
-`index.js` is executed once with the arguments `(App, Core, Browser)`. There is no sandbox, permission system or unload hook for imported plugins; only register lifecycle handlers if needed.
+| 字段 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `id` | 强烈建议必填 | string | 唯一标识，建议使用反向域名；必须与 `register()` 的 id 一致，且不能与内置插件冲突 |
+| `name` | 建议 | string | 插件显示名称；缺省时使用 ZIP 文件名 |
+| `version` | 建议 | string | 插件版本；缺省为 `1.0` |
+| `settings` | 可选 | object | 初始设置，显示在插件卡片的 Settings JSON 中 |
+
+内置插件 id 为 `fullscreen`、`camera-safe`、`ai-work`，外部插件不要复用。
+
+#### 最小外部插件
+
+`manifest.json`：
+
+```json
+{
+  "id": "com.example.hello",
+  "name": "Hello Button",
+  "version": "1.0.0",
+  "settings": {
+    "text": "Hello"
+  }
+}
+```
+
+`index.js`：
+
+```js
+(function () {
+  'use strict';
+
+  var button = null;
+  var style = null;
+
+  function settings() {
+    var items = Core.pluginsStore.get().items || [];
+    var item = items.find(function (plugin) {
+      return plugin.pluginId === 'com.example.hello';
+    });
+    return item && item.settings ? item.settings : {};
+  }
+
+  function activate() {
+    if (button) return;
+
+    style = document.createElement('style');
+    style.textContent = [
+      '.hello-plugin-button{position:fixed;right:20px;bottom:20px;z-index:9000;',
+      'padding:0 18px;height:42px;border:1px solid var(--border);',
+      'border-radius:999px;background:var(--bg-elev);color:var(--text);',
+      'box-shadow:var(--shadow-md)}',
+      '.hello-plugin-button:hover{color:var(--accent);border-color:var(--accent)}'
+    ].join('');
+    document.head.append(style);
+
+    button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'hello-plugin-button';
+    button.textContent = settings().text || 'Hello';
+    button.addEventListener('click', function () {
+      Core.toast(button.textContent);
+    });
+    document.body.append(button);
+  }
+
+  function deactivate() {
+    if (button && button.parentNode) button.remove();
+    if (style && style.parentNode) style.remove();
+    button = null;
+    style = null;
+  }
+
+  window.FueyPlugins.register('com.example.hello', {
+    activate: activate,
+    deactivate: deactivate
+  });
+})();
+```
+
+打包时直接选中 `manifest.json` 和 `index.js` 压缩，不要压缩外层文件夹。
+
+#### 插件设置
+
+插件卡片的齿轮编辑的是任意 JSON 对象，保存在 `pluginsStore` 中。插件自身可以这样读取：
+
+```js
+function getPluginSettings() {
+  var items = Core.pluginsStore.get().items || [];
+  var item = items.find(function (plugin) {
+    return plugin.pluginId === 'com.example.hello';
+  });
+  return item && item.settings ? item.settings : {};
+}
+```
+
+Settings JSON 保存后不会自动通知插件。可以订阅：
+
+```js
+var unsubscribe = Core.pluginsStore.subscribe(function () {
+  render();
+});
+```
+
+并在 `deactivate()` 中调用 `unsubscribe()`。插件设置不要保存 API 密钥等敏感信息，插件数据没有额外加密。
+
+#### 样式约定
+
+外部插件没有独立 CSS 文件可加载。请把样式写成字符串，在 `activate()` 中插入 `<style>`，在 `deactivate()` 中移除。
+
+使用主题变量保持明暗主题一致：
+
+```css
+var(--bg)
+var(--bg-elev)
+var(--bg-hover)
+var(--text)
+var(--text-dim)
+var(--text-faint)
+var(--border)
+var(--border-strong)
+var(--accent)
+var(--accent-soft)
+var(--danger)
+var(--shadow-md)
+var(--r-sm)
+var(--r-md)
+var(--r-lg)
+var(--r-pill)
+```
+
+插件 UI 需要同时适配手机 360px / 480px / 720px 断点和左撇子模式。
+
+#### 内置插件
+
+内置插件位于 `plugins/`：
+
+```js
+(function () {
+  'use strict';
+
+  var root = null;
+
+  function activate() {
+    if (root) return;
+    root = document.createElement('div');
+    root.className = 'my-plugin-root';
+    document.body.append(root);
+  }
+
+  function deactivate() {
+    if (root && root.parentNode) root.remove();
+    root = null;
+  }
+
+  window.FueyPlugins.register('my-plugin', {
+    activate: activate,
+    deactivate: deactivate
+  });
+})();
+```
+
+接入步骤：
+
+1. 在 `plugins/` 创建脚本。
+2. 在 `index.html` 中添加 `<script src="./plugins/my-plugin.js"></script>`，必须放在 `plugins/manager.js` 之后。
+3. 在 `js/core.js` 的 `C.BUILTIN_PLUGINS` 中注册：
+
+```js
+C.BUILTIN_PLUGINS = [
+  { id: 'fullscreen', nameKey: 'pluginFullscreen', descKey: 'pluginFullscreenDesc' },
+  { id: 'camera-safe', nameKey: 'pluginCamera', descKey: 'pluginCameraDesc' },
+  { id: 'ai-work', nameKey: 'pluginAiWork', descKey: 'pluginAiWorkDesc' },
+  { id: 'my-plugin', nameKey: 'pluginMyName', descKey: 'pluginMyDesc' }
+];
+```
+
+4. 在语言表中添加 `pluginMyName` 和 `pluginMyDesc`。
+5. 需要设置齿轮时，在 `js/pages.js` 的 `openPluginSettings` 中增加对应分支。当前只有 `fullscreen`、`camera-safe`、`ai-work` 有专用设置面板。
+
+内置插件启用状态保存在 `builtinPluginsStore.enabled`。
+
+#### 可用 API
+
+插件入口直接获得 `App`、`Core`、`Browser`。完整 API 表见上方的 [Core](#core)、[Browser](#browser)、[App](#app) 和 [Plugins](#plugins)。
+
+常用接口：
+
+| API | 说明 |
+|---|---|
+| `Core.t(key)` | 当前语言文案 |
+| `Core.toast(message, type)` | 提示，`type` 可为 `error` |
+| `Core.openModal(options)` | 自定义弹窗，`body` 必须是 DOM 元素 |
+| `Core.confirmDialog(text, onConfirm)` | 确认弹窗 |
+| `Core.createSelect(options)` | 项目统一下拉框 |
+| `Core.uid()` | 唯一 id |
+| `Core.escapeHtml(text)` | HTML 转义 |
+| `Core.ICONS` | 内置 SVG 图标 |
+| `Core.settingsStore` | 设置读写与订阅 |
+| `Core.pluginsStore` | 外部插件列表与设置 |
+| `Browser.navigatePage(route)` | 切换内置页面 |
+| `Browser.openUrl(url)` | 当前标签打开网址 |
+| `Browser.newTab(entry)` | 新建标签 |
+| `Browser.closeTab(id)` | 关闭标签 |
+| `Browser.currentTab()` | 当前标签 |
+| `Browser.getPageText()` | 当前内置页面可见文本 |
+| `Browser.renderMarkdown(text)` | Markdown 转 HTML |
+| `Browser.registerPage(route, definition)` | 注册自定义页面 |
+| `App.openAiDrawer()` | 打开 AI 抽屉 |
+| `App.openAiSend(text)` | 打开 AI 并发送文本 |
+| `App.openAiTask(label, prompt)` | 显示标签，携带隐藏任务指令 |
+| `App.openAiTranslate()` | 翻译当前页面 |
+
+`Core.openModal` 示例：
+
+```js
+var body = document.createElement('div');
+body.innerHTML = '<div class="modal-field"><input class="input" data-name></div>';
+
+var modal = Core.openModal({
+  title: 'Example',
+  body: body,
+  confirmText: 'Save',
+  onConfirm: function () {
+    return true;
+  }
+});
+```
+
+`onConfirm` 返回 `false` 时弹窗不会关闭；`Core.openModal` 返回 `{ close }`。
+
+#### 安全要求
+
+插件代码没有沙箱、权限系统和代码签名，必须按本机程序对待：
+
+- 只从可信来源安装插件。
+- 不窃取 AI 密钥、密码、书签、聊天记录或用户配置。
+- 不静默上传本地数据。
+- 不向主页面注入远程脚本。
+- 不修改安全相关设置而不提示用户。
+- 不长期占用摄像头、麦克风、屏幕共享。
+- `deactivate()` 后不继续运行定时器或网络请求。
+
+#### 限制
+
+- 只执行 `index.js`，ZIP 内其他文件不会提供给运行时。
+- 不支持 `import` / `export`、CommonJS、JSX、TypeScript。
+- 不支持相对路径 `fetch('./asset.png')`。
+- 不支持通过相对文件加载 Service Worker / Web Worker。
+- 不能绕过 iframe 跨域读取网页内容。
+- `Browser.getPageText()` 主要用于内置页面；网页正文抓取可能被跨域策略阻止。
+- 插件 API 可能随版本调整，升级后需要回归测试。
+
+#### 测试清单
+
+- ZIP 根部直接包含 `manifest.json` 和 `index.js`。
+- `manifest.id` 与 `register()` 的 id 一致。
+- 首次启用能正常显示 UI。
+- 关闭开关后 UI、样式、事件、定时器全部清除。
+- 再次启用不会出现两份 UI。
+- 刷新页面后已启用插件能自动恢复。
+- 明暗主题下文字和背景可读。
+- 左撇子模式下位置合理。
+- 手机 360px 宽度没有横向溢出。
+- 控制台没有异常。
+- 删除插件后没有残留 DOM 或定时器。
 
 ### Update protocol
 
@@ -481,7 +823,7 @@ my-plugin.zip
 
 ```js
 window.FUEY_UPDATE = {
-  version: "v26.11.30.0",
+  version: "v26.12.1.0",
   url: "https://github.com/FueySeek/Fuey-Mini-Browser"
 };
 ```
@@ -504,7 +846,7 @@ iframe.contentWindow.postMessage({
   theme: 'dark',        // 'light' | 'dark'
   handed: 'right',      // 'left' | 'right'
   lang: 'en',           // game language code
-  version: 'v26.11.30.0'
+  version: 'v26.12.1.0'
 }, '*');
 ```
 
