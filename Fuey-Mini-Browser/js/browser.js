@@ -7,7 +7,7 @@
     B.getPage=function(r){return PAGES[r]};
     
     var incognito=C.isIncognito;
-    var tabsState=incognito?null:(function(){try{var raw=localStorage.getItem('fuey.v26.12.1.0.tabs');return raw?JSON.parse(raw):null}catch(e){return null}})();
+    var tabsState=incognito?null:(function(){try{var raw=localStorage.getItem('fuey.v26.12.2.0.tabs');return raw?JSON.parse(raw):null}catch(e){return null}})();
     if(!tabsState)tabsState={list:[{id:C.uid(),history:[{kind:'page',route:'/home'}],index:0,groupId:null}],activeId:null,groups:[]};
     if(!tabsState.list.length)tabsState.list=[{id:C.uid(),history:[{kind:'page',route:'/home'}],index:0,groupId:null}];
     if(!tabsState.activeId||!tabsState.list.some(function(t){return t.id===tabsState.activeId}))tabsState.activeId=tabsState.list[0].id;
@@ -15,7 +15,7 @@
     
     function currentTab(){return tabsState.list.find(function(t){return t.id===tabsState.activeId})}
     function currentEntry(){var t=currentTab();return t?t.history[t.index]:null}
-    function save(){if(!incognito)try{localStorage.setItem('fuey.v26.12.1.0.tabs',JSON.stringify(tabsState))}catch(e){}}
+    function save(){if(!incognito)try{localStorage.setItem('fuey.v26.12.2.0.tabs',JSON.stringify(tabsState))}catch(e){}}
     B.currentTab=currentTab;B.currentEntry=currentEntry;
     function replaceTab(tab){tabsState.list=tabsState.list.map(function(t){return t.id===tab.id?tab:t})}
     function trackHistory(entry){

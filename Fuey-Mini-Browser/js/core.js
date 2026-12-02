@@ -259,6 +259,16 @@
     Object.keys(EXTRA_TITLE).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_TITLE[code])});
     var EXTRA_CURRENT={'zh-CN':{currentChat:'当前对话',thinkingEmpty:'模型未返回思考内容'},'zh-TW':{currentChat:'目前對話',thinkingEmpty:'模型未回傳思考內容'},'lzh':{currentChat:'今談',thinkingEmpty:'模未出思'},'en-US':{currentChat:'Current chat',thinkingEmpty:'The model returned no thinking content'},'ja-JP':{currentChat:'現在の会話',thinkingEmpty:'モデルは思考内容を返しませんでした'},'ko-KR':{currentChat:'현재 대화',thinkingEmpty:'모델이 사고 내용을 반환하지 않았습니다'},'fr-FR':{currentChat:'Conversation actuelle',thinkingEmpty:'Le modèle n’a renvoyé aucun raisonnement'},'de-DE':{currentChat:'Aktuelle Unterhaltung',thinkingEmpty:'Das Modell hat keinen Denktext zurückgegeben'},'es-ES':{currentChat:'Conversación actual',thinkingEmpty:'El modelo no devolvió contenido de pensamiento'},'ru-RU':{currentChat:'Текущий чат',thinkingEmpty:'Модель не вернула рассуждения'},'pt-BR':{currentChat:'Conversa atual',thinkingEmpty:'O modelo não retornou conteúdo de raciocínio'},'it-IT':{currentChat:'Chat attuale',thinkingEmpty:'Il modello non ha restituito contenuto di ragionamento'},'ar-SA':{currentChat:'المحادثة الحالية',thinkingEmpty:'لم يُرجع النموذج محتوى تفكير'}};
     Object.keys(EXTRA_CURRENT).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_CURRENT[code])});
+    var EXTRA_EXPORT={'zh-CN':{exportNeedUser:'请勾选用户配置后再导出'},'zh-TW':{exportNeedUser:'請勾選使用者設定後再匯出'},'lzh':{exportNeedUser:'請擇用戶而後出'},'en-US':{exportNeedUser:'Select a user profile before exporting'},'ja-JP':{exportNeedUser:'エクスポート前にユーザー設定を選択してください'},'ko-KR':{exportNeedUser:'내보내기 전에 사용자 설정을 선택하세요'},'fr-FR':{exportNeedUser:'Sélectionnez un profil utilisateur avant l’export'},'de-DE':{exportNeedUser:'Wählen Sie vor dem Export ein Benutzerprofil'},'es-ES':{exportNeedUser:'Selecciona un perfil de usuario antes de exportar'},'ru-RU':{exportNeedUser:'Выберите профиль пользователя перед экспортом'},'pt-BR':{exportNeedUser:'Selecione um perfil de usuário antes de exportar'},'it-IT':{exportNeedUser:'Seleziona un profilo utente prima di esportare'},'ar-SA':{exportNeedUser:'اختر ملف مستخدم قبل التصدير'}};
+    Object.keys(EXTRA_EXPORT).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_EXPORT[code])});
+    var EXTRA_AGENT={'zh-CN':{aiAgentTitle:'AI 正在操作浏览器'},'zh-TW':{aiAgentTitle:'AI 正在操作瀏覽器'},'lzh':{aiAgentTitle:'AI 方操覽器'},'en-US':{aiAgentTitle:'AI is operating the browser'},'ja-JP':{aiAgentTitle:'AI がブラウザを操作中'},'ko-KR':{aiAgentTitle:'AI가 브라우저를 조작 중'},'fr-FR':{aiAgentTitle:'L’IA utilise le navigateur'},'de-DE':{aiAgentTitle:'KI steuert den Browser'},'es-ES':{aiAgentTitle:'La IA está usando el navegador'},'ru-RU':{aiAgentTitle:'ИИ управляет браузером'},'pt-BR':{aiAgentTitle:'A IA está operando o navegador'},'it-IT':{aiAgentTitle:'L’IA sta usando il browser'},'ar-SA':{aiAgentTitle:'الذكاء الاصطناعي يتحكم بالمتصفح'}};
+    Object.keys(EXTRA_AGENT).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_AGENT[code])});
+    var EXTRA_DEV={'zh-CN':{pluginDevtools:'开发者工作台',pluginDevtoolsDesc:'左下角悬浮调试面板，可显示整个界面所有元素的边框层次，搜索并高亮页面文本，强制刷新当前界面，直接编辑页面内容，并查看浏览器 UA、平台、语言、屏幕、缩放比例和时区等环境信息。',devtoolsTitle:'开发者工作台',devtoolsOutline:'显示边框',devtoolsEdit:'编辑界面',devtoolsRefresh:'刷新界面',devtoolsSearch:'搜索文本',devtoolsEnv:'浏览器环境',devtoolsFound:'匹配文本节点',devtoolsNoFound:'未找到匹配'},'zh-TW':{pluginDevtools:'開發者工作台',pluginDevtoolsDesc:'左下角懸浮除錯面板，可顯示整個介面所有元素的邊框層次，搜尋並標亮頁面文字，強制重新整理目前介面，直接編輯頁面內容，並檢視瀏覽器 UA、平台、語言、螢幕、縮放比例與時區等環境資訊。',devtoolsTitle:'開發者工作台',devtoolsOutline:'顯示邊框',devtoolsEdit:'編輯介面',devtoolsRefresh:'重新整理',devtoolsSearch:'搜尋文字',devtoolsEnv:'瀏覽器環境',devtoolsFound:'符合的文字節點',devtoolsNoFound:'找不到符合項目'},'en-US':{pluginDevtools:'Developer workbench',pluginDevtoolsDesc:'A bottom-left floating debug panel with outlines for every UI element, page text search and highlighting, forced refresh, direct page editing, and browser UA, platform, language, screen, zoom and timezone inspection.',devtoolsTitle:'Developer workbench',devtoolsOutline:'Show outlines',devtoolsEdit:'Edit interface',devtoolsRefresh:'Refresh',devtoolsSearch:'Search text',devtoolsEnv:'Browser environment',devtoolsFound:'Matching text nodes',devtoolsNoFound:'No matches'}};
+    Object.keys(EXTRA_DEV).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_DEV[code])});
+    var EXTRA_TRANS={'zh-CN':{translatedPage:'当前界面已翻译',translatedDone:'已完成翻译',showOriginal:'显示原文',translateFail:'翻译失败',originalRestored:'已显示原文'},'zh-TW':{translatedPage:'目前介面已翻譯',translatedDone:'已完成翻譯',showOriginal:'顯示原文',translateFail:'翻譯失敗',originalRestored:'已顯示原文'},'lzh':{translatedPage:'此頁已譯',translatedDone:'譯畢',showOriginal:'示原文',translateFail:'譯敗',originalRestored:'已示原文'},'en-US':{translatedPage:'This page has been translated',translatedDone:'Translation complete',showOriginal:'Show original',translateFail:'Translation failed',originalRestored:'Original restored'},'ja-JP':{translatedPage:'この画面は翻訳済みです',translatedDone:'翻訳が完了しました',showOriginal:'原文を表示',translateFail:'翻訳に失敗しました',originalRestored:'原文を表示しました'},'ko-KR':{translatedPage:'현재 화면이 번역되었습니다',translatedDone:'번역 완료',showOriginal:'원문 보기',translateFail:'번역 실패',originalRestored:'원문을 표시합니다'},'fr-FR':{translatedPage:'Cette page a été traduite',translatedDone:'Traduction terminée',showOriginal:'Afficher l’original',translateFail:'Échec de la traduction',originalRestored:'Original affiché'},'de-DE':{translatedPage:'Diese Seite wurde übersetzt',translatedDone:'Übersetzung abgeschlossen',showOriginal:'Original anzeigen',translateFail:'Übersetzung fehlgeschlagen',originalRestored:'Original angezeigt'},'es-ES':{translatedPage:'Esta página ha sido traducida',translatedDone:'Traducción completada',showOriginal:'Mostrar original',translateFail:'Error de traducción',originalRestored:'Original restaurado'},'ru-RU':{translatedPage:'Страница переведена',translatedDone:'Перевод завершён',showOriginal:'Показать оригинал',translateFail:'Ошибка перевода',originalRestored:'Оригинал восстановлен'},'pt-BR':{translatedPage:'Esta página foi traduzida',translatedDone:'Tradução concluída',showOriginal:'Mostrar original',translateFail:'Falha na tradução',originalRestored:'Original restaurado'},'it-IT':{translatedPage:'Questa pagina è stata tradotta',translatedDone:'Traduzione completata',showOriginal:'Mostra originale',translateFail:'Traduzione non riuscita',originalRestored:'Originale ripristinato'},'ar-SA':{translatedPage:'تمت ترجمة هذه الصفحة',translatedDone:'اكتملت الترجمة',showOriginal:'عرض الأصل',translateFail:'فشلت الترجمة',originalRestored:'تمت استعادة الأصل'}};
+    Object.keys(EXTRA_TRANS).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_TRANS[code])});
+    var EXTRA_ICON={'zh-CN':{customIconColor:'自定义图标颜色',iconUseDefault:'使用默认',iconStrength:'光晕强度'},'zh-TW':{customIconColor:'自訂圖示顏色',iconUseDefault:'使用預設',iconStrength:'光暈強度'},'lzh':{customIconColor:'自定圖色',iconUseDefault:'用舊',iconStrength:'光暈之強'},'en-US':{customIconColor:'Custom icon color',iconUseDefault:'Use default',iconStrength:'Glow strength'},'ja-JP':{customIconColor:'アイコン色をカスタマイズ',iconUseDefault:'既定を使用',iconStrength:'グロー強度'},'ko-KR':{customIconColor:'아이콘 색상 사용자 지정',iconUseDefault:'기본 사용',iconStrength:'광晕 강도'},'fr-FR':{customIconColor:'Couleur des icônes',iconUseDefault:'Utiliser par défaut',iconStrength:'Intensité du halo'},'de-DE':{customIconColor:'Symbolfarbe',iconUseDefault:'Standard verwenden',iconStrength:'Glow-Stärke'},'es-ES':{customIconColor:'Color de iconos',iconUseDefault:'Usar predeterminado',iconStrength:'Intensidad del brillo'},'ru-RU':{customIconColor:'Цвет значков',iconUseDefault:'По умолчанию',iconStrength:'Сила свечения'},'pt-BR':{customIconColor:'Cor dos ícones',iconUseDefault:'Usar padrão',iconStrength:'Intensidade do brilho'},'it-IT':{customIconColor:'Colore icone',iconUseDefault:'Usa predefinito',iconStrength:'Intensità alone'},'ar-SA':{customIconColor:'لون الأيقونات',iconUseDefault:'استخدام الافتراضي',iconStrength:'شدة التوهج'}};
+    Object.keys(EXTRA_ICON).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_ICON[code])});
         C.LANGS=[{code:'system',name:'System'},{code:'zh-CN',name:'简体中文'},{code:'zh-TW',name:'繁體中文'},{code:'lzh',name:'文言文'},{code:'en-US',name:'English'},{code:'ja-JP',name:'日本語'},{code:'ko-KR',name:'한국어'},{code:'fr-FR',name:'Français'},{code:'de-DE',name:'Deutsch'},{code:'es-ES',name:'Español'},{code:'ru-RU',name:'Русский'},{code:'pt-BR',name:'Português'},{code:'it-IT',name:'Italiano'},{code:'ar-SA',name:'العربية'}];
     
     C.resolveLang=function(lang){
@@ -538,9 +548,13 @@
     };
     
     var INC=new URLSearchParams(location.search).has('incognito');
-    var STORAGE=INC?sessionStorage:localStorage;
-    var PREFIX='fuey.v26.12.1.0.';
-    C.VERSION='v26.12.1.0';
+    var memoryStorage=(function(){
+    var data={};
+    return{getItem:function(k){return Object.prototype.hasOwnProperty.call(data,k)?data[k]:null},setItem:function(k,v){data[k]=String(v)},removeItem:function(k){delete data[k]},clear:function(){data={}},key:function(i){return Object.keys(data)[i]||null},get length(){return Object.keys(data).length}};
+    })();
+    var STORAGE=INC?memoryStorage:localStorage;
+    var PREFIX='fuey.v26.12.2.0.';
+    C.VERSION='v26.12.2.0';
     C.isIncognito=INC;
     
     function readStore(name,fb){try{var raw=STORAGE.getItem(PREFIX+name);if(raw===null)return fb;var p=JSON.parse(raw);return p&&typeof p==='object'?p:fb}catch(e){return fb}}
@@ -575,14 +589,27 @@
     };
     C.installCustomFonts();
     
-    C.settingsStore=createStore('settings',{theme:'system',engine:'google',customEngine:{label:'Custom',url:''},githubToken:'',language:'system',zoom:100,bookmarksBarVisible:true,fontFamily:'system',fontScale:1,buttonScale:1,colorBlind:'none',leftHanded:false,homeTitle:'Fuey Mini Browser',customHomeTitle:'',homeBackground:'none',homeBackgroundCustom:'',homeBackgroundPos:'50% 50%',customBackgrounds:[],cameraOffset:24,fullscreenHideToolbar:false,aiWorkLabel:true,settingsTab:'appearance'});
+    C.settingsStore=createStore('settings',{theme:'system',engine:'google',customEngine:{label:'Custom',url:''},githubToken:'',language:'system',zoom:100,bookmarksBarVisible:true,fontFamily:'system',fontScale:1,buttonScale:1,colorBlind:'none',leftHanded:false,homeTitle:'Fuey Mini Browser',customHomeTitle:'',homeBackground:'none',homeBackgroundCustom:'',homeBackgroundPos:'50% 50%',customBackgrounds:[],cameraOffset:24,fullscreenHideToolbar:false,aiWorkLabel:true,settingsTab:'appearance',iconUseDefault:true,iconColor:'#ff9ec4',iconGlowStrength:60});
     C.userStore=createStore('user',{items:[],activeId:''});
     C.ensureUsers=function(){
     var s=C.userStore.get();
     if(!s.items||!s.items.length){
     var id=C.uid();
-    C.userStore.set({items:[{id:id,name:s.name||'',passwordHash:s.passwordHash||'',requirePassword:!!s.requirePassword}],activeId:id});
+    C.userStore.set({items:[{id:id,name:s.name||'',passwordHash:s.passwordHash||'',requirePassword:!!s.requirePassword,settings:JSON.parse(JSON.stringify(C.settingsStore.get())),ai:JSON.parse(JSON.stringify(C.aiStore.get())),chat:JSON.parse(JSON.stringify(C.chatStore.get())),chatHistory:JSON.parse(JSON.stringify(C.chatHistoryStore.get()))}],activeId:id});
+    return;
     }
+    var changed=false;
+    var items=s.items.map(function(u,i){
+    if(u.settings&&u.ai&&u.chat&&u.chatHistory)return u;
+    changed=true;
+    return Object.assign({},u,{
+    settings:u.settings||(i===0?JSON.parse(JSON.stringify(C.settingsStore.get())):C.defaultSettings()),
+    ai:u.ai||(i===0?JSON.parse(JSON.stringify(C.aiStore.get())):C.defaultAI()),
+    chat:u.chat||(i===0?JSON.parse(JSON.stringify(C.chatStore.get())):{messages:[]}),
+    chatHistory:u.chatHistory||(i===0?JSON.parse(JSON.stringify(C.chatHistoryStore.get())):{items:[]})
+    });
+    });
+    if(changed)C.userStore.set({items:items});
     };
     C.getActiveUser=function(){
     C.ensureUsers();
@@ -604,25 +631,63 @@
     {id:'fluid',nameKey:'bgFluid',file:'background_3.png',tone:'fluid'}
     ];
     C.aiStore=createStore('ai',{provider:'custom',endpoint:'',apiKey:'',chat:{model:'',temperature:.7,thinking:'medium',persona:'general'},translate:{model:'',temperature:.3,thinking:'off',target:'zh-CN'},voice:{provider:'openai',endpoint:'',apiKey:'',model:'',voice:'alloy',speed:1}});
+    C.defaultSettings=function(){
+    return{theme:'system',engine:'google',customEngine:{label:'Custom',url:''},githubToken:'',language:'system',zoom:100,bookmarksBarVisible:true,fontFamily:'system',fontScale:1,buttonScale:1,colorBlind:'none',leftHanded:false,homeTitle:'Fuey Mini Browser',customHomeTitle:'',homeBackground:'none',homeBackgroundCustom:'',homeBackgroundPos:'50% 50%',customBackgrounds:[],cameraOffset:24,fullscreenHideToolbar:false,aiWorkLabel:true,settingsTab:'appearance',iconUseDefault:true,iconColor:'#ff9ec4',iconGlowStrength:60};
+    };
+    C.defaultAI=function(){
+    return{provider:'custom',endpoint:'',apiKey:'',chat:{model:'',temperature:.7,thinking:'medium',persona:'general'},translate:{model:'',temperature:.3,thinking:'off',target:'zh-CN'},voice:{provider:'openai',endpoint:'',apiKey:'',model:'',voice:'alloy',speed:1}};
+    };
+    C.newUser=function(){
+    return{id:C.uid(),name:'',passwordHash:'',requirePassword:false,settings:C.defaultSettings(),ai:C.defaultAI(),chat:{messages:[]},chatHistory:{items:[]}};
+    };
+    C.saveActiveUserConfig=function(){
+    if(C.__loadingUserConfig)return;
+    var u=C.getActiveUser();
+    if(!u)return;
+    C.userStore.set(function(s){return{items:s.items.map(function(x){return x.id===u.id?Object.assign({},x,{settings:JSON.parse(JSON.stringify(C.settingsStore.get())),ai:JSON.parse(JSON.stringify(C.aiStore.get())),chat:JSON.parse(JSON.stringify(C.chatStore.get())),chatHistory:JSON.parse(JSON.stringify(C.chatHistoryStore.get()))}):x})}});
+    };
+    C.applyUserConfig=function(user){
+    if(!user)return;
+    C.__loadingUserConfig=true;
+    C.settingsStore.set(user.settings||C.defaultSettings());
+    C.aiStore.set(user.ai||C.defaultAI());
+    C.chatStore.set(user.chat||{messages:[]});
+    C.chatHistoryStore.set(user.chatHistory||{items:[]});
+    C.__loadingUserConfig=false;
+    };
+    C.switchUser=function(id){
+    var s=C.userStore.get();
+    var u=(s.items||[]).find(function(x){return x.id===id});
+    if(!u)return;
+    C.saveActiveUserConfig();
+    C.userStore.set({activeId:id});
+    C.applyUserConfig(u);
+    };
+    C.settingsStore.subscribe(function(){C.saveActiveUserConfig()});
+    C.aiStore.subscribe(function(){C.saveActiveUserConfig()});
     C.githubStore=createStore('github',{query:'',items:[],total:0,message:''});
     C.titlesStore=createStore('titles',{items:{}});
     C.builtinPluginsStore=createStore('builtinPlugins',{enabled:{}});
     C.BUILTIN_PLUGINS=[
     {id:'fullscreen',nameKey:'pluginFullscreen',descKey:'pluginFullscreenDesc'},
     {id:'camera-safe',nameKey:'pluginCamera',descKey:'pluginCameraDesc'},
-    {id:'ai-work',nameKey:'pluginAiWork',descKey:'pluginAiWorkDesc'}
+    {id:'ai-work',nameKey:'pluginAiWork',descKey:'pluginAiWorkDesc'},
+    {id:'devtools',nameKey:'pluginDevtools',descKey:'pluginDevtoolsDesc'}
     ];
     C.bookmarksStore=createStore('bookmarks',{items:[],groups:[{id:'default',name:'默认收藏夹'}]});
     C.shortcutsStore=createStore('shortcuts',{items:[]});
     C.passwordsStore=createStore('passwords',{items:[]});
     C.chatStore=createStore('chat',{messages:[]});
     C.chatHistoryStore=createStore('chatHistory',{items:[]});
+    C.chatStore.subscribe(function(){C.saveActiveUserConfig()});
+    C.chatHistoryStore.subscribe(function(){C.saveActiveUserConfig()});
     C.historyStore=createStore('history',{items:[]});
     C.downloadsStore=createStore('downloads',{items:[]});
     C.customThemesStore=createStore('customThemes',{items:[]});
     C.pluginsStore=createStore('plugins',{items:[]});
     
     C.clearAll=function(){
+    if(INC){STORAGE.clear();return}
     Object.keys(STORAGE).filter(function(k){return k.indexOf(PREFIX)===0}).forEach(function(k){STORAGE.removeItem(k)});
     Object.keys(localStorage).filter(function(k){return k.indexOf('fuey-')===0||k==='fuey.agreed'||k==='fuey.master'||k==='fuey.onboarded'}).forEach(function(k){localStorage.removeItem(k)});
     try{Object.keys(sessionStorage).filter(function(k){return k.indexOf('fuey-')===0||k.indexOf(PREFIX)===0}).forEach(function(k){sessionStorage.removeItem(k)})}catch(e){}
@@ -703,11 +768,11 @@
     var extraLen=bytes[pos+30]|(bytes[pos+31]<<8);
     var commentLen=bytes[pos+32]|(bytes[pos+33]<<8);
     var compression=bytes[pos+10]|(bytes[pos+11]<<8);
+    var compSize=bytes[pos+20]|(bytes[pos+21]<<8)|(bytes[pos+22]<<16)|(bytes[pos+23]<<24);
     var localOffset=bytes[pos+42]|(bytes[pos+43]<<8)|(bytes[pos+44]<<16)|(bytes[pos+45]<<24);
-    var name=new TextDecoder().decode(bytes.subarray(pos+46,pos+46+nameLen));
+    var name=new TextDecoder().decode(bytes.subarray(pos+46,pos+46+nameLen)).replace(/\\/g,'/');
     var lnameLen=bytes[localOffset+26]|(bytes[localOffset+27]<<8);
     var lextraLen=bytes[localOffset+28]|(bytes[localOffset+29]<<8);
-    var compSize=bytes[localOffset+18]|(bytes[localOffset+19]<<8)|(bytes[localOffset+20]<<16)|(bytes[localOffset+21]<<24);
     var dataStart=localOffset+30+lnameLen+lextraLen;
     var data=bytes.subarray(dataStart,dataStart+compSize);
     if(compression===0){files[name]=data}
@@ -716,8 +781,9 @@
     return function(){
     var stream=new DecompressionStream('deflate-raw');
     var writer=stream.writable.getWriter();
-    writer.write(data);writer.close();
-    return new Response(stream.readable).arrayBuffer().then(function(buf){files[name]=new Uint8Array(buf)});
+    var output=new Response(stream.readable).arrayBuffer();
+    writer.write(data).then(function(){return writer.close()}).catch(function(){});
+    return output.then(function(buf){files[name]=new Uint8Array(buf)});
     };
     })(name,data));
     }

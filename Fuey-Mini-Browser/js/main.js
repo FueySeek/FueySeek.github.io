@@ -4,6 +4,16 @@
     var B=window.Browser;
     
     function applyLang(){document.documentElement.lang=C.resolveLang(C.settingsStore.get().language)}
+    function applyIconGlow(){
+    var s=C.settingsStore.get();
+    var on=s.iconUseDefault===false&&s.iconColor;
+    document.documentElement.dataset.iconGlow=on?'true':'false';
+    document.documentElement.style.setProperty('--icon-glow-color',s.iconColor||'#ff9ec4');
+    document.documentElement.style.setProperty('--icon-glow-strength',Math.max(0,Math.min(100,s.iconGlowStrength==null?60:s.iconGlowStrength)));
+    }
+    C.applyIconGlow=applyIconGlow;
+    C.settingsStore.subscribe(applyIconGlow);
+    applyIconGlow();
     function flagStore(){return C.isIncognito?sessionStorage:localStorage}
     function getFlag(key){try{return flagStore().getItem(key)}catch(e){return null}}
     function setFlag(key,value){try{flagStore().setItem(key,value)}catch(e){}}
@@ -237,7 +247,7 @@ Ai 之答與外來之文或有不確不全，要事請自核；第三方之頁�
     var text=window.App.getAgreement(lang);
     var overlay=document.createElement('div');
     overlay.className='agreement-overlay';
-    var langItems=C.LANGS.map(function(l){return{value:l.code,label:l.code==='system'?C.t('followSystem'):l.name}});
+    var langItems=C.LANGS.map(function(l){return{value:l.code,label:l.name}});
     overlay.innerHTML='<div class="agreement-card">'+
     '<div class="agreement-head"><div class="agreement-title">'+C.t('userAgreement')+'</div><div class="agreement-lang-slot" data-lang-slot></div></div>'+
     '<div class="agreement-body">'+C.escapeHtml(text)+'</div>'+
@@ -455,11 +465,21 @@ Ai 之答與外來之文或有不確不全，要事請自核；第三方之頁�
     place();
     }
         function start(){
+    C.ensureUsers();
+    C.applyUserConfig(C.getActiveUser());
     B.init();
     setTimeout(function(){
     C.pluginsStore.get().items.filter(function(p){return p.enabled}).forEach(function(p){
-    try{new Function('App','Core','Browser',p.code)(window.App,window.Core,window.Browser)}catch(e){}
+    try{
+    if(window.FueyPlugins&&window.FueyPlugins.resetLast)window.FueyPlugins.resetLast();
+    new Function('App','Core','Browser',p.code)(window.App,window.Core,window.Browser);
+    var registered=window.FueyPlugins&&window.FueyPlugins.lastRegistered?window.FueyPlugins.lastRegistered():'';
+    if(registered&&registered!==p.pluginId){
+    C.pluginsStore.set(function(s){return{items:s.items.map(function(x){return x.id===p.id?Object.assign({},x,{pluginId:registered}):x})}});
+    p.pluginId=registered;
+    }
     if(window.FueyPlugins&&p.pluginId&&!window.FueyPlugins.isEnabled(p.pluginId))window.FueyPlugins.setEnabled(p.pluginId,true);
+    }catch(e){}
     });
     },450);
     showAgreement();

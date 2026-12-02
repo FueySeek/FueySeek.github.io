@@ -430,7 +430,7 @@
     '<div class="list-row-icon">'+icon+'</div>'+
     '<div><div class="list-row-name">'+C.escapeHtml(it.domain)+'</div><div class="list-row-meta">'+C.escapeHtml(it.username||'—')+' · '+C.formatDate(it.createdAt)+'</div></div>'+
     '<div class="list-row-actions">'+
-    '<code class="code">'+C.escapeHtml(open?(it.plain||'••••••••'):C.maskKey(it.plain||'••••'))+'</code>'+
+    '<code class="code">'+C.escapeHtml(open?(it.plain||'••••••••'):C.maskKey(it.plain||'••••••••'))+'</code>'+
     '<button class="ghost-btn" type="button" data-toggle>'+(open?I.eyeOff:I.eye)+'</button>'+
     '<button class="ghost-btn" type="button" data-copy>'+I.copy+'</button>'+
     '<button class="ghost-btn is-danger" type="button" data-delete>'+I.trash+'</button>'+
@@ -618,7 +618,7 @@
     '<div class="setting-row"><div><div class="setting-label">'+T('aboutUs')+'</div><div class="setting-hint">Fuey Mini Browser · '+T('aboutTagline')+'</div></div><div class="setting-control"><button class="btn" type="button" data-about>'+T('show')+'</button></div></div>'+
     '<div class="setting-row"><div><div class="setting-label">'+T('website')+'</div><div class="setting-hint">https://fueyseek.github.io</div></div><div class="setting-control"><button class="btn" type="button" data-site>'+T('openSite')+'</button></div></div>'+
     '<div class="setting-row"><div><div class="setting-label">'+T('fontLicenses')+'</div><div class="setting-hint">'+T('fontLicenseHint')+'</div></div><div class="setting-control"><button class="btn" type="button" data-licenses>'+T('show')+'</button></div></div>'+
-    '<div class="setting-row"><div><div class="setting-label">'+T('checkUpdate')+'</div><div class="setting-hint">v26.12.1.0</div></div><div class="setting-control"><button class="btn" type="button" data-update>'+T('checkUpdate')+'</button></div></div>'+
+    '<div class="setting-row"><div><div class="setting-label">'+T('checkUpdate')+'</div><div class="setting-hint">v26.12.2.0</div></div><div class="setting-control"><button class="btn" type="button" data-update>'+T('checkUpdate')+'</button></div></div>'+
     '</div></section>'+
     '<section class="settings-group"><h3 class="settings-group-title">'+T('aboutUs')+'</h3>'+
     '<p class="about-text">'+T('aboutDescription')+'</p>'+
@@ -690,8 +690,12 @@
     body.innerHTML='<div class="modal-field"><span class="modal-field-label">'+T('cameraTitle')+'</span><div class="plugin-range-row"><input class="camera-range" type="range" min="0" max="80" step="2" value="'+(C.settingsStore.get().cameraOffset||24)+'" data-camera-offset><span data-camera-value>'+(C.settingsStore.get().cameraOffset||24)+' px</span></div><div class="setting-hint">'+T('cameraHint')+'</div></div>';
     }else if(id==='fullscreen'){
     body.innerHTML='<label class="plugin-setting-row"><input type="checkbox" data-fullscreen-hide '+(C.settingsStore.get().fullscreenHideToolbar?'checked':'')+'><span>'+T('pluginHideToolbar')+'</span></label>';
-    }else{
+    }else if(id==='ai-work'){
     body.innerHTML='<label class="plugin-setting-row"><input type="checkbox" data-ai-label '+(C.settingsStore.get().aiWorkLabel!==false?'checked':'')+'><span>'+T('pluginShowLabel')+'</span></label>';
+    }else if(id==='devtools'){
+    body.innerHTML='<div class="setting-hint">'+T('pluginDevtoolsDesc')+'</div><ul class="devtools-feature-list"><li>'+T('devtoolsOutline')+'</li><li>'+T('devtoolsSearch')+'</li><li>'+T('devtoolsRefresh')+'</li><li>'+T('devtoolsEdit')+'</li><li>'+T('devtoolsEnv')+'</li></ul>';
+    }else{
+    body.innerHTML='<div class="setting-hint">'+T('pluginHint')+'</div>';
     }
     var range=body.querySelector('[data-camera-offset]');
     if(range){
@@ -709,7 +713,7 @@
     var hide=body.querySelector('[data-fullscreen-hide]').checked;
     C.settingsStore.set({fullscreenHideToolbar:hide});
     document.documentElement.dataset.fullscreenHideToolbar=hide?'true':'false';
-    }else{
+    }else if(id==='ai-work'){
     var label=body.querySelector('[data-ai-label]').checked;
     C.settingsStore.set({aiWorkLabel:label});
     if(window.FueyPlugins&&FueyPlugins.isEnabled('ai-work')){
@@ -743,7 +747,12 @@
     }).join('');
     }
     function startExternal(it){
-    try{new Function('App','Core','Browser',it.code)(window.App,window.Core,window.Browser);return true}catch(e){C.toast((e&&e.message)||T('pluginFail'),'error');return false}
+    try{
+    if(window.FueyPlugins&&window.FueyPlugins.resetLast)window.FueyPlugins.resetLast();
+    new Function('App','Core','Browser',it.code)(window.App,window.Core,window.Browser);
+    var registered=window.FueyPlugins&&window.FueyPlugins.lastRegistered?window.FueyPlugins.lastRegistered():'';
+    return registered||it.pluginId||null;
+    }catch(e){C.toast((e&&e.message)||T('pluginFail'),'error');return null}
     }
     function openExternalSettings(it){
     var body=document.createElement('div');
@@ -763,23 +772,42 @@
     var inp=document.createElement('input');
     inp.type='file';
     inp.accept='.zip';
+    inp.style.position='fixed';
+    inp.style.left='-9999px';
+    inp.style.opacity='0';
+    document.body.append(inp);
     inp.onchange=function(){
+    setTimeout(function(){if(inp.parentNode)inp.remove()},1000);
     var file=inp.files&&inp.files[0];
     if(!file)return;
-    file.arrayBuffer().then(function(buf){return C.parseZip(buf)}).then(function(files){
-    var idx=files['index.js'];
-    if(!idx){C.toast('index.js missing','error');return}
-    var code=new TextDecoder().decode(idx);
+    var rawBuffer=null;
+    file.arrayBuffer().then(function(buf){rawBuffer=buf;return C.parseZip(buf)}).then(function(files){
+    var names=Object.keys(files).filter(function(n){return !/\/$/.test(n)});
+    var idxName=names.filter(function(n){return /(^|\/)index\.js$/i.test(n)}).sort(function(a,b){return a.length-b.length})[0];
+    if(!idxName){C.toast('index.js missing','error');return}
+    var manifestName=names.filter(function(n){return /(^|\/)manifest\.json$/i.test(n)}).sort(function(a,b){return a.length-b.length})[0];
+    var code=new TextDecoder().decode(files[idxName]);
+    if(!String(code||'').trim()){C.toast('index.js is empty','error');return}
     var manifest={};
-    try{manifest=files['manifest.json']?JSON.parse(new TextDecoder().decode(files['manifest.json'])):{}}catch(e){}
-    var name=manifest.name||file.name.replace(/\.zip$/,'');
-    var rawBytes=new Uint8Array(buf),rawBin='';
+    try{manifest=manifestName?JSON.parse(new TextDecoder().decode(files[manifestName])):{}}catch(e){}
+    var name=manifest.name||file.name.replace(/\.zip$/i,'');
+    var rawBytes=new Uint8Array(rawBuffer),rawBin='';
     for(var bi=0;bi<rawBytes.length;bi+=0x8000)rawBin+=String.fromCharCode.apply(null,rawBytes.subarray(bi,bi+0x8000));
     var zipB64=btoa(rawBin);
-    C.pluginsStore.set(function(s){return{items:s.items.concat([{id:C.uid(),pluginId:manifest.id||C.uid(),name:name,version:manifest.version||'1.0',code:code,zip:zipB64,settings:manifest.settings||{},enabled:false,ts:Date.now()}])}});
+    var newItem={id:C.uid(),pluginId:manifest.id||C.uid(),name:name,version:manifest.version||'1.0',code:code,zip:zipB64,settings:manifest.settings||{},enabled:false,ts:Date.now()};
+    C.pluginsStore.set(function(s){return{items:s.items.concat([newItem])}});
     renderList();
+    var registered=startExternal(newItem);
+    if(registered){
+    newItem.pluginId=registered;newItem.enabled=true;
+    C.pluginsStore.set(function(s){return{items:s.items.map(function(x){return x.id===newItem.id?Object.assign({},x,{pluginId:registered,enabled:true}):x})}});
+    if(window.FueyPlugins)window.FueyPlugins.setEnabled(registered,true);
+    renderList();
+    C.toast(T('pluginEnabled')+name);
+    }else{
     C.toast(T('pluginImported'));
-    }).catch(function(){C.toast(T('invalidZip'),'error')});
+    }
+    }).catch(function(err){C.toast((err&&err.message)||T('invalidZip'),'error')});
     };
     inp.click();
     });
@@ -801,9 +829,13 @@
     if(e.target.closest('[data-ext-settings]')){openExternalSettings(item);return}
     if(e.target.closest('[data-ext-toggle]')){
     var next=!item.enabled;
-    if(next&&!startExternal(item))return;
+    if(next){
+    var registered=startExternal(item);
+    if(!registered)return;
+    item.pluginId=registered;
+    }
     if(window.FueyPlugins&&item.pluginId)window.FueyPlugins.setEnabled(item.pluginId,next);
-    C.pluginsStore.set(function(s){return{items:s.items.map(function(x){return x.id===id?Object.assign({},x,{enabled:next}):x})}});
+    C.pluginsStore.set(function(s){return{items:s.items.map(function(x){return x.id===id?Object.assign({},x,{enabled:next,pluginId:item.pluginId}):x})}});
     renderList();
     C.toast((next?T('pluginEnabled'):T('pluginDisabled'))+item.name);
     }
@@ -834,7 +866,7 @@
     '<div class="settings-panel" data-panel="appearance" hidden>'+
     '<section class="settings-group"><h3 class="settings-group-title">'+T('appearance')+'</h3>'+
     '<div class="theme-dots" data-theme-dots></div>'+
-    '<div class="theme-preview"><div class="theme-preview-mask"><div class="theme-preview-title">'+T('previewCode')+'</div><div class="theme-preview-bar"><span class="theme-preview-chip theme-preview-search">'+T('searchWeb')+'</span><span class="theme-preview-icon">'+I.search+'</span><span class="theme-preview-chip">'+T('ai')+'</span></div></div></div>'+
+    '<div class="theme-preview"><div class="theme-preview-mask"><img class="theme-preview-logo" src="./images/logo.png" alt=""><div class="theme-preview-title">'+T('previewCode')+'</div><div class="theme-preview-bar"><span class="theme-preview-chip theme-preview-search">'+T('searchWeb')+'</span><span class="theme-preview-icon">'+I.search+'</span><span class="theme-preview-chip">'+T('ai')+'</span></div></div></div>'+
     '<div class="setting-row" style="grid-template-columns:1fr"><div><div class="setting-label">'+T('homeTitle')+'</div><div class="home-titles" data-home-titles></div></div></div>'+
     '<div class="setting-row" style="grid-template-columns:1fr"><div><div class="setting-label">'+T('homeBackground')+'</div><div class="setting-hint">'+T('homeBackgroundHint')+'</div><div class="background-options" data-backgrounds></div></div></div>'+
     '<div class="setting-row"><span class="setting-label">'+T('language')+'</span><div class="setting-control" data-sel="lang"></div></div>'+
@@ -896,7 +928,9 @@
     panels.forEach(function(p){p.hidden=p.dataset.panel!==name});
     }
     tabs.addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
-    setTab('appearance');
+    var initialTab=C.settingsStore.get().settingsTab||'appearance';
+    setTab(initialTab);
+    if(initialTab!=='appearance')C.settingsStore.set({settingsTab:'appearance'});
     
     var dots=el.querySelector('[data-theme-dots]');
     function renderDots(){
@@ -1308,7 +1342,11 @@
     userPasswordBtn.addEventListener('click',function(){
     var u=C.getActiveUser();
     if(!u)return;
-    if(u.requirePassword){C.updateActiveUser({requirePassword:false});syncUserPassword();return}
+    if(u.requirePassword){
+    if(u.passwordHash)C.askPassword(function(){C.updateActiveUser({requirePassword:false});syncUserPassword();C.toast(T('saved'))});
+    else{C.updateActiveUser({requirePassword:false});syncUserPassword()}
+    return;
+    }
     if(u.passwordHash){C.updateActiveUser({requirePassword:true});syncUserPassword();return}
     openPasswordSetup(function(hash){C.updateActiveUser({requirePassword:true,passwordHash:hash});syncUserPassword();C.toast(T('passwordSet'))});
     });
@@ -1328,8 +1366,10 @@
     var doDelete=function(){
     var state=C.userStore.get();
     var items=(state.items||[]).filter(function(x){return x.id!==targetUser.id});
-    var activeId=state.activeId===targetUser.id?(items[0]?items[0].id:''):state.activeId;
+    var activeDeleted=state.activeId===targetUser.id;
+    var activeId=activeDeleted?(items[0]?items[0].id:''):state.activeId;
     C.userStore.set({items:items,activeId:activeId});
+    if(activeDeleted&&items[0])C.applyUserConfig(items[0]);
     renderUserList();syncUserFields();C.toast(T('deleted'));
     };
     if(targetUser.passwordHash)C.askPassword(doDelete,targetUser.passwordHash);
@@ -1339,12 +1379,14 @@
     var add=e.target.closest('[data-user-add]');
     if(add){
     var s=C.userStore.get();
-    var id=C.uid();
-    C.userStore.set({items:(s.items||[]).concat([{id:id,name:'',passwordHash:'',requirePassword:false}]),activeId:id});
+    var user=C.newUser();
+    C.saveActiveUserConfig();
+    C.userStore.set({items:(s.items||[]).concat([user]),activeId:user.id});
+    C.applyUserConfig(user);
     renderUserList();syncUserFields();userNameInput.focus();return;
     }
     var card=e.target.closest('[data-user-id]');
-    if(card){C.userStore.set({activeId:card.dataset.userId});renderUserList();syncUserFields()}
+    if(card){C.switchUser(card.dataset.userId);renderUserList();syncUserFields()}
     });
     C.ensureUsers();
     renderUserList();syncUserFields();
@@ -1384,7 +1426,8 @@
     balls('bg',T('backgroundColor'),'#ffffff')+
     balls('primary',T('primaryColor'),'#1a73e8')+
     balls('accent2',T('accentColor'),'#fbbc05')+
-    balls('text',T('textColor'),'#1f2225');
+    balls('text',T('textColor'),'#1f2225')+
+    '<div class="theme-logo-field"><div class="theme-logo-head"><span class="modal-field-label">'+T('customIconColor')+'</span><img class="theme-preview-logo" src="./images/logo.png" alt=""><button class="switch" type="button" data-theme-icon-default></button></div><div class="icon-color-panel" data-theme-icon-panel hidden><div class="icon-color-dots" data-theme-icon-dots></div><div class="bg-axis-row"><span class="setting-hint">'+T('iconStrength')+'</span><input type="range" min="0" max="100" step="1" value="60" data-theme-icon-strength><span class="setting-hint" data-theme-icon-strength-val>60%</span></div></div></div>';
     body.querySelectorAll('.color-balls').forEach(function(group){
     var key=group.dataset.group;
     var input=body.querySelector('[data-'+key+']');
@@ -1400,6 +1443,41 @@
     if(ball){setValue(ball.dataset.color,false)}
     });
     input.addEventListener('input',function(){setValue(input.value,true)});
+    });
+    var themeIconDefault=body.querySelector('[data-theme-icon-default]');
+    var themeIconPanel=body.querySelector('[data-theme-icon-panel]');
+    var themeIconDots=body.querySelector('[data-theme-icon-dots]');
+    var themeIconStrength=body.querySelector('[data-theme-icon-strength]');
+    var themeIconStrengthVal=body.querySelector('[data-theme-icon-strength-val]');
+    function paintThemeIconDots(){
+    var current=C.settingsStore.get().iconColor||'#ff9ec4';
+    themeIconDots.innerHTML=C.GROUP_COLORS.map(function(c){
+    return'<button class="icon-color-dot'+(c.value===current?' is-active':'')+'" type="button" data-theme-icon-color="'+c.value+'" style="--dot-color:'+c.value+'" title="'+C.escapeHtml(c.name||c.value)+'"></button>';
+    }).join('');
+    }
+    function syncThemeIcon(){
+    var use=C.settingsStore.get().iconUseDefault!==false;
+    themeIconDefault.classList.toggle('is-on',use);
+    themeIconPanel.hidden=use;
+    themeIconStrength.value=C.settingsStore.get().iconGlowStrength||60;
+    themeIconStrengthVal.textContent=themeIconStrength.value+'%';
+    paintThemeIconDots();
+    }
+    syncThemeIcon();
+    themeIconDefault.addEventListener('click',function(){
+    C.settingsStore.set({iconUseDefault:C.settingsStore.get().iconUseDefault===false});
+    syncThemeIcon();C.applyIconGlow();
+    });
+    themeIconDots.addEventListener('click',function(e){
+    var b=e.target.closest('[data-theme-icon-color]');
+    if(!b)return;
+    C.settingsStore.set({iconColor:b.dataset.themeIconColor,iconUseDefault:false});
+    syncThemeIcon();C.applyIconGlow();
+    });
+    themeIconStrength.addEventListener('input',function(){
+    C.settingsStore.set({iconGlowStrength:parseInt(themeIconStrength.value,10)||0});
+    themeIconStrengthVal.textContent=themeIconStrength.value+'%';
+    C.applyIconGlow();
     });
     C.openModal({title:T('customThemeName'),body:body,confirmText:T('save'),onConfirm:function(){
     var typed=body.querySelector('[data-name]').value.trim();
@@ -1463,7 +1541,7 @@
     }).then(function(data){
     if(Array.isArray(data)){
     listEl.innerHTML=data.map(function(it){
-    return'<button class="repo-item" type="button" data-entry="'+C.escapeHtml(it.path)+'" data-type="'+it.type+'"><span class="repo-item-icon">'+(it.type==='dir'?'▸':'·')+'</span><span class="repo-item-name">'+C.escapeHtml(it.name)+'</span><span class="repo-item-size">'+(it.type==='file'?C.escapeHtml(String(it.size||0))+' B':'')+'</span></button>';
+    return'<button class="repo-item" type="button" data-entry="'+C.escapeHtml(it.path)+'" data-type="'+it.type+'"><span class="repo-item-icon">'+(it.type==='dir'?'📁':'·')+'</span><span class="repo-item-name">'+C.escapeHtml(it.name)+'</span><span class="repo-item-size">'+(it.type==='file'?C.escapeHtml(String(it.size||0))+' B':'')+'</span></button>';
     }).join('')||'<div class="github-empty">'+T('githubEmpty')+'</div>';
     return;
     }
@@ -1540,7 +1618,7 @@
     return'<button class="github-item" type="button" data-repo="'+C.escapeHtml(it.full_name)+'">'+
     '<span class="github-name">'+C.escapeHtml(it.full_name)+'</span>'+
     (it.description?'<span class="github-desc">'+C.escapeHtml(it.description)+'</span>':'')+
-    '<span class="github-meta"><span>★ '+(it.stargazers_count||0)+'</span>'+(it.language?'<span>'+C.escapeHtml(it.language)+'</span>':'')+(it.updated_at?'<span>'+C.formatDate(it.updated_at)+'</span>':'')+'</span>'+
+    '<span class="github-meta"><span>★'+(it.stargazers_count||0)+'</span>'+(it.language?'<span>'+C.escapeHtml(it.language)+'</span>':'')+(it.updated_at?'<span>'+C.formatDate(it.updated_at)+'</span>':'')+'</span>'+
     '</button>';
     }).join('');
     }
@@ -1584,7 +1662,7 @@
     ['Source Han Serif CN','SIL OFL 1.1','https://github.com/adobe-fonts/source-han-serif'],
     ['MiSans','MiSans 字体许可（免费商用）','https://hyperos.mi.com/font'],
     ['HarmonyOS Sans SC','HarmonyOS Sans 字体许可','https://developer.harmonyos.com/cn/docs/design/font-0000001157868583'],
-    ['Alibaba PuHuiTi','阿里巴巴普惠体许可（免费商用）','https://www.alibabafonts.com/'],
+    ['Alibaba PuHuiTi','阿里巴巴普惠体 字体许可（免费商用）','https://www.alibabafonts.com/'],
     ['OPPO Sans','OPPO Sans 字体许可（免费商用）','https://www.coloros.com/'],
     ['LXGW Neo XiHei','SIL OFL 1.1','https://github.com/lxgw/LxgwNeoXiHei'],
     ['Smiley Sans','SIL OFL 1.1','https://github.com/atelier-anchor/smiley-sans'],
@@ -1617,7 +1695,7 @@
     '</div>';
     bindBack(el);
     var list=el.querySelector('[data-list]');
-    var licenseKeys={'MiSans 字体许可（免费商用）':'licenseMiSans','HarmonyOS Sans 字体许可':'licenseHarmony','阿里巴巴普惠体许可（免费商用）':'licenseAlibaba','OPPO Sans 字体许可（免费商用）':'licenseOppo','GPL v2 + 字体嵌入例外':'licenseWenQuanYi'};
+    var licenseKeys={'MiSans 字体许可（免费商用）':'licenseMiSans','HarmonyOS Sans 字体许可':'licenseHarmony','阿里巴巴普惠体 字体许可（免费商用）':'licenseAlibaba','OPPO Sans 字体许可（免费商用）':'licenseOppo','GPL v2 + 字体嵌入例外':'licenseWenQuanYi'};
     list.innerHTML=items.map(function(it){
     var license=licenseKeys[it[1]]?T(licenseKeys[it[1]]):it[1];
     return'<div class="license-item"><div class="license-info"><div class="license-name">'+C.escapeHtml(it[0])+'</div><div class="license-meta">'+C.escapeHtml(license)+'</div></div><button class="ghost-btn" type="button" data-url="'+C.escapeHtml(it[2])+'">'+T('project')+' ↗</button></div>';
@@ -1661,7 +1739,7 @@
     for(var i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
     return'data:'+(mime||'application/octet-stream')+';base64,'+btoa(bin);
     }
-    function exportData(){
+    function openExportDialog(){
     var items=[
     {id:'settings',label:T('settings')},
     {id:'bookmarks',label:T('exportBookmarks')},
@@ -1686,6 +1764,8 @@
     var modal=C.openModal({title:T('export'),body:body,confirmText:T('exportSelected'),onConfirm:function(){
     var picked={};body.querySelectorAll('[data-export-item]').forEach(function(c){if(c.checked)picked[c.dataset.exportItem]=true});
     if(!Object.keys(picked).length){C.toast(T('exportChoose'),'error');return false}
+    if(!picked.user){C.toast(T('exportNeedUser'),'error');return false}
+    C.saveActiveUserConfig();
     var files=[];
     function addJson(name,obj){files.push({name:name,data:new TextEncoder().encode(JSON.stringify(obj,null,2))})}
     function fileFromData(prefix,name,data){
@@ -1787,14 +1867,22 @@
     }});
     }
     
+    function exportData(){
+    var u=C.getActiveUser();
+    if(u&&u.passwordHash)C.askPassword(openExportDialog,u.passwordHash);
+    else openExportDialog();
+    }
+    
     function importData(){
     var inp=document.createElement('input');
     inp.type='file';
     inp.accept='.zip';
     inp.onchange=function(){
+    setTimeout(function(){if(inp.parentNode)inp.remove()},1000);
     var file=inp.files&&inp.files[0];
     if(!file)return;
-    file.arrayBuffer().then(function(buf){return C.parseZip(buf)}).then(function(files){
+    var rawBuffer=null;
+    file.arrayBuffer().then(function(buf){rawBuffer=buf;return C.parseZip(buf)}).then(function(files){
     function readJson(name){if(!files[name])return null;try{return JSON.parse(new TextDecoder().decode(files[name]))}catch(e){return null}}
     function mimeFromPath(path){var ext=String(path||'').split('.').pop().toLowerCase();return{png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',svg:'image/svg+xml',ttf:'font/ttf',otf:'font/otf',woff:'font/woff',woff2:'font/woff2'}[ext]||'application/octet-stream'}
     var settings=readJson('settings.json');
@@ -1825,7 +1913,7 @@
     }
     }
     var ai=readJson('ai.json');if(ai)C.aiStore.set(ai);
-    var user=readJson('user.json');if(user)C.userStore.set(user);
+    var user=readJson('user.json');if(user){C.userStore.set(user);C.ensureUsers();C.applyUserConfig(C.getActiveUser())}
     var history=readJson('history.json');if(history)C.historyStore.set(history);
     var downloads=readJson('downloads.json');if(downloads)C.downloadsStore.set(downloads);
     var themes=readJson('custom-themes.json');
@@ -1850,7 +1938,7 @@
     if(window.Core&&Core.installCustomFonts)Core.installCustomFonts();
     C.toast(T('imported'));
     setTimeout(function(){location.reload()},300);
-    }).catch(function(){C.toast(T('invalidZip'),'error')});
+    }).catch(function(err){C.toast((err&&err.message)||T('invalidZip'),'error')});
     };
     inp.click();
     }
@@ -1868,3 +1956,4 @@
     B.registerPage('/game',{titleKey:'offlineGame',icon:'game',render:renderGame});
     B.registerPage('/font-licenses',{titleKey:'fontLicenses',icon:'help',render:renderFontLicenses});
     })();
+

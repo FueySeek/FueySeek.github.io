@@ -8,7 +8,8 @@
     if(window.App&&window.App.openAiTask)window.App.openAiTask(label,prompt);
     }
     function activate(){
-    if(wrap)return;
+    if(wrap&&wrap.parentNode)return;
+    if(wrap){wrap=null}
     var C=window.Core;
     var showLabel=C.settingsStore.get().aiWorkLabel!==false;
     wrap=document.createElement('div');
@@ -20,7 +21,7 @@
     '<button type="button" data-task="polish">'+C.t('aiWorkPolish')+'</button>'+
     '<button type="button" data-task="code">'+C.t('aiWorkCode')+'</button>'+
     '</div>';
-    document.body.append(wrap);
+    if(window.FueyDock)window.FueyDock.add(wrap);else document.body.append(wrap);
     wrap.querySelector('.ai-work-fab').addEventListener('click',function(e){
     e.stopPropagation();
     var menu=wrap.querySelector('.ai-work-menu');
@@ -44,7 +45,7 @@
     function deactivate(){
     if(outside)document.removeEventListener('click',outside);
     outside=null;
-    if(wrap&&wrap.parentNode)wrap.remove();
+    if(wrap&&window.FueyDock)window.FueyDock.remove(wrap);else if(wrap&&wrap.parentNode)wrap.remove();
     wrap=null;
     }
     window.FueyPlugins.register('ai-work',{activate:activate,deactivate:deactivate});
