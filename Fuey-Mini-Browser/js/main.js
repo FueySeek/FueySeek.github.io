@@ -74,14 +74,8 @@
 8.2 如發生爭議，雙方應先友好協商；協商不成時，依法律規定處理。
 8.3 聯絡方式：GitHub FueySeek/Fuey-Mini-Browser。`,
     };
-    var EXTRA_CLAUSES={
-    'zh-CN':'\n\n第 8 条 法律适用与不可抗力\n8.1 本条款的解释与适用以中华人民共和国法律为准；若本条款与您所在地法律存在冲突，在允许范围内以中华人民共和国法律为准。\n8.2 因洪水、地震、战争、疫情、政府行为、网络中断、黑客攻击等不可抗力或超出我们控制范围的事件，导致本网页、文件或相关权益受损的，我们不承担任何责任。',
-    'en-US':'\n\n8. Governing Law and Force Majeure\n8.1 These terms are governed by the laws of the People\'s Republic of China. If a conflict arises with local law, the laws of the People\'s Republic of China prevail to the extent permitted.\n8.2 We are not liable for any damage to this website, files or related rights caused by force majeure or events beyond our control, including floods, earthquakes, war, epidemics, government actions, network outages or cyber attacks.',
-    'zh-TW':'\n\n第 8 條 法律適用與不可抗力\n8.1 本條款的解釋與適用以中華人民共和國法律為準；若本條款與您所在地法律存在衝突，在允許範圍內以中華人民共和國法律為準。\n8.2 因洪水、地震、戰爭、疫情、政府行為、網路中斷、駭客攻擊等不可抗力或超出我們控制範圍的事件，導致本網頁、檔案或相關權益受損的，我們不承擔任何責任。',
-    'ja-JP':'\n\n第8条 準拠法および不可抗力\n8.1 本規約は中華人民共和国の法律に準拠します。現地法と衝突する場合、許される範囲で中華人民共和国の法律が優先されます。\n8.2 洪水、地震、戦争、疫病、政府の行為、ネットワーク障害、サイバー攻撃など、不可抗力または当方の制御を超えた事態により本ウェブサイト、ファイルまたは関連権益に損害が生じた場合、当方は一切責任を負いません。',
-    'ko-KR':'\n\n제8조 준거법 및 불가항력\n8.1 본 약관은 중화인민공화국 법률에 따릅니다. 현지 법률과 충돌하는 경우 허용되는 범위에서 중화인민공화국 법률이 우선합니다.\n8.2 홍수, 지진, 전쟁, 전염병, 정부 조치, 네트워크 중단, 사이버 공격 등 불가항력 또는 당사가 통제할 수 없는 사건으로 본 웹사이트, 파일 또는 관련 권익이 손상된 경우 당사는 책임을 지지 않습니다.',
-    'fr-FR':'\n\n8. Droit applicable et force majeure\n8.1 Les présentes conditions sont régies par le droit de la République populaire de Chine. En cas de conflit avec le droit local, le droit de la République populaire de Chine prévaut dans la mesure permise.\n8.2 Nous déclinons toute responsabilité pour les dommages causés à ce site, aux fichiers ou aux droits associés par un cas de force majeure ou un événement hors de notre contrôle, notamment inondations, séismes, guerre, épidémies, actes gouvernementaux, pannes de réseau ou cyberattaques.'
-    };
+    var EXTRA_CLAUSES={};
+
     window.App=window.App||{};
     Object.assign(AGREEMENTS,{
     'de-DE':`Fuey Mini Browser Nutzungsbedingungen
@@ -233,11 +227,44 @@ Ai 之答與外來之文或有不確不全，要事請自核；第三方之頁�
 於法所許之內，以中華人民共和國之法為準，強行之地法不失。通問：GitHub FueySeek/Fuey-Mini-Browser。`
     });
     Object.assign(EXTRA_CLAUSES,{'de-DE':'','es-ES':'','ru-RU':'','pt-BR':'','it-IT':'','ar-SA':'','lzh':''});
+    var AGREEMENT_SECURITY={
+    'zh-CN':'\n\n十、安全承诺\n10.1 我们不会出售、出租或主动收集您的个人数据。\n10.2 您的浏览记录、聊天记录、密码和文件默认仅保存在本地设备，我们不会在服务器上存储这些数据。\n10.3 除您主动配置并使用的第三方服务外，我们不会上传或共享您的数据。\n10.4 我们持续采用合理的安全措施保护产品与您的本地数据。',
+    'zh-TW':'\n\n十、安全承諾\n10.1 我們不會出售、出租或主動收集您的個人資料。\n10.2 您的瀏覽記錄、聊天記錄、密碼和檔案預設僅儲存在本機裝置，我們不會在伺服器上儲存這些資料。\n10.3 除您主動設定並使用的第三方服務外，我們不會上傳或分享您的資料。\n10.4 我們持續採用合理的安全措施保護產品與您的本機資料。',
+    'lzh':'\n\n十、安諾\n10.1 吾等不售、不租、不妄收汝之私。\n10.2 汝之覽錄、談錄、密與文，皆存於本機；吾等不儲於伺服。\n10.3 除汝自設而用之第三方，吾等不上傳、不分汝之資料。\n10.4 吾等恆以合理之安術護本品與汝之本地資料。',
+    'en-US':'\n\n10. Security Commitment\n10.1 We do not sell, rent or actively collect your personal data.\n10.2 Your browsing history, chat history, passwords and files stay on your device by default; we do not store them on our servers.\n10.3 We do not upload or share your data except through third-party services you configure and use yourself.\n10.4 We continuously apply reasonable security measures to protect the product and your local data.',
+    'ja-JP':'\n\n第10条 セキュリティへの約束\n10.1 当方は、お客様の個人データを販売、貸与、または能動的に収集しません。\n10.2 閲覧履歴、チャット履歴、パスワード、ファイルは既定でお客様の端末にのみ保存され、当方のサーバーには保存しません。\n10.3 お客様が自ら設定・利用する第三者サービスを除き、データをアップロードまたは共有しません。\n10.4 当方は合理的な安全管理措置を継続的に講じます。',
+    'ko-KR':'\n\n제10조 보안 약속\n10.1 당사는 귀하의 개인 데이터를 판매, 임대 또는 능동적으로 수집하지 않습니다.\n10.2 방문 기록, 채팅 기록, 비밀번호 및 파일은 기본적으로 기기에만 저장되며 당사 서버에 저장하지 않습니다.\n10.3 귀하가 직접 설정하고 사용하는 제3자 서비스를 제외하고 데이터를 업로드하거나 공유하지 않습니다.\n10.4 당사는 합리적인 보안 조치를 지속적으로 적용합니다.',
+    'fr-FR':'\n\n10. Engagement de sécurité\n10.1 Nous ne vendons, ne louons ni ne collectons activement vos données personnelles.\n10.2 Vos historiques, discussions, mots de passe et fichiers restent par défaut sur votre appareil ; nous ne les stockons pas sur nos serveurs.\n10.3 Nous ne téléversons ni ne partageons vos données, sauf via les services tiers que vous configurez vous-même.\n10.4 Nous appliquons en continu des mesures de sécurité raisonnables.',
+    'de-DE':'\n\n10. Sicherheitsversprechen\n10.1 Wir verkaufen, vermieten oder sammeln Ihre personenbezogenen Daten nicht aktiv.\n10.2 Verlauf, Chats, Passwörter und Dateien bleiben standardmäßig auf Ihrem Gerät; wir speichern sie nicht auf unseren Servern.\n10.3 Wir laden Ihre Daten nicht hoch und teilen sie nicht, außer über von Ihnen selbst konfigurierte Dienste Dritter.\n10.4 Wir setzen fortlaufend angemessene Sicherheitsmaßnahmen ein.',
+    'es-ES':'\n\n10. Compromiso de seguridad\n10.1 No vendemos, alquilamos ni recopilamos activamente tus datos personales.\n10.2 Tu historial, chats, contraseñas y archivos permanecen por defecto en tu dispositivo; no los almacenamos en nuestros servidores.\n10.3 No subimos ni compartimos tus datos salvo mediante servicios de terceros que configures tú mismo.\n10.4 Aplicamos medidas de seguridad razonables de forma continua.',
+    'ru-RU':'\n\n10. Обязательство по безопасности\n10.1 Мы не продаем, не сдаем в аренду и не собираем активно ваши персональные данные.\n10.2 История, чаты, пароли и файлы по умолчанию хранятся на вашем устройстве; мы не храним их на своих серверах.\n10.3 Мы не загружаем и не передаем ваши данные, кроме сторонних сервисов, которые вы настроили сами.\n10.4 Мы постоянно применяем разумные меры безопасности.',
+    'pt-BR':'\n\n10. Compromisso de segurança\n10.1 Não vendemos, alugamos nem coletamos ativamente seus dados pessoais.\n10.2 Histórico, conversas, senhas e arquivos ficam por padrão no seu dispositivo; não os armazenamos em nossos servidores.\n10.3 Não enviamos nem compartilhamos seus dados, exceto por serviços de terceiros que você mesmo configurar.\n10.4 Aplicamos medidas de segurança razoáveis continuamente.',
+    'it-IT':'\n\n10. Impegno per la sicurezza\n10.1 Non vendiamo, noleggiamo né raccogliamo attivamente i tuoi dati personali.\n10.2 Cronologia, chat, password e file restano per impostazione predefinita sul tuo dispositivo; non li memorizziamo sui nostri server.\n10.3 Non carichiamo né condividiamo i tuoi dati, salvo tramite servizi di terze parti che configuri tu stesso.\n10.4 Applichiamo costantemente misure di sicurezza ragionevoli.',
+    'ar-SA':'\n\n10. التزام الأمان\n10.1 نحن لا نبيع بياناتك الشخصية أو نؤجرها أو نجمعها بشكل نشط.\n10.2 يبقى سجل التصفح والمحادثات وكلمات المرور والملفات على جهازك افتراضيًا، ولا نخزنها على خوادمنا.\n10.3 لا نرفع بياناتك أو نشاركها إلا عبر خدمات الطرف الثالث التي تقوم بإعدادها بنفسك.\n10.4 نطبق تدابير أمنية معقولة باستمرار.'
+    };
         window.App.getAgreement=function(code){
     var lang=C.resolveLang(code||C.settingsStore.get().language);
     var base=AGREEMENTS[lang]||AGREEMENTS['en-US'];
-    var extra=lang==='zh-TW'?'':(Object.prototype.hasOwnProperty.call(EXTRA_CLAUSES,lang)?EXTRA_CLAUSES[lang]:EXTRA_CLAUSES['en-US']);
-    return base+(extra||'');
+    base=base.replace(/2026 年 11 月 28 日/g,'2026 年 12 月 4 日')
+    .replace(/2026年11月28日/g,'2026年12月4日')
+    .replace(/November 28, 2026/g,'December 4, 2026')
+    .replace(/28\. November 2026/g,'4. Dezember 2026')
+    .replace(/2026년 11월 28일/g,'2026년 12월 4일')
+    .replace(/28 de noviembre de 2026/g,'4 de diciembre de 2026')
+    .replace(/28 de novembro de 2026/g,'4 de dezembro de 2026')
+    .replace(/28 ноября 2026 г\./g,'4 декабря 2026 г.')
+    .replace(/28 نوفمبر 2026/g,'4 ديسمبر 2026')
+    .replace(/二〇二六年十一月二十八日/g,'二〇二六年十二月四日');
+    if(lang==='fr-FR')base=base.replace(/28 novembre 2026/g,'4 décembre 2026');
+    if(lang==='it-IT')base=base.replace(/28 novembre 2026/g,'4 dicembre 2026');
+    base=base
+    .replace(/AES-GCM 算法加密存储/g,'SHA-256 算法哈希后存储')
+    .replace(/AES-GCM/g,'SHA-256');
+    base=base.replace('如您对本协议有任何疑问，请停止使用本产品。','如您对本协议有任何疑问，请通过 GitHub 仓库联系我们。');
+    var security=AGREEMENT_SECURITY[lang]||AGREEMENT_SECURITY['en-US'];
+    var copyright='© 2020-2026 Fuey All Rights Reserved';
+    if(base.indexOf(copyright)>=0)return base.replace(copyright,security+'\n\n'+copyright);
+    return base+security;
     };
     
     function showAgreement(){
@@ -464,6 +491,7 @@ Ai 之答與外來之文或有不確不全，要事請自核；第三方之頁�
     document.addEventListener('resize',place);
     place();
     }
+        window.App.restartOnboarding=function(){showOnboarding()};
         function start(){
     C.ensureUsers();
     C.applyUserConfig(C.getActiveUser());

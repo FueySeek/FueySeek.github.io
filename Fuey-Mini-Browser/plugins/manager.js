@@ -3,6 +3,7 @@
     var registry={};
     var lastRegistered='';
     var dock=null;
+    var settingsRenderers={};
     function ensureDock(){
     if(dock&&dock.parentNode)return dock;
     dock=document.createElement('div');
@@ -10,11 +11,36 @@
     document.body.append(dock);
     return dock;
     }
-    function dockAdd(el){
+    function dockAdd(el,options){
+    if(!el)return null;
+    options=options||{};
     var d=ensureDock();
-    d.append(el);
+    if(options.id)el.dataset.dockId=options.id;
+    el.dataset.dockOrder=String(options.order||0);
+    if(options.id){
+    var old=d.querySelector('[data-dock-id="'+options.id+'"]');
+    if(old&&old!==el)old.remove();
+    }
+    var order=parseInt(options.order,10)||0;
+    var before=null;
+    Array.prototype.some.call(d.children,function(child){
+    if((parseInt(child.dataset.dockOrder,10)||0)>order){before=child;return true}
+    return false;
+    });
+    d.insertBefore(el,before);
     d.style.setProperty('--dock-count',String(d.children.length));
     document.documentElement.style.setProperty('--dock-count',String(d.children.length));
+    return el;
+    }
+    function dockAddButton(options){
+    options=options||{};
+    var button=document.createElement('button');
+    button.type='button';
+    button.className='fuey-dock-button';
+    button.innerHTML=(options.icon||'')+'<span>'+String(options.label||'')+'</span>';
+    if(options.title)button.title=options.title;
+    button.addEventListener('click',function(e){if(options.onClick)options.onClick(e)});
+    return dockAdd(button,options);
     }
     function dockRemove(el){
     if(el&&el.parentNode)el.remove();
@@ -46,7 +72,13 @@
     function boot(){
     defs().forEach(function(d){if(isEnabled(d.id))activate(d.id)});
     }
-    window.FueyPlugins={register:register,setEnabled:setEnabled,isEnabled:isEnabled,boot:boot,list:defs,lastRegistered:function(){return lastRegistered},resetLast:function(){lastRegistered=''}};
-    window.FueyDock={add:dockAdd,remove:dockRemove};
+    function registerSettings(id,fn){settingsRenderers[id]=fn}
+    function getSettingsRenderer(id){return settingsRenderers[id]||null}
+    function savePluginSettings(id,patch){
+    var C=core();
+    C.pluginsStore.set(function(s){return{items:s.items.map(function(x){return x.pluginId===id?Object.assign({},x,{settings:Object.assign({},x.settings||{},patch)}):x})}});
+    }
+    window.FueyPlugins={register:register,setEnabled:setEnabled,isEnabled:isEnabled,boot:boot,list:defs,lastRegistered:function(){return lastRegistered},resetLast:function(){lastRegistered=''},registerSettings:registerSettings,getSettingsRenderer:getSettingsRenderer,savePluginSettings:savePluginSettings};
+    window.FueyDock={add:dockAdd,addButton:dockAddButton,remove:dockRemove};
     document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,350)});
     })();

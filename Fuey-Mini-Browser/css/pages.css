@@ -221,3 +221,4 @@
 }.onboard-finish{pointer-events:auto}
 .bg-axis-row{display:flex;align-items:center;gap:10px;margin-top:8px}.bg-axis-row input[type="range"]{flex:1}.bg-axis-row .setting-hint:last-child{min-width:44px;text-align:right}
 .theme-preview-logo{width:28px;height:28px;object-fit:contain;margin-bottom:4px;border-radius:8px}
+@property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}

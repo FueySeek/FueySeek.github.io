@@ -5,8 +5,8 @@
 ![No backend](https://img.shields.io/badge/backend-none-8b5cf6)
 ![License](https://img.shields.io/badge/license-AGPL--3.0-1a73e8)
 
-A local-first, static, mobile-friendly browser front end.  
-一个本地优先、纯静态、面向移动端的浏览器前端。
+A local-first, static, mobile-friendly lightweight browser app.  
+一个本地优先、纯静态、面向移动端的轻量浏览器应用。
 
 - [功能](#功能)
 - [运行](#运行)
@@ -56,11 +56,13 @@ update.js               本地版本信息
 css/                    主题、组件、页面、移动端样式
 js/core.js              工具、翻译、存储、图标、弹窗、选择器
 js/browser.js           标签、导航、网页容器、主题应用
-js/pages.js             主页、设置、关于、GitHub、插件、字体证书、游戏页
+js/pages.js             主页、设置、关于、GitHub 市场、插件、字体证书、游戏页
 js/ai-drawer.js         Ai 抽屉、思考内容、翻译、浏览器操作
 js/main.js              启动、协议、新手引导、更新检查
 plugins/                内置插件与插件管理器
-game/                   断网小游戏
+tools/game/             断网小游戏
+tools/github-searcher/  GitHub 市场
+tools/assets/           市场与游戏共用的鼠标资源（字体复用 fonts/ChillRound）
 fonts/                  本地字体
 images/                 图标、壁纸
 assets/                 静态资源
@@ -74,6 +76,8 @@ assets/                 静态资源
 - 切换用户会保存当前用户数据并加载目标用户数据。
 - 导出前必须勾选用户配置；设置了密码的用户配置需要先验证密码。
 - 导出图片、字体、插件时保存为源文件目录，不是压缩后的 JSON。
+- 背景、主题、聊天图片导出时使用哈希文件名并保留扩展名，JSON 通过文件路径引用，避免重名和乱码。
+- ZIP 使用当前时间戳和 UTF-8 文件名标记。
 
 ---
 
@@ -81,10 +85,11 @@ assets/                 静态资源
 
 - 支持 OpenAI 兼容接口、OpenRouter、Ollama 和自定义接口。
 - Ollama、`localhost`、`127.0.0.1` 不需要 API Key。
-- 思考内容通过流式响应收集，兼容 `reasoning_content`、`reasoning`、Anthropic thinking 和 Responses API。
-- 思考内容随消息保存，重新打开历史和导出后仍可查看。
+- 思考内容通过流式响应实时显示，并随消息保存，重新打开历史和导出后仍可查看。
 - 图片会作为真实图片内容发送；文件名、文本文件内容和文件夹内容作为隐藏上下文发送，不显示在聊天气泡中。
+- 点击聊天中的图片可以打开大图预览。
 - 用户自己的消息支持复制和编辑。
+- 聊天框输入 `/` 会显示预设命令，`/help` 提供浏览器简介、开源协议和帮助入口。
 - Ai 浏览器操作不是直接改数据：例如更换主题会实际打开设置 → 切到外观 → 点击主题。
 - 操作步骤显示在页面顶部，插件区域只显示持续旋转的彩色光效。
 - 翻译会把结果回填页面，并显示左下角「当前界面已翻译」入口；底部窗口提供「确定」和「显示原文」。
@@ -180,7 +185,7 @@ my-plugin.zip
 | `id` | 建议 | string | 唯一标识，建议反向域名；不能与内置插件冲突 |
 | `name` | 建议 | string | 显示名称；缺省使用 ZIP 文件名 |
 | `version` | 建议 | string | 版本；缺省为 `1.0` |
-| `settings` | 可选 | object | 初始设置，显示在插件 Settings JSON 中 |
+| `settings` | 可选 | object | 初始设置，供插件的设置面板读取 |
 
 内置插件 id：`fullscreen`、`camera-safe`、`ai-work`、`devtools`。
 
@@ -269,7 +274,7 @@ function getPluginSettings() {
 }
 ```
 
-Settings JSON 保存后不会自动通知插件。可以订阅：
+插件设置保存后不会自动通知插件。可以订阅：
 
 ```js
 var unsubscribe = Core.pluginsStore.subscribe(function () {
@@ -451,7 +456,7 @@ Core.settingsStore.subscribe(function (state) {})
 | `App.openAiTranslate()` | 翻译当前页面 |
 | `App.openAiSend(text)` | 发送消息 |
 | `App.openAiTask(label, prompt)` | 发送任务 |
-| `App.openGithubRepo('owner/repo')` | 打开 GitHub 文件浏览 |
+| `App.openGithubRepo('owner/repo')` | 打开 GitHub 仓库详情 |
 | `App.getAgreement(code)` | 获取协议文本 |
 
 ### 插件生命周期
@@ -463,17 +468,48 @@ Core.settingsStore.subscribe(function (state) {})
 | `FueyPlugins.isEnabled(id)` | 是否启用 |
 | `FueyPlugins.list()` | 内置插件定义 |
 | `FueyPlugins.lastRegistered()` | 最近注册的插件 id |
-| `FueyDock.add(el)` | 把悬浮控件加入左下角插件 Dock，多个插件自动堆叠 |
+| `FueyPlugins.registerSettings(id, render)` | 注册自定义设置面板，避免强制显示 JSON 文本框 |
+| `FueyPlugins.getSettingsRenderer(id)` | 读取插件的设置面板渲染器 |
+| `FueyPlugins.savePluginSettings(id, patch)` | 合并保存插件设置 |
+| `FueyDock.add(el, options)` | 把控件加入左下角 Dock；支持 `id`、`order` |
+| `FueyDock.addButton(options)` | 创建标准 Dock 按钮，支持 `label`、`icon`、`onClick`、`order` |
 | `FueyDock.remove(el)` | 从 Dock 移除控件 |
 
 插件导入成功后会自动启用；需要悬浮按钮时应把按钮加入 `FueyDock`，避免多个插件占用同一位置。
+
+自定义设置面板示例：
+
+```js
+FueyPlugins.registerSettings('com.example.hello', function (container, ctx) {
+  container.innerHTML = '<div class="modal-field"><input class="input" data-value></div><button class="btn" type="button" data-save>保存</button>';
+  var input = container.querySelector('[data-value]');
+  input.value = ctx.settings.text || '';
+  container.querySelector('[data-save]').addEventListener('click', function () {
+    ctx.save({ text: input.value });
+  });
+});
+```
+
+Dock 按钮示例：
+
+```js
+FueyDock.addButton({
+  id: 'com.example.hello.fab',
+  label: 'Hello',
+  icon: Core.ICONS.sparkle,
+  order: 10,
+  onClick: function () {
+    Core.toast('Hello');
+  }
+});
+```
 
 ---
 
 ## 版本
 
 ```text
-v26.12.2.0
+v26.12.03.0
 ```
 
 ## 许可证

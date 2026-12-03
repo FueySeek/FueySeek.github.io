@@ -112,8 +112,8 @@
     };
     Object.keys(EXTRA11).forEach(function(l){D[l]=Object.assign({},D[l],EXTRA11[l])});
     var EXTRA12={
-    'en-US':{incognito:'Incognito',aboutTagline:'A local-first lightweight browser',aboutDescription:'Fuey Mini Browser is a lightweight browser front end that runs in your browser. It provides tabs, search, bookmarks, shortcuts, Ai chat, translation, themes and plugins. All data is stored locally first and no account is required.',aboutShort:'Fuey Mini Browser is a local-first lightweight browser focused on fast access, Ai assistance and personalization.',officialSite:'Official site: ',pluginEnabled:'Enabled: ',pluginDisabled:'Disabled: ',pluginHideToolbar:'Hide the top toolbar in fullscreen',pluginShowLabel:'Show the floating button label',aiWorkName:'Ai workspace',aiWorkSummary:'Summarize this page',aiWorkTranslate:'Translate this page',aiWorkPolish:'Polish text',aiWorkCode:'Write code',aiWorkPromptSummary:'Read the current page and summarize the key points in 3-5 bullets, then give a one-sentence summary.',aiWorkPromptTranslate:'Translate the current page into English and output only the translation.',aiWorkPromptPolish:'Polish the following text to make it more natural, concise and professional:\n\n',aiWorkPromptCode:'Write code for the following requirement:\n',licenseMiSans:'MiSans license (free for commercial use)',licenseHarmony:'HarmonyOS Sans license',licenseAlibaba:'Alibaba PuHuiTi license (free for commercial use)',licenseOppo:'OPPO Sans license (free for commercial use)',licenseWenQuanYi:'GPL v2 + font embedding exception',tourStartTitle:'Start here',tourStartText:'Type a URL or search term in the address bar and press Enter.',tourTabsTitle:'Tabs',tourTabsText:'All tabs live here. Open this to switch, close or create tabs.',tourMoreTitle:'More',tourMoreText:'Bookmarks, history, plugins, the offline game and settings are in More.',tourAiTitle:'Ai assistant',tourAiText:'Ai can summarize or translate the current page and answer your questions.',tourReadyTitle:'Ready',tourReadyText:'Change the theme, language, font or home background anytime in Settings.',tourSettings:'Open settings',tourDone:'Done',tourSkip:'Skip',tourNext:'Next'},
-    'zh-CN':{incognito:'无痕',aboutTagline:'本地优先的轻量浏览器',aboutDescription:'Fuey Mini Browser 是一个运行在浏览器里的轻量浏览器前端，提供标签页、搜索、书签、快捷方式、Ai 对话、翻译、主题与插件能力。所有数据优先保存在本地，不需要注册账号。',aboutShort:'Fuey Mini Browser 是一个本地优先的轻量浏览器前端，专注于快速访问、Ai 辅助和个性化体验。',officialSite:'官网：',pluginEnabled:'已启用：',pluginDisabled:'已关闭：',pluginHideToolbar:'全屏时隐藏顶部工具栏',pluginShowLabel:'显示悬浮按钮文字',aiWorkName:'Ai 工作台',aiWorkSummary:'总结当前页面',aiWorkTranslate:'翻译当前页面',aiWorkPolish:'润色文字',aiWorkCode:'写代码',aiWorkPromptSummary:'请阅读当前页面内容，提炼出 3-5 个关键要点，并给出一句话总结。',aiWorkPromptTranslate:'请把当前页面翻译成中文，只输出译文，不要解释。',aiWorkPromptPolish:'请帮我润色下面这段文字，让它更自然、简洁、专业：\n\n',aiWorkPromptCode:'请帮我写一段代码，需求是：\n',licenseMiSans:'MiSans 字体许可（免费商用）',licenseHarmony:'HarmonyOS Sans 字体许可',licenseAlibaba:'阿里巴巴普惠体许可（免费商用）',licenseOppo:'OPPO Sans 字体许可（免费商用）',licenseWenQuanYi:'GPL v2 + 字体嵌入例外',tourStartTitle:'从这里开始',tourStartText:'在地址栏输入网址或搜索内容，按回车即可打开。',tourTabsTitle:'标签页',tourTabsText:'所有标签页都收在这里，点开可以切换、关闭或新建。',tourMoreTitle:'更多功能',tourMoreText:'更多里有收藏、历史、插件、断网小游戏和设置。',tourAiTitle:'Ai 助手',tourAiText:'Ai 可以总结、翻译当前页面，也能直接回答你的问题。',tourReadyTitle:'准备完成',tourReadyText:'想换主题、语言、字体或主页背景，可以随时到设置里调整。',tourSettings:'前往设置',tourDone:'完成',tourSkip:'跳过',tourNext:'下一步'}
+    'en-US':{incognito:'Incognito',aboutTagline:'A local-first lightweight browser',aboutDescription:'Fuey Mini Browser is a local-first lightweight browser app with tabs, search, bookmarks, shortcuts, Ai chat, translation, themes and plugins. Your data stays on your device and no account is required.',aboutShort:'Fuey Mini Browser is a local-first lightweight browser focused on fast access, Ai assistance and personalization.',officialSite:'Official site: ',pluginEnabled:'Enabled: ',pluginDisabled:'Disabled: ',pluginHideToolbar:'Hide the top toolbar in fullscreen',pluginShowLabel:'Show the floating button label',aiWorkName:'Ai workspace',aiWorkSummary:'Summarize this page',aiWorkTranslate:'Translate this page',aiWorkPolish:'Polish text',aiWorkCode:'Write code',aiWorkPromptSummary:'Read the current page and summarize the key points in 3-5 bullets, then give a one-sentence summary.',aiWorkPromptTranslate:'Translate the current page into English and output only the translation.',aiWorkPromptPolish:'Polish the following text to make it more natural, concise and professional:\n\n',aiWorkPromptCode:'Write code for the following requirement:\n',licenseMiSans:'MiSans license (free for commercial use)',licenseHarmony:'HarmonyOS Sans license',licenseAlibaba:'Alibaba PuHuiTi license (free for commercial use)',licenseOppo:'OPPO Sans license (free for commercial use)',licenseWenQuanYi:'GPL v2 + font embedding exception',tourStartTitle:'Start here',tourStartText:'Type a URL or search term in the address bar and press Enter.',tourTabsTitle:'Tabs',tourTabsText:'All tabs live here. Open this to switch, close or create tabs.',tourMoreTitle:'More',tourMoreText:'Bookmarks, history, plugins, the offline game and settings are in More.',tourAiTitle:'Ai assistant',tourAiText:'Ai can summarize or translate the current page and answer your questions.',tourReadyTitle:'Ready',tourReadyText:'Change the theme, language, font or home background anytime in Settings.',tourSettings:'Open settings',tourDone:'Done',tourSkip:'Skip',tourNext:'Next'},
+    'zh-CN':{incognito:'无痕',aboutTagline:'本地优先的轻量浏览器',aboutDescription:'Fuey Mini Browser 是一个本地优先的轻量浏览器应用，提供标签页、搜索、书签、快捷方式、Ai 对话、翻译、主题与插件能力。所有数据优先保存在本地，不需要注册账号。',aboutShort:'Fuey Mini Browser 是一个本地优先的轻量浏览器应用，专注于快速访问、Ai 辅助和个性化体验。',officialSite:'官网：',pluginEnabled:'已启用：',pluginDisabled:'已关闭：',pluginHideToolbar:'全屏时隐藏顶部工具栏',pluginShowLabel:'显示悬浮按钮文字',aiWorkName:'Ai 工作台',aiWorkSummary:'总结当前页面',aiWorkTranslate:'翻译当前页面',aiWorkPolish:'润色文字',aiWorkCode:'写代码',aiWorkPromptSummary:'请阅读当前页面内容，提炼出 3-5 个关键要点，并给出一句话总结。',aiWorkPromptTranslate:'请把当前页面翻译成中文，只输出译文，不要解释。',aiWorkPromptPolish:'请帮我润色下面这段文字，让它更自然、简洁、专业：\n\n',aiWorkPromptCode:'请帮我写一段代码，需求是：\n',licenseMiSans:'MiSans 字体许可（免费商用）',licenseHarmony:'HarmonyOS Sans 字体许可',licenseAlibaba:'阿里巴巴普惠体许可（免费商用）',licenseOppo:'OPPO Sans 字体许可（免费商用）',licenseWenQuanYi:'GPL v2 + 字体嵌入例外',tourStartTitle:'从这里开始',tourStartText:'在地址栏输入网址或搜索内容，按回车即可打开。',tourTabsTitle:'标签页',tourTabsText:'所有标签页都收在这里，点开可以切换、关闭或新建。',tourMoreTitle:'更多功能',tourMoreText:'更多里有收藏、历史、插件、断网小游戏和设置。',tourAiTitle:'Ai 助手',tourAiText:'Ai 可以总结、翻译当前页面，也能直接回答你的问题。',tourReadyTitle:'准备完成',tourReadyText:'想换主题、语言、字体或主页背景，可以随时到设置里调整。',tourSettings:'前往设置',tourDone:'完成',tourSkip:'跳过',tourNext:'下一步'}
     };
     Object.keys(EXTRA12).forEach(function(l){D[l]=Object.assign({},D[l],EXTRA12[l])});
     var EXTRA13={
@@ -269,6 +269,16 @@
     Object.keys(EXTRA_TRANS).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_TRANS[code])});
     var EXTRA_ICON={'zh-CN':{customIconColor:'自定义图标颜色',iconUseDefault:'使用默认',iconStrength:'光晕强度'},'zh-TW':{customIconColor:'自訂圖示顏色',iconUseDefault:'使用預設',iconStrength:'光暈強度'},'lzh':{customIconColor:'自定圖色',iconUseDefault:'用舊',iconStrength:'光暈之強'},'en-US':{customIconColor:'Custom icon color',iconUseDefault:'Use default',iconStrength:'Glow strength'},'ja-JP':{customIconColor:'アイコン色をカスタマイズ',iconUseDefault:'既定を使用',iconStrength:'グロー強度'},'ko-KR':{customIconColor:'아이콘 색상 사용자 지정',iconUseDefault:'기본 사용',iconStrength:'광晕 강도'},'fr-FR':{customIconColor:'Couleur des icônes',iconUseDefault:'Utiliser par défaut',iconStrength:'Intensité du halo'},'de-DE':{customIconColor:'Symbolfarbe',iconUseDefault:'Standard verwenden',iconStrength:'Glow-Stärke'},'es-ES':{customIconColor:'Color de iconos',iconUseDefault:'Usar predeterminado',iconStrength:'Intensidad del brillo'},'ru-RU':{customIconColor:'Цвет значков',iconUseDefault:'По умолчанию',iconStrength:'Сила свечения'},'pt-BR':{customIconColor:'Cor dos ícones',iconUseDefault:'Usar padrão',iconStrength:'Intensidade do brilho'},'it-IT':{customIconColor:'Colore icone',iconUseDefault:'Usa predefinito',iconStrength:'Intensità alone'},'ar-SA':{customIconColor:'لون الأيقونات',iconUseDefault:'استخدام الافتراضي',iconStrength:'شدة التوهج'}};
     Object.keys(EXTRA_ICON).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_ICON[code])});
+    var EXTRA_UI={'zh-CN':{uiSize:'UI 大小'},'zh-TW':{uiSize:'UI 大小'},'lzh':{uiSize:'介面大小'},'en-US':{uiSize:'UI size'},'ja-JP':{uiSize:'UI サイズ'},'ko-KR':{uiSize:'UI 크기'},'fr-FR':{uiSize:'Taille UI'},'de-DE':{uiSize:'UI-Größe'},'es-ES':{uiSize:'Tamaño UI'},'ru-RU':{uiSize:'Размер UI'},'pt-BR':{uiSize:'Tamanho UI'},'it-IT':{uiSize:'Dimensione UI'},'ar-SA':{uiSize:'حجم الواجهة'}};
+    Object.keys(EXTRA_UI).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_UI[code])});
+    var EXTRA_SECURITY={'zh-CN':{securityLevel:'安全验证强度',securityHigh:'高',securityLow:'低',securityHint:'高：所有删除操作都需要确认；低：仅清除浏览数据和删除全部数据需要确认'},'zh-TW':{securityLevel:'安全驗證強度',securityHigh:'高',securityLow:'低',securityHint:'高：所有刪除操作都需要確認；低：僅清除瀏覽資料和刪除全部資料需要確認'},'lzh':{securityLevel:'安驗之強',securityHigh:'高',securityLow:'低',securityHint:'高：凡刪皆需確認；低：惟清覽與盡刪需確認'},'en-US':{securityLevel:'Security level',securityHigh:'High',securityLow:'Low',securityHint:'High: every delete asks for confirmation. Low: only clearing browsing data and deleting all data ask for confirmation.'},'ja-JP':{securityLevel:'安全確認の強度',securityHigh:'高',securityLow:'低',securityHint:'高：すべての削除で確認します。低：閲覧データの消去と全データ削除のみ確認します。'},'ko-KR':{securityLevel:'보안 확인 수준',securityHigh:'높음',securityLow:'낮음',securityHint:'높음: 모든 삭제 시 확인합니다. 낮음: 방문 기록 삭제와 전체 데이터 삭제만 확인합니다.'},'fr-FR':{securityLevel:'Niveau de sécurité',securityHigh:'Élevé',securityLow:'Faible',securityHint:'Élevé : chaque suppression demande une confirmation. Faible : seules la suppression des données de navigation et la suppression totale demandent une confirmation.'},'de-DE':{securityLevel:'Sicherheitsstufe',securityHigh:'Hoch',securityLow:'Niedrig',securityHint:'Hoch: Jedes Löschen erfordert eine Bestätigung. Niedrig: Nur das Löschen von Browserdaten und aller Daten erfordert eine Bestätigung.'},'es-ES':{securityLevel:'Nivel de seguridad',securityHigh:'Alto',securityLow:'Bajo',securityHint:'Alto: cada eliminación pide confirmación. Bajo: solo borrar datos de navegación y todos los datos pide confirmación.'},'ru-RU':{securityLevel:'Уровень безопасности',securityHigh:'Высокий',securityLow:'Низкий',securityHint:'Высокий: каждое удаление требует подтверждения. Низкий: подтверждение нужно только для очистки данных браузера и удаления всех данных.'},'pt-BR':{securityLevel:'Nível de segurança',securityHigh:'Alto',securityLow:'Baixo',securityHint:'Alto: toda exclusão pede confirmação. Baixo: apenas limpar dados de navegação e excluir todos os dados pedem confirmação.'},'it-IT':{securityLevel:'Livello di sicurezza',securityHigh:'Alto',securityLow:'Basso',securityHint:'Alto: ogni eliminazione richiede conferma. Basso: solo la cancellazione dei dati di navigazione e di tutti i dati richiede conferma.'},'ar-SA':{securityLevel:'مستوى الأمان',securityHigh:'عالٍ',securityLow:'منخفض',securityHint:'عالٍ: كل حذف يتطلب تأكيدًا. منخفض: فقط مسح بيانات التصفح وحذف كل البيانات يتطلب تأكيدًا.'}};
+    Object.keys(EXTRA_SECURITY).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_SECURITY[code])});
+    var EXTRA_UPDATE={'zh-CN':{updateNow:'立即更新',updateLater:'稍后更新',newVersionPrompt:'发现新版本 {version}，你可以执行以下操作',betaVersion:'已升级到测试 {version} Beta'},'zh-TW':{updateNow:'立即更新',updateLater:'稍後更新',newVersionPrompt:'發現新版本 {version}，你可以執行以下操作',betaVersion:'已升級到測試 {version} Beta'},'en-US':{updateNow:'Update now',updateLater:'Later',newVersionPrompt:'New version {version} available. Choose an action below.',betaVersion:'You are on test build {version} Beta'},'ja-JP':{updateNow:'今すぐ更新',updateLater:'後で',newVersionPrompt:'新しいバージョン {version} があります。操作を選択してください。',betaVersion:'テストビルド {version} Beta を使用中です'},'ko-KR':{updateNow:'지금 업데이트',updateLater:'나중에',newVersionPrompt:'새 버전 {version}이 있습니다. 작업을 선택하세요.',betaVersion:'테스트 빌드 {version} Beta 사용 중'},'fr-FR':{updateNow:'Mettre à jour',updateLater:'Plus tard',newVersionPrompt:'Nouvelle version {version} disponible. Choisissez une action.',betaVersion:'Vous utilisez la version test {version} Beta'},'de-DE':{updateNow:'Jetzt aktualisieren',updateLater:'Später',newVersionPrompt:'Neue Version {version} verfügbar. Wählen Sie eine Aktion.',betaVersion:'Sie verwenden den Testbuild {version} Beta'},'es-ES':{updateNow:'Actualizar ahora',updateLater:'Más tarde',newVersionPrompt:'Nueva versión {version} disponible. Elige una acción.',betaVersion:'Estás en la versión de prueba {version} Beta'},'ru-RU':{updateNow:'Обновить',updateLater:'Позже',newVersionPrompt:'Доступна новая версия {version}. Выберите действие.',betaVersion:'Вы используете тестовую сборку {version} Beta'},'pt-BR':{updateNow:'Atualizar agora',updateLater:'Depois',newVersionPrompt:'Nova versão {version} disponível. Escolha uma ação.',betaVersion:'Você está na versão de teste {version} Beta'},'it-IT':{updateNow:'Aggiorna ora',updateLater:'Dopo',newVersionPrompt:'Nuova versione {version} disponibile. Scegli un’azione.',betaVersion:'Stai usando la build di test {version} Beta'},'ar-SA':{updateNow:'تحديث الآن',updateLater:'لاحقًا',newVersionPrompt:'الإصدار الجديد {version} متاح. اختر إجراءً.',betaVersion:'أنت تستخدم إصدار الاختبار {version} Beta'},'lzh':{updateNow:'即新',updateLater:'後',newVersionPrompt:'見新本 {version}，可擇行',betaVersion:'已升試本 {version} Beta'}};
+    Object.keys(EXTRA_UPDATE).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_UPDATE[code])});
+    var EXTRA_MARKET={'zh-CN':{githubSearcher:'GitHub 市场'},'zh-TW':{githubSearcher:'GitHub 市場'},'en-US':{githubSearcher:'GitHub Searcher'},'ja-JP':{githubSearcher:'GitHub マーケット'},'ko-KR':{githubSearcher:'GitHub 마켓'},'fr-FR':{githubSearcher:'Marché GitHub'},'de-DE':{githubSearcher:'GitHub-Markt'},'es-ES':{githubSearcher:'Mercado de GitHub'},'ru-RU':{githubSearcher:'Магазин GitHub'},'pt-BR':{githubSearcher:'Mercado GitHub'},'it-IT':{githubSearcher:'Mercato GitHub'},'ar-SA':{githubSearcher:'سوق GitHub'},'lzh':{githubSearcher:'GitHub 市'}};
+    Object.keys(EXTRA_MARKET).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_MARKET[code])});
+    var EXTRA_TAB={'zh-CN':{preciseTabCreate:'精确的标签页创建',preciseTabCreateHint:'开启后，点击加号可新建标签页或标签组'},'zh-TW':{preciseTabCreate:'精確的標籤頁建立',preciseTabCreateHint:'開啟後，點擊加號可新增標籤頁或標籤組'},'en-US':{preciseTabCreate:'Precise tab creation',preciseTabCreateHint:'Show new tab and tab group choices when clicking the plus button'},'ja-JP':{preciseTabCreate:'正確なタブ作成',preciseTabCreateHint:'プラスを押すと新しいタブまたはタブグループを選択できます'},'ko-KR':{preciseTabCreate:'정확한 탭 생성',preciseTabCreateHint:'더하기를 누르면 새 탭 또는 탭 그룹을 선택할 수 있습니다'},'fr-FR':{preciseTabCreate:'Création précise d’onglets',preciseTabCreateHint:'Affiche le choix nouvel onglet ou groupe en cliquant sur +'},'de-DE':{preciseTabCreate:'Genaue Tab-Erstellung',preciseTabCreateHint:'Beim Klicken auf + zwischen neuem Tab und Tab-Gruppe wählen'},'es-ES':{preciseTabCreate:'Creación precisa de pestañas',preciseTabCreateHint:'Al pulsar +, elige entre nueva pestaña o grupo de pestañas'},'ru-RU':{preciseTabCreate:'Точное создание вкладок',preciseTabCreateHint:'При нажатии + выберите новую вкладку или группу вкладок'},'pt-BR':{preciseTabCreate:'Criação precisa de abas',preciseTabCreateHint:'Ao clicar em +, escolha nova aba ou grupo de abas'},'it-IT':{preciseTabCreate:'Creazione precisa delle schede',preciseTabCreateHint:'Cliccando + scegli tra nuova scheda o gruppo di schede'},'ar-SA':{preciseTabCreate:'إنشاء دقيق للتبويبات',preciseTabCreateHint:'عند النقر على + اختر تبويبًا جديدًا أو مجموعة تبويبات'},'lzh':{preciseTabCreate:'精造頁',preciseTabCreateHint:'啟後按加，可擇新頁或頁組'}};
+    Object.keys(EXTRA_TAB).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_TAB[code])});
         C.LANGS=[{code:'system',name:'System'},{code:'zh-CN',name:'简体中文'},{code:'zh-TW',name:'繁體中文'},{code:'lzh',name:'文言文'},{code:'en-US',name:'English'},{code:'ja-JP',name:'日本語'},{code:'ko-KR',name:'한국어'},{code:'fr-FR',name:'Français'},{code:'de-DE',name:'Deutsch'},{code:'es-ES',name:'Español'},{code:'ru-RU',name:'Русский'},{code:'pt-BR',name:'Português'},{code:'it-IT',name:'Italiano'},{code:'ar-SA',name:'العربية'}];
     
     C.resolveLang=function(lang){
@@ -553,8 +563,8 @@
     return{getItem:function(k){return Object.prototype.hasOwnProperty.call(data,k)?data[k]:null},setItem:function(k,v){data[k]=String(v)},removeItem:function(k){delete data[k]},clear:function(){data={}},key:function(i){return Object.keys(data)[i]||null},get length(){return Object.keys(data).length}};
     })();
     var STORAGE=INC?memoryStorage:localStorage;
-    var PREFIX='fuey.v26.12.2.0.';
-    C.VERSION='v26.12.2.0';
+    var PREFIX='fuey.v26.12.03.0.';
+    C.VERSION='v26.12.03.0';
     C.isIncognito=INC;
     
     function readStore(name,fb){try{var raw=STORAGE.getItem(PREFIX+name);if(raw===null)return fb;var p=JSON.parse(raw);return p&&typeof p==='object'?p:fb}catch(e){return fb}}
@@ -589,20 +599,21 @@
     };
     C.installCustomFonts();
     
-    C.settingsStore=createStore('settings',{theme:'system',engine:'google',customEngine:{label:'Custom',url:''},githubToken:'',language:'system',zoom:100,bookmarksBarVisible:true,fontFamily:'system',fontScale:1,buttonScale:1,colorBlind:'none',leftHanded:false,homeTitle:'Fuey Mini Browser',customHomeTitle:'',homeBackground:'none',homeBackgroundCustom:'',homeBackgroundPos:'50% 50%',customBackgrounds:[],cameraOffset:24,fullscreenHideToolbar:false,aiWorkLabel:true,settingsTab:'appearance',iconUseDefault:true,iconColor:'#ff9ec4',iconGlowStrength:60});
+    C.settingsStore=createStore('settings',{theme:'system',engine:'google',customEngine:{label:'Custom',url:''},githubToken:'',language:'system',zoom:100,bookmarksBarVisible:true,fontFamily:'system',fontScale:1,buttonScale:1,colorBlind:'none',leftHanded:false,homeTitle:'Fuey Mini Browser',customHomeTitle:'',homeBackground:'none',homeBackgroundCustom:'',homeBackgroundPos:'50% 50%',customBackgrounds:[],cameraOffset:24,fullscreenHideToolbar:false,aiWorkLabel:true,settingsTab:'appearance',iconUseDefault:true,iconColor:'#ff9ec4',iconGlowStrength:60,uiScale:1,preciseTabCreate:false});
     C.userStore=createStore('user',{items:[],activeId:''});
     C.ensureUsers=function(){
     var s=C.userStore.get();
     if(!s.items||!s.items.length){
     var id=C.uid();
-    C.userStore.set({items:[{id:id,name:s.name||'',passwordHash:s.passwordHash||'',requirePassword:!!s.requirePassword,settings:JSON.parse(JSON.stringify(C.settingsStore.get())),ai:JSON.parse(JSON.stringify(C.aiStore.get())),chat:JSON.parse(JSON.stringify(C.chatStore.get())),chatHistory:JSON.parse(JSON.stringify(C.chatHistoryStore.get()))}],activeId:id});
+    C.userStore.set({items:[{id:id,name:s.name||'',passwordHash:s.passwordHash||'',requirePassword:!!s.requirePassword,securityLevel:'high',settings:JSON.parse(JSON.stringify(C.settingsStore.get())),ai:JSON.parse(JSON.stringify(C.aiStore.get())),chat:JSON.parse(JSON.stringify(C.chatStore.get())),chatHistory:JSON.parse(JSON.stringify(C.chatHistoryStore.get()))}],activeId:id});
     return;
     }
     var changed=false;
     var items=s.items.map(function(u,i){
-    if(u.settings&&u.ai&&u.chat&&u.chatHistory)return u;
+    if(u.settings&&u.ai&&u.chat&&u.chatHistory&&u.securityLevel)return u;
     changed=true;
     return Object.assign({},u,{
+    securityLevel:u.securityLevel||'high',
     settings:u.settings||(i===0?JSON.parse(JSON.stringify(C.settingsStore.get())):C.defaultSettings()),
     ai:u.ai||(i===0?JSON.parse(JSON.stringify(C.aiStore.get())):C.defaultAI()),
     chat:u.chat||(i===0?JSON.parse(JSON.stringify(C.chatStore.get())):{messages:[]}),
@@ -632,13 +643,13 @@
     ];
     C.aiStore=createStore('ai',{provider:'custom',endpoint:'',apiKey:'',chat:{model:'',temperature:.7,thinking:'medium',persona:'general'},translate:{model:'',temperature:.3,thinking:'off',target:'zh-CN'},voice:{provider:'openai',endpoint:'',apiKey:'',model:'',voice:'alloy',speed:1}});
     C.defaultSettings=function(){
-    return{theme:'system',engine:'google',customEngine:{label:'Custom',url:''},githubToken:'',language:'system',zoom:100,bookmarksBarVisible:true,fontFamily:'system',fontScale:1,buttonScale:1,colorBlind:'none',leftHanded:false,homeTitle:'Fuey Mini Browser',customHomeTitle:'',homeBackground:'none',homeBackgroundCustom:'',homeBackgroundPos:'50% 50%',customBackgrounds:[],cameraOffset:24,fullscreenHideToolbar:false,aiWorkLabel:true,settingsTab:'appearance',iconUseDefault:true,iconColor:'#ff9ec4',iconGlowStrength:60};
+    return{theme:'system',engine:'google',customEngine:{label:'Custom',url:''},githubToken:'',language:'system',zoom:100,bookmarksBarVisible:true,fontFamily:'system',fontScale:1,buttonScale:1,colorBlind:'none',leftHanded:false,homeTitle:'Fuey Mini Browser',customHomeTitle:'',homeBackground:'none',homeBackgroundCustom:'',homeBackgroundPos:'50% 50%',customBackgrounds:[],cameraOffset:24,fullscreenHideToolbar:false,aiWorkLabel:true,settingsTab:'appearance',iconUseDefault:true,iconColor:'#ff9ec4',iconGlowStrength:60,uiScale:1,preciseTabCreate:false};
     };
     C.defaultAI=function(){
     return{provider:'custom',endpoint:'',apiKey:'',chat:{model:'',temperature:.7,thinking:'medium',persona:'general'},translate:{model:'',temperature:.3,thinking:'off',target:'zh-CN'},voice:{provider:'openai',endpoint:'',apiKey:'',model:'',voice:'alloy',speed:1}};
     };
     C.newUser=function(){
-    return{id:C.uid(),name:'',passwordHash:'',requirePassword:false,settings:C.defaultSettings(),ai:C.defaultAI(),chat:{messages:[]},chatHistory:{items:[]}};
+    return{id:C.uid(),name:'',passwordHash:'',requirePassword:false,securityLevel:'high',settings:C.defaultSettings(),ai:C.defaultAI(),chat:{messages:[]},chatHistory:{items:[]}};
     };
     C.saveActiveUserConfig=function(){
     if(C.__loadingUserConfig)return;
@@ -733,13 +744,16 @@
     
     C.makeZip=function(files){
     var local=[],central=[],offset=0;
+    var now=new Date();
+    var dosTime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((now.getSeconds()>>1)&31);
+    var dosDate=(((Math.max(1980,now.getFullYear())-1980)&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
     files.forEach(function(f){
     var nameBytes=new TextEncoder().encode(f.name);
     var crc=crc32(f.data);var size=f.data.length;
-    var lh=[].concat(u32(0x04034b50),u16(20),u16(0),u16(0),u16(0),u16(0),u32(crc),u32(size),u32(size),u16(nameBytes.length),u16(0));
+    var lh=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(dosTime),u16(dosDate),u32(crc),u32(size),u32(size),u16(nameBytes.length),u16(0));
     var localEntry=new Uint8Array(lh.length+nameBytes.length+size);
     localEntry.set(lh,0);localEntry.set(nameBytes,lh.length);localEntry.set(f.data,lh.length+nameBytes.length);
-    var ch=[].concat(u32(0x02014b50),u16(20),u16(20),u16(0),u16(0),u16(0),u16(0),u32(crc),u32(size),u32(size),u16(nameBytes.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset));
+    var ch=[].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(dosTime),u16(dosDate),u32(crc),u32(size),u32(size),u16(nameBytes.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset));
     var centralEntry=new Uint8Array(ch.length+nameBytes.length);
     centralEntry.set(ch,0);centralEntry.set(nameBytes,ch.length);
     local.push(localEntry);central.push(centralEntry);offset+=localEntry.length;
@@ -789,7 +803,7 @@
     }
     pos+=46+nameLen+extraLen+commentLen;
     }
-    return Promise.all(pending.map(function(fn){return fn()})).then(function(){return files});
+    return pending.reduce(function(chain,fn){return chain.then(fn)},Promise.resolve()).then(function(){return files});
     };
     
     C.toast=function(msg,type){
@@ -848,6 +862,7 @@
     var urls=[
     'https://raw.githubusercontent.com/FueySeek/Fuey-Mini-Browser/main/update.js',
     'https://raw.githubusercontent.com/FueySeek/Fuey-Mini-Browser/master/update.js',
+    'https://github.com/FueySeek/Fuey-Mini-Browser/raw/main/update.js',
     'https://fueyseek.github.io/Fuey-Mini-Browser/update.js'
     ];
     function next(i){
@@ -864,12 +879,17 @@
     var match=text.match(/version['"]?\s*[:=]\s*['"]([^'"]+)/i);
     if(!match)throw new Error('bad-update-file');
     var remote=match[1];
-    if(C.compareVersion(remote,local)>0){
-    C.confirmDialog(C.t('newVersion',{version:remote}),function(){
-    if(window.Browser)window.Browser.openUrl((window.FUEY_UPDATE&&window.FUEY_UPDATE.url)||'https://github.com/FueySeek/Fuey-Mini-Browser');
-    },{title:C.t('checkUpdate'),confirmText:C.t('openSite'),cancelText:C.t('cancel')});
-    }else if(!silent){
-    C.toast(C.t('latestVersion',{version:local}));
+    var urlMatch=text.match(/url\s*:\s*['"]([^'"]+)/i);
+    var target=(urlMatch&&urlMatch[1])||(window.FUEY_UPDATE&&window.FUEY_UPDATE.url)||'https://github.com/FueySeek/Fuey-Mini-Browser';
+    var cmp=C.compareVersion(remote,local);
+    if(cmp>0){
+    C.confirmDialog(C.t('newVersionPrompt',{version:remote}),function(){
+    if(window.Browser)window.Browser.openUrl(target);
+    },{title:C.t('checkUpdate'),confirmText:C.t('updateNow'),cancelText:C.t('updateLater'),always:true,noPassword:true});
+    }else if(cmp<0){
+    if(!silent)C.toast(C.t('betaVersion',{version:local}),'success');
+    }else{
+    if(!silent)C.toast(C.t('latestVersion',{version:local}));
     }
     }).catch(function(){clearTimeout(timer);next(i+1)});
     }
@@ -902,7 +922,8 @@
     C.confirmDialog=function(text,onConfirm,opts){
     opts=opts||{};
     var user=C.getActiveUser();
-    if(user&&user.requirePassword&&user.passwordHash){
+    if(user&&user.securityLevel==='low'&&!opts.danger&&!opts.always){onConfirm();return}
+    if(user&&user.requirePassword&&user.passwordHash&&!opts.noPassword){
     C.askPassword(function(){C.openConfirmModal(text,onConfirm,opts)});
     return;
     }

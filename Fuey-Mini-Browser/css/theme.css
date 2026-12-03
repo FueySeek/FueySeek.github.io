@@ -32,8 +32,8 @@
 --tabs-bg:#16181b}
 [data-theme="graphite"]{color-scheme:dark;
 --bg:#0d0d0f;--bg-elev:#17171a;--bg-hover:#1f1f23;--bg-active:#2a2a2f;
---border:#1f1f23;--border-strong:#333338;
---text:#ededee;--text-dim:#8e8e94;--text-faint:#5a5a60;
+--border:#222227;--border-strong:#3a3a42;
+--text:#ededee;--text-dim:#9a9aa2;--text-faint:#6a6a72;
 --accent:#ededee;--accent-soft:rgba(237,237,238,.1);--danger:#e5484d;
 --shadow-sm:0 1px 2px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.4);
 --shadow-md:0 4px 16px rgba(0,0,0,.5),0 8px 32px rgba(0,0,0,.4);
@@ -91,3 +91,18 @@ body{background-image:radial-gradient(circle at 12% 0%,var(--accent-soft),transp
 [data-cb="green"] .app{filter:url(#cb-green)}
 [data-cb="blue"] .app{filter:url(#cb-blue)}
 [data-cb="gray"] .app{filter:grayscale(1)}
+
+[data-theme="graphite"] .btn--primary,
+[data-theme="graphite"] .settings-tab.is-active,
+[data-theme="graphite"] .ai-drawer-send,
+[data-theme="graphite"] .msg--user .msg-bubble,
+[data-theme="graphite"] .theme-preview-chip.primary,
+[data-theme="graphite"] .theme-preview-icon,
+[data-theme="graphite"] .ai-cat-switch button.is-active,
+[data-theme="graphite"] .ai-config-link:hover,
+[data-theme="graphite"] .web-hint button:hover,
+[data-theme="graphite"] .ai-drawer-empty a:hover,
+[data-theme="graphite"] .tb-btn.is-active .tab-count,
+[data-theme="graphite"] .tabs-btn:hover .tab-count{color:#101013}
+[data-theme="graphite"] .switch.is-on::after{background:#101013}
+[data-theme="graphite"] .ai-think{background:#17171a;border-color:#2a2a30}
