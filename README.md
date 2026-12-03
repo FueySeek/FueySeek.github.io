@@ -1,446 +1,483 @@
-<div align="center">
+# Fuey Mini Browser
 
-# ✨ FueySeek.github.io
+![Static](https://img.shields.io/badge/static-HTML%20%2F%20CSS%20%2F%20JS-1a73e8)
+![Languages](https://img.shields.io/badge/languages-13-34c759)
+![No backend](https://img.shields.io/badge/backend-none-8b5cf6)
+![License](https://img.shields.io/badge/license-AGPL--3.0-1a73e8)
 
-**The official website and project showcase for the Fuey Project.**
+A local-first, static, mobile-friendly browser front end.  
+一个本地优先、纯静态、面向移动端的浏览器前端。
 
-Built with pure vanilla HTML / CSS / JavaScript. No frameworks, no build steps, deployed directly on GitHub Pages.
-
-[![Online](https://img.shields.io/badge/Online-fueyseek.github.io-blue?style=flat-square&logo=googlechrome&logoColor=white)](https://fueyseek.github.io)
-[![Repo](https://img.shields.io/badge/GitHub-FueySeek%2FFueySeek.github.io-black?style=flat-square&logo=github)](https://github.com/FueySeek/FueySeek.github.io)
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](#)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](#)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](#)
-[![License](https://img.shields.io/badge/License-GPLv3-green?style=flat-square)](https://www.gnu.org/licenses/gpl-3.0.txt)
-
-<br>
-
-**🌐 Switch Language / 切换语言:**
-
-[English](#-english) &nbsp;|&nbsp; 
-[简体中文](#-简体中文) &nbsp;|&nbsp; 
-[繁體中文](#-繁體中文) &nbsp;|&nbsp; 
-[文言](#-文言) &nbsp;|&nbsp; 
-[日本語](#-日本語) &nbsp;|&nbsp; 
-[한국어](#-한국어) &nbsp;|&nbsp; 
-[Français](#-français) &nbsp;|&nbsp; 
-[Deutsch](#-deutsch) &nbsp;|&nbsp; 
-[Español](#-español) &nbsp;|&nbsp; 
-[Русский](#-русский) &nbsp;|&nbsp; 
-[العربية](#-العربية)
-
-</div>
+- [功能](#功能)
+- [运行](#运行)
+- [目录](#目录)
+- [数据与无痕](#数据与无痕)
+- [Ai 与浏览器操作](#ai-与浏览器操作)
+- [插件开发](#插件开发--plugin-development)
+- [公开 API](#公开-api)
+- [版本](#版本)
+- [许可证](#许可证)
 
 ---
 
-<h2 id="-english">🇬🇧 English</h2>
+## 功能
 
-### 🌟 Features
+- 多标签页、标签分组、拖动排序
+- 搜索引擎切换、自定义搜索引擎
+- 书签、快捷方式、密码、下载记录
+- Ai 对话、思考内容、页面翻译、Ai 工作台
+- Ai 浏览器操作：真实打开设置并逐步完成主题、语言、搜索等修改
+- 图片多模态发送，附件上下文隐藏不占用聊天气泡
+- 用户消息可复制、可编辑
+- 多主题、自定义主题、自定义背景、字体、LOGO 边缘光晕
+- 多用户配置，每个用户独立保存外观、搜索、Ai、语音和聊天记录
+- 用户安全密码锁，关闭密码锁需要再次验证
+- 导入/导出完整数据，图片、字体、插件按源文件目录保存
+- 内置插件：全屏、摄像头防遮挡、Ai 工作台、开发者工作台
+- 插件 Dock 堆叠，ZIP 外部插件导入后自动启用
+- 断网小恐龙游戏
 
-**📄 Pages**
-- **Home**: Dynamic hero section, update logs, developer list, and embedded expansion area (mini-game + notes).
-- **Download**: Project download list, supporting search by name / date / system / access code, with one-click code copy.
-- **Other Projects**: List + search, consistent card style with the download page.
-- **About Us**: Configurable external links (GitHub, skins, repository, licenses, etc.).
+## 运行
 
-**⚙️ Settings Panel**
-- **Theme Switch**: Light / Dark mode with smooth liquid transition animations.
-- **Data Source**: Switch between loading data from GitHub Cloud or Local.
-- **Multi-language**: 11 built-in languages, switching seamlessly in real-time.
-- **Left-handed Mode**: Global layout mirroring for the settings panel, hero section, cards, and scroll buttons.
-- **Settings Import/Export**: Export local configurations as a `.js` file or import external configurations (with strict validation and high-risk confirmation).
-- **Version Check**: One-click comparison between local and cloud version numbers.
-- **Security Indicator**: Real-time monitoring of custom injections; the indicator dims when enabled.
-
-**🎮 Hidden Easter Egg**
-Click the "Under Construction" card in the homepage expansion area **3 times consecutively** to launch the built-in **Dino Run mini-game**. The game supports spacebar/click jumping, progressive difficulty, day/night cycles, and invincibility. The high score is saved in `localStorage`.
-
-### 🛠️ Tech Stack
-- **Core**: Vanilla HTML5 / CSS3 / ES2018+
-- **Architecture**: No frameworks, no build tools, no external dependencies.
-- **Communication**: Uses `postMessage` for bidirectional communication between the main page and two `iframe` expansion pages.
-
-### 📁 Directory Structure
-```text
-FueySeek.github.io/
-├── index.html              Home page
-├── download.html           Download page
-├── open.html               About Us page
-├── other.html              Other Projects page
-├── embed.html              Embedded expansion: Dino game
-├── embed-notes.html        Embedded expansion: Notes box
-├── css/                    Stylesheets
-├── js/                     Core logic and translations
-├── data/                   Data files (logs, lists, version)
-├── images/                 Assets (icons, cursors, dino, etc.)
-└── fonts/                  Handwriting-style font
+```bash
+cd Web
+python -m http.server 8080
 ```
 
-### 📦 Settings Import & Export
-Exported files are named `FueySettings.js` and contain the current configuration.
-- **Export Rules**: No timestamps, no hidden persistent settings (like Dino high score).
-- **Import Rules**: Strict validation of format. Risk confirmation dialog for custom code (`custom.css`, `custom.js`). Smart correction automatically enables `apply-customization` if content is present.
+打开 `http://127.0.0.1:8080`。
 
-### 🛡️ Security Policy
-`js/rule.js` intercepts right-clicks, text selection (except inputs), copy/cut, and dev tools shortcuts (`F12`, `Ctrl+Shift+I`, etc.), displaying a toast. Normal browsing (`F5`, `F11`) is unaffected.
+不建议直接双击 `index.html`：`file://` 下的跨域请求、更新检查和部分 API 会失败。
 
-### 📄 License & Disclaimer
-- **Code**: [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.txt)
-- **Fonts**: [SIL OFL 1.1](https://github.com/Warren2060/ChillRound/)
-- **EULA**: [`data/eula.txt`](data/eula.txt)
-- **Disclaimer**: Content related to other services is prioritized subject to the terms of service and user agreements of the respective service providers.
+## 目录
 
----
-
-<h2 id="-简体中文">🇨🇳 简体中文</h2>
-
-### 🌟 功能特性
-
-**📄 页面展示**
-- **首页**：动态主视觉、更新日志、开发者名单、内嵌扩展区（小游戏 + 提示框）。
-- **下载页**：项目下载列表，支持名称 / 日期 / 系统 / 提取码搜索及一键复制。
-- **其它项目页**：列表 + 搜索，与下载页保持一致的卡片风格。
-- **关于我们页**：可配置的外部链接列表（GitHub、皮肤、仓库、许可证等）。
-
-**⚙️ 设置面板**
-- **主题切换**：浅色 / 深色模式，带有平滑液态过渡动画。
-- **数据源切换**：支持从 GitHub 云端或本地加载数据。
-- **多语言支持**：内置 11 种语言，实时无缝切换。
-- **左撇子模式**：全局布局镜像，设置面板、主视觉、卡片等自动靠左。
-- **设置导入/导出**：导出本地配置为 `.js` 文件，或导入外部配置（带严格校验与高危确认）。
-- **版本检测**：一键对比本地与云端版本号。
-- **安全指示灯**：实时监控自定义注入状态，开启时指示灯变灰暗置。
-
-**🎮 隐藏彩蛋**
-在首页扩展区的 "Under Construction" 卡片上**连续点击 3 次**，即可启动内置的**小恐龙跑酷游戏**。游戏支持空格跳跃、昼夜交替、道具加速与无敌状态，最高分保存在 `localStorage` 中。
-
-### 🛠️ 技术栈
-- **核心**：原生 HTML5 / CSS3 / ES2018+
-- **架构**：无框架、无打包工具、无外部依赖。
-- **通信**：使用 `postMessage` 实现主页面与扩展页之间的双向通信。
-
-### 📁 目录结构
 ```text
-FueySeek.github.io/
-├── index.html              首页
-├── download.html           下载页
-├── open.html               关于我们页
-├── other.html              其它项目页
-├── embed.html              内嵌扩展：小恐龙游戏
-├── embed-notes.html        内嵌扩展：提示框
-├── css/                    样式表
-├── js/                     核心逻辑与翻译
-├── data/                   数据文件
-├── images/                 静态资源
-└── fonts/                  手写字体
+index.html              入口
+update.js               本地版本信息
+css/                    主题、组件、页面、移动端样式
+js/core.js              工具、翻译、存储、图标、弹窗、选择器
+js/browser.js           标签、导航、网页容器、主题应用
+js/pages.js             主页、设置、关于、GitHub、插件、字体证书、游戏页
+js/ai-drawer.js         Ai 抽屉、思考内容、翻译、浏览器操作
+js/main.js              启动、协议、新手引导、更新检查
+plugins/                内置插件与插件管理器
+game/                   断网小游戏
+fonts/                  本地字体
+images/                 图标、壁纸
+assets/                 静态资源
 ```
 
-### 📦 设置导入与导出
-导出文件为 `FueySettings.js`。
-- **导出规则**：不包含时间戳，不包含隐藏的持久化设置（如小恐龙最高分）。
-- **导入规则**：严格校验格式。检测到自定义代码时会弹出高危确认。智能修正机制会自动将含有内容的配置开启自定义开关。
+## 数据与无痕
 
-### 🛡️ 安全策略
-`js/rule.js` 会拦截右键菜单、文本选中（输入框除外）、复制/剪切以及开发者工具快捷键（`F12`等），并弹出提示。正常浏览行为不受影响。
-
-### 📄 许可与声明
-- **代码**：[GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.txt)
-- **字体**：[SIL OFL 1.1](https://github.com/Warren2060/ChillRound/)
-- **协议**：[`data/eula.txt`](data/eula.txt)
-- **声明**：涉及其它服务相关的内容，优先受对应服务提供商的用户协议与服务条款约束。
+- 普通模式使用 `localStorage`。
+- 无痕模式使用内存存储，刷新或关闭窗口后清除，不写入普通 `localStorage`。
+- 每个用户独立保存外观、搜索、Ai、语音、聊天记录和聊天历史。
+- 切换用户会保存当前用户数据并加载目标用户数据。
+- 导出前必须勾选用户配置；设置了密码的用户配置需要先验证密码。
+- 导出图片、字体、插件时保存为源文件目录，不是压缩后的 JSON。
 
 ---
 
-<h2 id="-繁體中文">🇭🇰 繁體中文</h2>
+## Ai 与浏览器操作
 
-### 🌟 功能特性
-
-**📄 頁面展示**
-- **首頁**：動態主視覺、更新日誌、開發者名單、內嵌擴展區。
-- **下載頁**：專案下載列表，支援搜尋與一鍵複製提取碼。
-- **其它專案頁**：列表 + 搜尋，與下載頁風格一致。
-- **關於我們頁**：可配置的外部連結列表。
-
-**⚙️ 設定面板**
-- **主題切換**：淺色 / 深色模式，平滑過渡動畫。
-- **資料來源切換**：支援 GitHub 雲端或本地載入。
-- **多語言支援**：內建 11 種語言，即時切換。
-- **左手模式**：全域佈局鏡像。
-- **設定匯入/匯出**：支援 `.js` 格式，附帶嚴格校驗與高風險確認。
-- **版本檢測**：對比本地與雲端版本。
-- **安全指示燈**：監控自訂注入狀態。
-
-**🎮 隱藏彩蛋**
-在首頁擴展區的卡片上連續點擊 3 次，即可啟動內建的小恐龍跑酷遊戲，最高分保存在 `localStorage` 中。
-
-### 🛠️ 技術棧
-- **核心**：原生 HTML5 / CSS3 / ES2018+
-- **架構**：無框架、無打包工具。
-- **通訊**：使用 `postMessage` 實現雙向通訊。
-
-### 📦 設定匯入與匯出
-匯出檔案為 `FueySettings.js`。導入時嚴格校驗格式，包含自訂代碼時會彈出確認，並具備智慧修正機制。
-
-### 🛡️ 安全策略
-攔截右鍵選單、文字選取、複製/剪下及開發者工具快捷鍵，確保頁面安全。
-
-### 📄 許可與聲明
-- **代碼**：[GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.txt)
-- **字體**：[SIL OFL 1.1](https://github.com/Warren2060/ChillRound/)
-- **聲明**：涉及其它服務相關的內容，優先受對應服務提供者的使用者協議與服務條款約束。
+- 支持 OpenAI 兼容接口、OpenRouter、Ollama 和自定义接口。
+- Ollama、`localhost`、`127.0.0.1` 不需要 API Key。
+- 思考内容通过流式响应收集，兼容 `reasoning_content`、`reasoning`、Anthropic thinking 和 Responses API。
+- 思考内容随消息保存，重新打开历史和导出后仍可查看。
+- 图片会作为真实图片内容发送；文件名、文本文件内容和文件夹内容作为隐藏上下文发送，不显示在聊天气泡中。
+- 用户自己的消息支持复制和编辑。
+- Ai 浏览器操作不是直接改数据：例如更换主题会实际打开设置 → 切到外观 → 点击主题。
+- 操作步骤显示在页面顶部，插件区域只显示持续旋转的彩色光效。
+- 翻译会把结果回填页面，并显示左下角「当前界面已翻译」入口；底部窗口提供「确定」和「显示原文」。
+- 开发者工作台支持全界面元素边框、文本搜索、刷新、直接编辑和浏览器环境查看。
 
 ---
 
-<h2 id="-文言">🏛️ 文言</h2>
+## 插件开发 / Plugin development
 
-### 🌟 功能
+### 两种插件
 
-**📄 頁面**
-- **首頁**：主視覺、日誌、作者、擴展區。
-- **下載**：專案之列，可索名、日、統、密，一鍵錄密。
-- **他項**：列表與索，形制同下載。
-- **吾輩**：外鏈之列。
+- 内置插件：位于 `plugins/`，随项目源码加载。
+- 外部插件：在「插件」页面导入 ZIP，不需要修改源码。
 
-**⚙️ 設置**
-- **色**：淺深之替，過渡甚滑。
-- **源**：GitHub 雲端或本地。
-- **語**：十一語，實時易之。
-- **左撇**：全局鏡像。
-- **出入設**：出為 `.js`，入有嚴校與危警。
-- **查版**：比本地與雲端。
-- **安燈**：察自定之注。
+插件运行在主页面，拥有与页面脚本相同的权限，可以访问 DOM、`localStorage`、网络请求和 `App` / `Core` / `Browser` API。只应安装可信来源的插件。
 
-**🎮 隱彩**
-點首頁擴展之卡三，啟恐龍之戲，高分存於本地。
+### 运行机制
 
-### 📦 設定出入
-出為 `FueySettings.js`。入必嚴校，含危碼則警，並有智修之能。
+外部插件入口由 `index.js` 提供，实际执行方式等价于：
 
-### 📄 許可與聲明
-- **代碼**：[GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.txt)
-- **字體**：[SIL OFL 1.1](https://github.com/Warren2060/ChillRound/)
-- **聲明**：涉及其它服務之事，優先受其提供者之約、款所約束。
+```js
+new Function('App', 'Core', 'Browser', code)(
+  window.App,
+  window.Core,
+  window.Browser
+);
+```
+
+入口代码必须调用：
+
+```js
+window.FueyPlugins.register(id, {
+  activate: function (manual) {},
+  deactivate: function () {}
+});
+```
+
+`id` 应与 `manifest.json` 的 `id` 一致。当前版本也会捕获插件实际注册的 id，因此 manifest id 缺失或写错时，启用后仍会按实际注册 id 绑定开关。
+
+`activate(manual)` 的 `manual`：
+
+- `true`：用户从插件页面手动启用。
+- `false`：页面启动时自动恢复已启用插件。
+
+`deactivate()` 必须移除 `activate()` 添加的所有内容：DOM、`<style>`、事件监听、定时器、`MutationObserver`、网络轮询、全屏或媒体流状态。
+
+`activate()` 必须可重复执行而不重复插入 UI：
+
+```js
+function activate() {
+  if (root) return;
+}
+```
+
+### ZIP 结构
+
+ZIP 根部直接包含：
+
+```text
+my-plugin.zip
+├── manifest.json
+└── index.js
+```
+
+也支持单个子目录：
+
+```text
+my-plugin.zip
+└── my-plugin/
+    ├── manifest.json
+    └── index.js
+```
+
+导入器只读取 `index.js` 和 `manifest.json`。ZIP 中的其他文件不会在运行时提供给插件。样式、图片和字体必须内联到 `index.js`，或使用远程 HTTPS / Data URL。
+
+导入成功后会立即启用并执行插件，不需要再次手动打开开关。
+
+### manifest.json
+
+```json
+{
+  "id": "com.example.hello",
+  "name": "Hello Button",
+  "version": "1.0.0",
+  "settings": {
+    "text": "Hello"
+  }
+}
+```
+
+| 字段 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `id` | 建议 | string | 唯一标识，建议反向域名；不能与内置插件冲突 |
+| `name` | 建议 | string | 显示名称；缺省使用 ZIP 文件名 |
+| `version` | 建议 | string | 版本；缺省为 `1.0` |
+| `settings` | 可选 | object | 初始设置，显示在插件 Settings JSON 中 |
+
+内置插件 id：`fullscreen`、`camera-safe`、`ai-work`、`devtools`。
+
+### 最小外部插件
+
+`manifest.json`：
+
+```json
+{
+  "id": "com.example.hello",
+  "name": "Hello Button",
+  "version": "1.0.0",
+  "settings": {
+    "text": "Hello"
+  }
+}
+```
+
+`index.js`：
+
+```js
+(function () {
+  'use strict';
+
+  var button = null;
+  var style = null;
+
+  function settings() {
+    var items = Core.pluginsStore.get().items || [];
+    var item = items.find(function (plugin) {
+      return plugin.pluginId === 'com.example.hello';
+    });
+    return item && item.settings ? item.settings : {};
+  }
+
+  function activate() {
+    if (button) return;
+
+    style = document.createElement('style');
+    style.textContent = [
+      '.hello-plugin-button{position:fixed;right:20px;bottom:20px;z-index:9000;',
+      'padding:0 18px;height:42px;border:1px solid var(--border);',
+      'border-radius:999px;background:var(--bg-elev);color:var(--text);',
+      'box-shadow:var(--shadow-md)}',
+      '.hello-plugin-button:hover{color:var(--accent);border-color:var(--accent)}'
+    ].join('');
+    document.head.append(style);
+
+    button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'hello-plugin-button';
+    button.textContent = settings().text || 'Hello';
+    button.addEventListener('click', function () {
+      Core.toast(button.textContent);
+    });
+    document.body.append(button);
+  }
+
+  function deactivate() {
+    if (button && button.parentNode) button.remove();
+    if (style && style.parentNode) style.remove();
+    button = null;
+    style = null;
+  }
+
+  window.FueyPlugins.register('com.example.hello', {
+    activate: activate,
+    deactivate: deactivate
+  });
+})();
+```
+
+直接选中 `manifest.json` 和 `index.js` 压缩，不要只压缩外层文件夹；当前版本虽然能识别单层子目录，但根目录结构最稳定。
+
+### 插件设置
+
+插件卡片的齿轮编辑任意 JSON 对象，保存在 `pluginsStore`。插件读取方式：
+
+```js
+function getPluginSettings() {
+  var items = Core.pluginsStore.get().items || [];
+  var item = items.find(function (plugin) {
+    return plugin.pluginId === 'com.example.hello';
+  });
+  return item && item.settings ? item.settings : {};
+}
+```
+
+Settings JSON 保存后不会自动通知插件。可以订阅：
+
+```js
+var unsubscribe = Core.pluginsStore.subscribe(function () {
+  render();
+});
+```
+
+并在 `deactivate()` 中调用 `unsubscribe()`。
+
+### 样式约定
+
+外部插件没有独立 CSS 文件。请在 `activate()` 中插入 `<style>`，在 `deactivate()` 中移除。
+
+使用主题变量：
+
+```css
+var(--bg)
+var(--bg-elev)
+var(--bg-hover)
+var(--text)
+var(--text-dim)
+var(--text-faint)
+var(--border)
+var(--border-strong)
+var(--accent)
+var(--accent-soft)
+var(--danger)
+var(--shadow-md)
+var(--r-sm)
+var(--r-md)
+var(--r-lg)
+var(--r-pill)
+```
+
+插件 UI 需要适配手机 360px / 480px / 720px 断点和左撇子模式。
+
+### 内置插件
+
+```js
+(function () {
+  'use strict';
+
+  var root = null;
+
+  function activate() {
+    if (root) return;
+    root = document.createElement('div');
+    root.className = 'my-plugin-root';
+    document.body.append(root);
+  }
+
+  function deactivate() {
+    if (root && root.parentNode) root.remove();
+    root = null;
+  }
+
+  window.FueyPlugins.register('my-plugin', {
+    activate: activate,
+    deactivate: deactivate
+  });
+})();
+```
+
+接入步骤：
+
+1. 在 `plugins/` 创建脚本。
+2. 在 `index.html` 中添加 `<script src="./plugins/my-plugin.js"></script>`，放在 `plugins/manager.js` 之后。
+3. 在 `js/core.js` 的 `C.BUILTIN_PLUGINS` 中注册。
+4. 在语言表中添加名称与描述。
+5. 需要设置齿轮时，在 `js/pages.js` 的 `openPluginSettings` 中增加分支。
+
+内置插件启用状态保存在 `builtinPluginsStore.enabled`。
+
+### 安全要求
+
+插件没有沙箱、权限系统和代码签名，必须按本机程序对待：
+
+- 只从可信来源安装。
+- 不窃取 Ai 密钥、密码、书签、聊天记录或用户配置。
+- 不静默上传本地数据。
+- 不向主页面注入远程脚本。
+- 不修改安全相关设置而不提示用户。
+- 不长期占用摄像头、麦克风、屏幕共享。
+- `deactivate()` 后不继续运行定时器或网络请求。
+
+### 限制
+
+- 只执行 `index.js`，ZIP 内其他文件不会提供给运行时。
+- 不支持 `import` / `export`、CommonJS、JSX、TypeScript。
+- 不支持相对路径 `fetch('./asset.png')`。
+- 不能绕过 iframe 跨域读取网页内容。
+- `Browser.getPageText()` 主要用于内置页面；网页正文抓取可能被跨域策略阻止。
+- 插件 API 可能随版本调整。
+
+### 测试清单
+
+- ZIP 中包含 `manifest.json` 和 `index.js`。
+- 首次启用能正常显示 UI。
+- 关闭开关后 UI、样式、事件、定时器全部清除。
+- 再次启用不会出现两份 UI。
+- 刷新页面后已启用插件自动恢复。
+- 明暗主题下可读，手机 360px 无横向溢出。
+- 删除插件后没有残留 DOM 或定时器。
 
 ---
 
-<h2 id="-日本語">🇯🇵 日本語</h2>
+## 公开 API
 
-### 🌟 機能
+### Core
 
-**📄 ページ**
-- **ホーム**：ヒーローセクション、更新履歴、開発者リスト、埋め込み拡張エリア（ミニゲーム）。
-- **ダウンロード**：プロジェクトリスト、検索機能、コードのワンクリックコピー。
-- **その他**：リストと検索。
-- **私たちについて**：リンクリスト。
+| API | 说明 |
+|---|---|
+| `Core.t(key)` | 当前语言文案 |
+| `Core.toast(message, type)` | 提示，`type` 可为 `error` |
+| `Core.openModal(options)` | 弹窗，`body` 必须是 DOM 元素 |
+| `Core.confirmDialog(text, onConfirm)` | 确认弹窗 |
+| `Core.askPassword(onOk, hash)` | 密码验证 |
+| `Core.createSelect(options)` | 统一下拉框 |
+| `Core.uid()` | 唯一 id |
+| `Core.escapeHtml(text)` | HTML 转义 |
+| `Core.formatDate(ts)` | 日期格式化 |
+| `Core.copyText(text)` | 复制文本 |
+| `Core.hashText(text)` | SHA-256 |
+| `Core.ICONS` | SVG 图标 |
+| `Core.VERSION` | 版本号 |
+| `Core.isIncognito` | 无痕模式 |
 
-**⚙️ 設定パネル**
-- **テーマ**：ライト / ダークモード。
-- **データソース**：GitHub またはローカル。
-- **多言語**：11言語対応。
-- **左利きモード**：レイアウトのミラーリング。
-- **設定のインポート/エクスポート**：`.js` ファイル形式、厳格な検証とリスク確認付き。
-- **バージョン確認**：クラウドとの比較。
-- **セキュリティインジケーター**：カスタム注入の監視。
+常用 Store：
 
-**🎮 隠し要素**
-ホームのカードを3回クリックすると、恐竜のミニゲームが起動します。
+```text
+Core.settingsStore
+Core.aiStore
+Core.pluginsStore
+Core.builtinPluginsStore
+Core.userStore
+Core.bookmarksStore
+Core.shortcutsStore
+Core.chatStore
+Core.chatHistoryStore
+Core.historyStore
+Core.downloadsStore
+Core.customThemesStore
+```
 
-### 📦 設定のインポート/エクスポート
-エクスポートファイルは `FueySettings.js`。インポート時に厳格な検証とリスク確認を行います。
+Store 使用方式：
 
-### 📄 ライセンスと免責事項
-- **コード**：[GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.txt)
-- **フォント**：[SIL OFL 1.1](https://github.com/Warren2060/ChillRound/)
-- **免責**：他のサービスに関連するコンテンツは、それぞれのサービス提供者の利用規約が優先されます。
+```js
+Core.settingsStore.get()
+Core.settingsStore.set({ theme: 'dark' })
+Core.settingsStore.set(function (state) { return state })
+Core.settingsStore.subscribe(function (state) {})
+```
 
----
+### Browser
 
-<h2 id="-한국어">🇰🇷 한국어</h2>
+| API | 说明 |
+|---|---|
+| `Browser.navigatePage(route)` | 切换内置页面 |
+| `Browser.openUrl(url)` | 当前标签打开网址 |
+| `Browser.newTab(entry)` | 新建标签 |
+| `Browser.closeTab(id)` | 关闭标签 |
+| `Browser.activateTab(id)` | 激活标签 |
+| `Browser.reorderTabs(fromId, toId)` | 标签排序 |
+| `Browser.groupTabs(ids, name, color)` | 创建标签组 |
+| `Browser.currentTab()` | 当前标签 |
+| `Browser.getCurrentUrl()` | 当前网址 |
+| `Browser.getPageText()` | 当前内置页面文本 |
+| `Browser.fetchPageText(url)` | 抓取网页正文 |
+| `Browser.renderMarkdown(text)` | Markdown 转 HTML |
+| `Browser.registerPage(route, definition)` | 注册自定义页面 |
+| `Browser.openTabsSheet()` | 手机标签面板 |
+| `Browser.openBookmarkDialog()` | 添加书签 |
 
-### 🌟 기능
+### App
 
-**📄 페이지**
-- **홈**: 히어로 섹션, 업데이트 로그, 개발자 목록, 내장 확장 영역 (미니 게임).
-- **다운로드**: 프로젝트 목록, 검색 기능, 코드 원클릭 복사.
-- **기타 프로젝트**: 목록 및 검색.
-- **소개**: 링크 목록.
+| API | 说明 |
+|---|---|
+| `App.openAiDrawer()` | 打开 Ai 抽屉 |
+| `App.openAiTranslate()` | 翻译当前页面 |
+| `App.openAiSend(text)` | 发送消息 |
+| `App.openAiTask(label, prompt)` | 发送任务 |
+| `App.openGithubRepo('owner/repo')` | 打开 GitHub 文件浏览 |
+| `App.getAgreement(code)` | 获取协议文本 |
 
-**⚙️ 설정 패널**
-- **테마**: 라이트 / 다크 모드.
-- **데이터 소스**: GitHub 또는 로컬.
-- **다국어**: 11개 언어 지원.
-- **왼손잡이 모드**: 레이아웃 미러링.
-- **설정 가져오기/내보내기**: `.js` 파일 형식, 엄격한 유효성 검사 및 위험 확인.
-- **버전 확인**: 클라우드와 비교.
-- **보안 표시기**: 사용자 정의 주입 모니터링.
+### 插件生命周期
 
-**🎮 숨겨진 이스터 에그**
-홈의 카드를 3번 연속 클릭하면 공룡 미니 게임이 시작됩니다.
+| API | 说明 |
+|---|---|
+| `FueyPlugins.register(id, api)` | 注册插件 |
+| `FueyPlugins.setEnabled(id, enabled)` | 启用/停用 |
+| `FueyPlugins.isEnabled(id)` | 是否启用 |
+| `FueyPlugins.list()` | 内置插件定义 |
+| `FueyPlugins.lastRegistered()` | 最近注册的插件 id |
+| `FueyDock.add(el)` | 把悬浮控件加入左下角插件 Dock，多个插件自动堆叠 |
+| `FueyDock.remove(el)` | 从 Dock 移除控件 |
 
-### 📦 설정 가져오기/내보내기
-내보낸 파일은 `FueySettings.js`입니다. 가져올 때 엄격한 유효성 검사와 위험 확인을 수행합니다.
-
-### 📄 라이선스 및 면책 조항
-- **코드**: [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.txt)
-- **글꼴**: [SIL OFL 1.1](https://github.com/Warren2060/ChillRound/)
-- **면책 조항**: 다른 서비스와 관련된 콘텐츠는 해당 서비스 제공업체의 이용 약관이 우선합니다.
-
----
-
-<h2 id="-français">🇫🇷 Français</h2>
-
-### 🌟 Fonctionnalités
-
-**📄 Pages**
-- **Accueil** : Section héros, journal des mises à jour, liste des développeurs, zone d'extension intégrée.
-- **Téléchargement** : Liste des projets, recherche, copie de code en un clic.
-- **Autres projets** : Liste et recherche.
-- **À propos** : Liste de liens.
-
-**⚙️ Panneau de paramètres**
-- **Thème** : Mode clair / sombre.
-- **Source de données** : GitHub ou Local.
-- **Multilingue** : 11 langues prises en charge.
-- **Mode gaucher** : Mise en miroir de la mise en page.
-- **Import/Export des paramètres** : Format de fichier `.js`, validation stricte et confirmation des risques.
-- **Vérification de version** : Comparaison avec le cloud.
-- **Indicateur de sécurité** : Surveillance des injections personnalisées.
-
-**🎮 Easter Egg Caché**
-Cliquez 3 fois sur la carte d'accueil pour lancer le mini-jeu du dinosaure.
-
-### 📦 Import/Export des paramètres
-Le fichier exporté est `FueySettings.js`. L'importation effectue une validation stricte et une confirmation des risques.
-
-### 📄 Licence et Avertissement
-- **Code** : [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.txt)
-- **Polices** : [SIL OFL 1.1](https://github.com/Warren2060/ChillRound/)
-- **Avertissement** : Le contenu lié à d'autres services est prioritairement soumis aux conditions d'utilisation des fournisseurs concernés.
+插件导入成功后会自动启用；需要悬浮按钮时应把按钮加入 `FueyDock`，避免多个插件占用同一位置。
 
 ---
 
-<h2 id="-deutsch">🇩🇪 Deutsch</h2>
+## 版本
 
-### 🌟 Funktionen
+```text
+v26.12.2.0
+```
 
-**📄 Seiten**
-- **Startseite**: Hero-Bereich, Update-Protokoll, Entwicklerliste, eingebetteter Erweiterungsbereich.
-- **Download**: Projektliste, Suche, Ein-Klick-Code-Kopie.
-- **Andere Projekte**: Liste und Suche.
-- **Über uns**: Linkliste.
+## 许可证
 
-**⚙️ Einstellungsfeld**
-- **Thema**: Hell- / Dunkelmodus.
-- **Datenquelle**: GitHub oder Lokal.
-- **Mehrsprachig**: 11 Sprachen unterstützt.
-- **Linkshänder-Modus**: Layout-Spiegelung.
-- **Einstellungen Import/Export**: `.js`-Dateiformat, strenge Validierung und Risikobestätigung.
-- **Versionsprüfung**: Vergleich mit der Cloud.
-- **Sicherheitsindikator**: Überwachung benutzerdefinierter Injektionen.
+本项目使用 **GNU Affero General Public License v3.0（AGPL-3.0）**，完整协议见 [LICENSE](LICENSE)。
 
-**🎮 Verstecktes Easter Egg**
-Klicken Sie dreimal auf die Startseitenkarte, um das Dinosaurier-Minispiel zu starten.
-
-### 📦 Einstellungen Import/Export
-Die exportierte Datei ist `FueySettings.js`. Beim Import erfolgt eine strenge Validierung und Risikobestätigung.
-
-### 📄 Lizenz & Haftungsausschluss
-- **Code**: [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.txt)
-- **Schriftarten**: [SIL OFL 1.1](https://github.com/Warren2060/ChillRound/)
-- **Haftungsausschluss**: Inhalte, die sich auf andere Dienste beziehen, unterliegen vorrangig den Nutzungsbedingungen der jeweiligen Anbieter.
-
----
-
-<h2 id="-español">🇪🇸 Español</h2>
-
-### 🌟 Características
-
-**📄 Páginas**
-- **Inicio**: Sección principal, registro de actualizaciones, lista de desarrolladores, área de expansión integrada.
-- **Descarga**: Lista de proyectos, búsqueda, copia de código con un clic.
-- **Otros proyectos**: Lista y búsqueda.
-- **Sobre nosotros**: Lista de enlaces.
-
-**⚙️ Panel de ajustes**
-- **Tema**: Modo claro / oscuro.
-- **Fuente de datos**: GitHub o Local.
-- **Multiidioma**: 11 idiomas compatibles.
-- **Modo zurdo**: Reflejo de diseño.
-- **Importar/Exportar ajustes**: Formato `.js`, validación estricta y confirmación de riesgos.
-- **Comprobación de versión**: Comparación con la nube.
-- **Indicador de seguridad**: Monitoreo de inyecciones personalizadas.
-
-**🎮 Huevo de Pascua Oculto**
-Haz clic 3 veces en la tarjeta de inicio para iniciar el minijuego del dinosaurio.
-
-### 📦 Importar/Exportar ajustes
-El archivo exportado es `FueySettings.js`. La importación realiza una validación estricta y confirmación de riesgos.
-
-### 📄 Licencia y Descargo de responsabilidad
-- **Código**: [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.txt)
-- **Fuentes**: [SIL OFL 1.1](https://github.com/Warren2060/ChillRound/)
-- **Descargo**: El contenido relacionado con otros servicios está sujeto prioritariamente a los términos de servicio de los respectivos proveedores.
-
----
-
-<h2 id="-русский">🇷🇺 Русский</h2>
-
-### 🌟 Особенности
-
-**📄 Страницы**
-- **Главная**: Главный экран, журнал обновлений, список разработчиков, встроенная область расширения.
-- **Скачать**: Список проектов, поиск, копирование кода в один клик.
-- **Другие проекты**: Список и поиск.
-- **О нас**: Список ссылок.
-
-**⚙️ Панель настроек**
-- **Тема**: Светлый / темный режим.
-- **Источник данных**: GitHub или локальный.
-- **Мультиязычность**: Поддержка 11 языков.
-- **Режим для левшей**: Зеркальное отражение интерфейса.
-- **Импорт/Экспорт настроек**: Формат `.js`, строгая проверка и подтверждение рисков.
-- **Проверка версии**: Сравнение с облаком.
-- **Индикатор безопасности**: Мониторинг пользовательских инъекций.
-
-**🎮 Скрытая пасхалка**
-Нажмите 3 раза на карточку на главной странице, чтобы запустить мини-игру с динозавриком.
-
-### 📦 Импорт/Экспорт настроек
-Экспортируемый файл — `FueySettings.js`. При импорте выполняется строгая проверка и подтверждение рисков.
-
-### 📄 Лицензия и Отказ от ответственности
-- **Код**: [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.txt)
-- **Шрифты**: [SIL OFL 1.1](https://github.com/Warren2060/ChillRound/)
-- **Отказ**: Контент, связанный с другими сервисами, в первую очередь регулируется условиями обслуживания соответствующих поставщиков.
-
----
-
-<h2 id="-العربية">🇸🇦 العربية</h2>
-
-### 🌟 الميزات
-
-**📄 الصفحات**
-- **الرئيسية**: قسم البطل، سجل التحديثات، قائمة المطورين، منطقة التوسيع المدمجة.
-- **تنزيل**: قائمة المشاريع، البحث، نسخ الكود بنقرة واحدة.
-- **مشاريع أخرى**: القائمة والبحث.
-- **من نحن**: قائمة الروابط.
-
-**⚙️ لوحة الإعدادات**
-- **السمة**: الوضع الفاتح / الداكن.
-- **مصدر البيانات**: GitHub أو محلي.
-- **متعدد اللغات**: يدعم 11 لغة.
-- **وضع اليد اليسرى**: عكس التخطيط.
-- **استيراد/تصدير الإعدادات**: تنسيق ملف `.js`، تحقق صارم وتأكيد المخاطر.
-- **التحقق من الإصدار**: المقارنة مع السحابة.
-- **مؤشر الأمان**: مراقبة الحقن المخصصة.
-
-**🎮 بيضة عيد الفصح المخفية**
-انقر 3 مرات على بطاقة الصفحة الرئيسية لبدء لعبة الديناصور المصغرة.
-
-### 📦 استيراد/تصدير الإعدادات
-الملف الذي تم تصديره هو `FueySettings.js`. يقوم الاستيراد بإجراء تحقق صارم وتأكيد المخاطر.
-
-### 📄 الترخيص وإخلاء المسؤولية
-- **الكود**: [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.txt)
-- **الخطوط**: [SIL OFL 1.1](https://github.com/Warren2060/ChillRound/)
-- **إخلاء المسؤولية**: تخضع المحتويات المتعلقة بالخدمات الأخرى بشكل أساسي لشروط الخدمة الخاصة بمقدمي الخدمات المعنيين.
+分发、修改和通过网络提供服务时，请遵守 AGPL-3.0 的源码开放要求，并确认字体、图片、游戏素材的再分发许可。
