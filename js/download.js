@@ -1,3 +1,4 @@
+(function () {
 let downloadData = null;
 let downloadFiltered = null;
 let currentDataSrc = null;
@@ -242,3 +243,4 @@ window.__refreshDownloadData = function () {
 };
 
 window.__fueyReloadData = window.__refreshDownloadData;
+})();

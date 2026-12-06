@@ -12,6 +12,7 @@ Built with pure vanilla HTML / CSS / JavaScript. No frameworks, no build steps, 
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](#)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](#)
 [![License](https://img.shields.io/badge/License-GPLv3-green?style=flat-square)](https://www.gnu.org/licenses/gpl-3.0.txt)
+[![Version](https://img.shields.io/badge/Version-v26.12.6.0-blue?style=flat-square)](#)
 
 <br>
 
@@ -38,6 +39,7 @@ Built with pure vanilla HTML / CSS / JavaScript. No frameworks, no build steps, 
 ### 🌟 Features
 
 **📄 Pages**
+- **Single-page app**: `index.html` hosts all four pages and switches via `#/`, `#/download`, `#/other`, and `#/open` routes without a full reload.
 - **Home**: Dynamic hero section, update logs, developer list, and embedded expansion area (mini-game + notes).
 - **Download**: Project download list, supporting search by name / date / system / access code, with one-click code copy.
 - **Other Projects**: List + search, consistent card style with the download page.
@@ -52,25 +54,23 @@ Built with pure vanilla HTML / CSS / JavaScript. No frameworks, no build steps, 
 - **Version Check**: One-click comparison between local and cloud version numbers.
 - **Security Indicator**: Real-time monitoring of custom injections; the indicator dims when enabled.
 
-**🎮 Hidden Easter Egg**
-Click the "Under Construction" card in the homepage expansion area **3 times consecutively** to launch the built-in **Dino Run mini-game**. The game supports spacebar/click jumping, progressive difficulty, day/night cycles, and invincibility. The high score is saved in `localStorage`.
+**🎮 Hidden Easter Eggs**
+- Click the "Under Construction" card in the homepage expansion area **3 times consecutively** to launch the built-in **Dino Run mini-game**. The game supports spacebar/click jumping, progressive difficulty, day/night cycles, and invincibility. The high score is saved in `localStorage`.
+- Festival easter eggs: on New Year, Spring Festival, Lantern Festival, Dragon Boat Festival, Qixi, Mid-Autumn Festival, National Day, Halloween, and Christmas, the theme palette changes and a hand-drawn scene appears in the background with particle effects and a greeting card. Preview with `?festival=spring`; disable with `?festival=off`.
 
 ### 🛠️ Tech Stack
 - **Core**: Vanilla HTML5 / CSS3 / ES2018+
-- **Architecture**: No frameworks, no build tools, no external dependencies.
+- **Architecture**: No frameworks, no build tools, no external dependencies. Hash-based routing and isolated page scripts keep the single-page app lightweight.
 - **Communication**: Uses `postMessage` for bidirectional communication between the main page and two `iframe` expansion pages.
 
 ### 📁 Directory Structure
 ```text
 FueySeek.github.io/
-├── index.html              Home page
-├── download.html           Download page
-├── open.html               About Us page
-├── other.html              Other Projects page
+├── index.html              Single-page entry (Home / Download / Other Projects / About Us)
 ├── embed.html              Embedded expansion: Dino game
 ├── embed-notes.html        Embedded expansion: Notes box
-├── css/                    Stylesheets
-├── js/                     Core logic and translations
+├── css/                    Stylesheets (shared, routing, festival)
+├── js/                     Core logic, hash router, translations, festival effects
 ├── data/                   Data files (logs, lists, version)
 ├── images/                 Assets (icons, cursors, dino, etc.)
 └── fonts/                  Handwriting-style font
@@ -97,6 +97,7 @@ Exported files are named `FueySettings.js` and contain the current configuration
 ### 🌟 功能特性
 
 **📄 页面展示**
+- **单页应用**：`index.html` 整合四个页面，通过 `#/`、`#/download`、`#/other`、`#/open` 路由切换，无需整页刷新。
 - **首页**：动态主视觉、更新日志、开发者名单、内嵌扩展区（小游戏 + 提示框）。
 - **下载页**：项目下载列表，支持名称 / 日期 / 系统 / 提取码搜索及一键复制。
 - **其它项目页**：列表 + 搜索，与下载页保持一致的卡片风格。
@@ -112,24 +113,22 @@ Exported files are named `FueySettings.js` and contain the current configuration
 - **安全指示灯**：实时监控自定义注入状态，开启时指示灯变灰暗置。
 
 **🎮 隐藏彩蛋**
-在首页扩展区的 "Under Construction" 卡片上**连续点击 3 次**，即可启动内置的**小恐龙跑酷游戏**。游戏支持空格跳跃、昼夜交替、道具加速与无敌状态，最高分保存在 `localStorage` 中。
+- 在首页扩展区的 "Under Construction" 卡片上**连续点击 3 次**，即可启动内置的**小恐龙跑酷游戏**。游戏支持空格跳跃、昼夜交替、道具加速与无敌状态，最高分保存在 `localStorage` 中。
+- 节日彩蛋：在元旦、春节、元宵、端午、七夕、中秋、国庆、万圣节、圣诞节期间打开页面，主题配色会自动切换，背景出现对应的手绘场景、粒子特效与节日祝福卡片。使用 `?festival=spring` 预览，使用 `?festival=off` 关闭。
 
 ### 🛠️ 技术栈
 - **核心**：原生 HTML5 / CSS3 / ES2018+
-- **架构**：无框架、无打包工具、无外部依赖。
+- **架构**：无框架、无打包工具、无外部依赖。Hash 路由与按页隔离的脚本让单页应用保持轻量。
 - **通信**：使用 `postMessage` 实现主页面与扩展页之间的双向通信。
 
 ### 📁 目录结构
 ```text
 FueySeek.github.io/
-├── index.html              首页
-├── download.html           下载页
-├── open.html               关于我们页
-├── other.html              其它项目页
+├── index.html              单页入口（首页 / 下载 / 其它项目 / 关于我们）
 ├── embed.html              内嵌扩展：小恐龙游戏
 ├── embed-notes.html        内嵌扩展：提示框
-├── css/                    样式表
-├── js/                     核心逻辑与翻译
+├── css/                    样式表（通用、路由、节日）
+├── js/                     核心逻辑、哈希路由、翻译与节日特效
 ├── data/                   数据文件
 ├── images/                 静态资源
 └── fonts/                  手写字体
@@ -156,6 +155,7 @@ FueySeek.github.io/
 ### 🌟 功能特性
 
 **📄 頁面展示**
+- **單頁應用**：`index.html` 整合四個頁面，透過 `#/`、`#/download`、`#/other`、`#/open` 路由切換，無需整頁重新載入。
 - **首頁**：動態主視覺、更新日誌、開發者名單、內嵌擴展區。
 - **下載頁**：專案下載列表，支援搜尋與一鍵複製提取碼。
 - **其它專案頁**：列表 + 搜尋，與下載頁風格一致。
@@ -171,7 +171,8 @@ FueySeek.github.io/
 - **安全指示燈**：監控自訂注入狀態。
 
 **🎮 隱藏彩蛋**
-在首頁擴展區的卡片上連續點擊 3 次，即可啟動內建的小恐龍跑酷遊戲，最高分保存在 `localStorage` 中。
+- 在首頁擴展區的卡片上連續點擊 3 次，即可啟動內建的小恐龍跑酷遊戲。高分存於 `localStorage` 中。
+- 節日彩蛋：於元旦、春節、元宵、端午、七夕、中秋、國慶、萬聖節、聖誕節期間開啟頁面，主題配色會自動切換，背景出現對應的手繪場景、粒子特效與節日祝福卡片。使用 `?festival=spring` 預覽，使用 `?festival=off` 關閉。
 
 ### 🛠️ 技術棧
 - **核心**：原生 HTML5 / CSS3 / ES2018+
@@ -196,6 +197,7 @@ FueySeek.github.io/
 ### 🌟 功能
 
 **📄 頁面**
+- **單頁**：四頁併於 `index.html`，以 `#/`、`#/download`、`#/other`、`#/open` 易之，不復整頁重載。
 - **首頁**：主視覺、日誌、作者、擴展區。
 - **下載**：專案之列，可索名、日、統、密，一鍵錄密。
 - **他項**：列表與索，形制同下載。
@@ -211,7 +213,8 @@ FueySeek.github.io/
 - **安燈**：察自定之注。
 
 **🎮 隱彩**
-點首頁擴展之卡三，啟恐龍之戲，高分存於本地。
+- 點首頁擴展之卡三，啟恐龍之戲，高分存於本地。
+- 佳節之彩：元日、春節、元宵、端午、七夕、中秋、國慶、萬聖、聖誕，應時而變，背景現畫，兼有粒子與賀卡。預覽用 `?festival=spring`，關閉用 `?festival=off`。
 
 ### 📦 設定出入
 出為 `FueySettings.js`。入必嚴校，含危碼則警，並有智修之能。
@@ -228,6 +231,7 @@ FueySeek.github.io/
 ### 🌟 機能
 
 **📄 ページ**
+- **シングルページ**：`index.html` に4ページを統合し、`#/`、`#/download`、`#/other`、`#/open` のルートで再読み込みなしに切り替えます。
 - **ホーム**：ヒーローセクション、更新履歴、開発者リスト、埋め込み拡張エリア（ミニゲーム）。
 - **ダウンロード**：プロジェクトリスト、検索機能、コードのワンクリックコピー。
 - **その他**：リストと検索。
@@ -243,7 +247,8 @@ FueySeek.github.io/
 - **セキュリティインジケーター**：カスタム注入の監視。
 
 **🎮 隠し要素**
-ホームのカードを3回クリックすると、恐竜のミニゲームが起動します。
+- ホームのカードを3回クリックすると、恐竜のミニゲームが起動します。
+- 季節のイースターエッグ：元日、春節、元宵節、端午の節句、七夕、中秋節、国慶節、ハロウィン、クリスマスの時期にテーマカラーが変わり、背景に手描き風のイラスト、粒子、グリーティングカードが表示されます。プレビューは `?festival=spring`、無効化は `?festival=off`。
 
 ### 📦 設定のインポート/エクスポート
 エクスポートファイルは `FueySettings.js`。インポート時に厳格な検証とリスク確認を行います。
@@ -260,6 +265,7 @@ FueySeek.github.io/
 ### 🌟 기능
 
 **📄 페이지**
+- **싱글 페이지 앱**: `index.html`이 네 페이지를 모두 포함하며 `#/`, `#/download`, `#/other`, `#/open` 경로로 전체 새로고침 없이 전환합니다.
 - **홈**: 히어로 섹션, 업데이트 로그, 개발자 목록, 내장 확장 영역 (미니 게임).
 - **다운로드**: 프로젝트 목록, 검색 기능, 코드 원클릭 복사.
 - **기타 프로젝트**: 목록 및 검색.
@@ -275,7 +281,8 @@ FueySeek.github.io/
 - **보안 표시기**: 사용자 정의 주입 모니터링.
 
 **🎮 숨겨진 이스터 에그**
-홈의 카드를 3번 연속 클릭하면 공룡 미니 게임이 시작됩니다.
+- 홈의 카드를 3번 연속 클릭하면 공룡 미니 게임이 시작됩니다.
+- 축제 이스터 에그: 새해, 춘절, 정월 대보름, 단오, 칠석, 추석, 국경일, 할로윈, 크리스마스에 테마 색상이 바뀌고 배경에 손그림 장면, 입자 효과, 축하 카드가 나타납니다. 미리보기 `?festival=spring`, 끄기 `?festival=off`.
 
 ### 📦 설정 가져오기/내보내기
 내보낸 파일은 `FueySettings.js`입니다. 가져올 때 엄격한 유효성 검사와 위험 확인을 수행합니다.
@@ -292,6 +299,7 @@ FueySeek.github.io/
 ### 🌟 Fonctionnalités
 
 **📄 Pages**
+- **Application monopage** : `index.html` regroupe les quatre pages et bascule via les routes `#/`, `#/download`, `#/other` et `#/open`, sans rechargement complet.
 - **Accueil** : Section héros, journal des mises à jour, liste des développeurs, zone d'extension intégrée.
 - **Téléchargement** : Liste des projets, recherche, copie de code en un clic.
 - **Autres projets** : Liste et recherche.
@@ -307,7 +315,8 @@ FueySeek.github.io/
 - **Indicateur de sécurité** : Surveillance des injections personnalisées.
 
 **🎮 Easter Egg Caché**
-Cliquez 3 fois sur la carte d'accueil pour lancer le mini-jeu du dinosaure.
+- Cliquez 3 fois sur la carte d'accueil pour lancer le mini-jeu du dinosaure.
+- Easter eggs de fête : au Nouvel An, au Nouvel An chinois, à la Fête des lanternes, à la Fête des bateaux-dragons, à Qixi, à la Fête de la mi-automne, à la Fête nationale, à Halloween et à Noël, la palette change et une scène dessinée apparaît en arrière-plan avec des particules et une carte de vœux. Aperçu : `?festival=spring` ; désactivation : `?festival=off`.
 
 ### 📦 Import/Export des paramètres
 Le fichier exporté est `FueySettings.js`. L'importation effectue une validation stricte et une confirmation des risques.
@@ -324,6 +333,7 @@ Le fichier exporté est `FueySettings.js`. L'importation effectue une validation
 ### 🌟 Funktionen
 
 **📄 Seiten**
+- **Single-Page-App**: `index.html` vereint alle vier Seiten und wechselt über die Routen `#/`, `#/download`, `#/other` und `#/open` ohne vollständiges Neuladen.
 - **Startseite**: Hero-Bereich, Update-Protokoll, Entwicklerliste, eingebetteter Erweiterungsbereich.
 - **Download**: Projektliste, Suche, Ein-Klick-Code-Kopie.
 - **Andere Projekte**: Liste und Suche.
@@ -339,7 +349,8 @@ Le fichier exporté est `FueySettings.js`. L'importation effectue une validation
 - **Sicherheitsindikator**: Überwachung benutzerdefinierter Injektionen.
 
 **🎮 Verstecktes Easter Egg**
-Klicken Sie dreimal auf die Startseitenkarte, um das Dinosaurier-Minispiel zu starten.
+- Klicken Sie dreimal auf die Startseitenkarte, um das Dinosaurier-Minispiel zu starten.
+- Festival-Easter-Eggs: Zu Neujahr, Chinesisches Neujahr, Laternenfest, Drachenbootfest, Qixi, Mittherbstfest, Nationalfeiertag, Halloween und Weihnachten ändert sich die Farbpalette, und im Hintergrund erscheint eine handgezeichnete Szene mit Partikeln und Glückwunschkarte. Vorschau: `?festival=spring`; deaktivieren: `?festival=off`.
 
 ### 📦 Einstellungen Import/Export
 Die exportierte Datei ist `FueySettings.js`. Beim Import erfolgt eine strenge Validierung und Risikobestätigung.
@@ -356,6 +367,7 @@ Die exportierte Datei ist `FueySettings.js`. Beim Import erfolgt eine strenge Va
 ### 🌟 Características
 
 **📄 Páginas**
+- **Aplicación de página única**: `index.html` reúne las cuatro páginas y cambia mediante las rutas `#/`, `#/download`, `#/other` y `#/open` sin recargar por completo.
 - **Inicio**: Sección principal, registro de actualizaciones, lista de desarrolladores, área de expansión integrada.
 - **Descarga**: Lista de proyectos, búsqueda, copia de código con un clic.
 - **Otros proyectos**: Lista y búsqueda.
@@ -371,7 +383,8 @@ Die exportierte Datei ist `FueySettings.js`. Beim Import erfolgt eine strenge Va
 - **Indicador de seguridad**: Monitoreo de inyecciones personalizadas.
 
 **🎮 Huevo de Pascua Oculto**
-Haz clic 3 veces en la tarjeta de inicio para iniciar el minijuego del dinosaurio.
+- Haz clic 3 veces en la tarjeta de inicio para iniciar el minijuego del dinosaurio.
+- Huevos de Pascua festivos: en Año Nuevo, Año Nuevo chino, Festival de los Faroles, Festival del Barco Dragón, Qixi, Festival del Medio Otoño, Fiesta Nacional, Halloween y Navidad, la paleta cambia y aparece una escena dibujada en el fondo con partículas y una tarjeta de felicitación. Vista previa: `?festival=spring`; desactivar: `?festival=off`.
 
 ### 📦 Importar/Exportar ajustes
 El archivo exportado es `FueySettings.js`. La importación realiza una validación estricta y confirmación de riesgos.
@@ -388,6 +401,7 @@ El archivo exportado es `FueySettings.js`. La importación realiza una validaci�
 ### 🌟 Особенности
 
 **📄 Страницы**
+- **Одностраничное приложение**: `index.html` объединяет четыре страницы и переключается через маршруты `#/`, `#/download`, `#/other` и `#/open` без полной перезагрузки.
 - **Главная**: Главный экран, журнал обновлений, список разработчиков, встроенная область расширения.
 - **Скачать**: Список проектов, поиск, копирование кода в один клик.
 - **Другие проекты**: Список и поиск.
@@ -403,7 +417,8 @@ El archivo exportado es `FueySettings.js`. La importación realiza una validaci�
 - **Индикатор безопасности**: Мониторинг пользовательских инъекций.
 
 **🎮 Скрытая пасхалка**
-Нажмите 3 раза на карточку на главной странице, чтобы запустить мини-игру с динозавриком.
+- Нажмите 3 раза на карточку на главной странице, чтобы запустить мини-игру с динозавриком.
+- Праздничные пасхалки: в Новый год, Китайский Новый год, Праздник фонарей, Праздник драконьих лодок, Циси, Праздник середины осени, Национальный день, Хэллоуин и Рождество меняется палитра, а на фоне появляется нарисованная сцена с частицами и открыткой. Предпросмотр: `?festival=spring`; отключить: `?festival=off`.
 
 ### 📦 Импорт/Экспорт настроек
 Экспортируемый файл — `FueySettings.js`. При импорте выполняется строгая проверка и подтверждение рисков.
@@ -420,6 +435,7 @@ El archivo exportado es `FueySettings.js`. La importación realiza una validaci�
 ### 🌟 الميزات
 
 **📄 الصفحات**
+- **تطبيق صفحة واحدة**: يجمع `index.html` الصفحات الأربع ويتنقل عبر المسارات `#/` و`#/download` و`#/other` و`#/open` دون إعادة تحميل كاملة.
 - **الرئيسية**: قسم البطل، سجل التحديثات، قائمة المطورين، منطقة التوسيع المدمجة.
 - **تنزيل**: قائمة المشاريع، البحث، نسخ الكود بنقرة واحدة.
 - **مشاريع أخرى**: القائمة والبحث.
@@ -435,7 +451,8 @@ El archivo exportado es `FueySettings.js`. La importación realiza una validaci�
 - **مؤشر الأمان**: مراقبة الحقن المخصصة.
 
 **🎮 بيضة عيد الفصح المخفية**
-انقر 3 مرات على بطاقة الصفحة الرئيسية لبدء لعبة الديناصور المصغرة.
+- انقر 3 مرات على بطاقة الصفحة الرئيسية لبدء لعبة الديناصور المصغرة.
+- بيض عيد الفصح الاحتفالي: في رأس السنة، والسنة الصينية الجديدة، ومهرجان الفوانيس، ومهرجان قوارب التنين، وتشي شي، ومهرجان منتصف الخريف، والعيد الوطني، والهالوين، وعيد الميلاد، تتغير الألوان وتظهر لوحة مرسومة في الخلفية مع جزيئات وبطاقة تهنئة. للمعاينة: `?festival=spring`؛ للتعطيل: `?festival=off`.
 
 ### 📦 استيراد/تصدير الإعدادات
 الملف الذي تم تصديره هو `FueySettings.js`. يقوم الاستيراد بإجراء تحقق صارم وتأكيد المخاطر.

@@ -6,15 +6,19 @@
     <title>Fuey Project (*σ´∀`)σ</title>
     <link rel="icon" href="images/icon.ico" type="image/x-icon">
     <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/route.css">
     <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/download.css">
+    <link rel="stylesheet" href="css/open.css">
+    <link rel="stylesheet" href="css/festival.css">
 </head>
-<body>
+<body data-route="home">
     <header class="main-nav">
         <div class="nav-links">
-            <a href="index.html" id="navHome" class="nav-item active" data-lang-key="home">Home</a>
-            <a href="download.html" class="nav-item" data-lang-key="download">Download</a>
-            <a href="other.html" class="nav-item" data-lang-key="otherProjects">Other Projects</a>
-            <a href="open.html" class="nav-item" data-lang-key="about">About Us</a>
+            <a href="#/" id="navHome" class="nav-item active" data-route="home" data-lang-key="home">Home</a>
+            <a href="#/download" id="navDownload" class="nav-item" data-route="download" data-lang-key="download">Download</a>
+            <a href="#/other" id="navOther" class="nav-item" data-route="other" data-lang-key="otherProjects">Other Projects</a>
+            <a href="#/open" id="navOpen" class="nav-item" data-route="open" data-lang-key="about">About Us</a>
             <a href="#" id="navSettings" class="nav-item" data-lang-key="settings">Settings<svg class="nav-icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a>
         </div>
     </header>
@@ -88,39 +92,85 @@
         </div>
     </aside>
 
-    <main class="home-container">
-        <section class="hero-left">
-            <h1 class="hero-text">
-                <span data-lang-key="weAreMaking">We Are Making Some </span><span class="marker-wrap"><span class="marker-text" data-lang-key="interesting">Interesting </span><svg class="marker-line" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M4,10 C40,4 90,14 140,8 C165,5 185,9 196,7" stroke="#FFD400" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M6,11 C42,6 92,15 142,9 C167,6 186,10 196,8" stroke="#FFD400" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/></svg></span><span class="highlight" data-lang-key="projects">Projects</span>
-            </h1>
-        </section>
-        <section class="hero-right">
-            <img src="images/person.png" alt="Person" class="hero-image">
-        </section>
-    </main>
-
-    <div id="homeEmbed" class="home-embed">
-        <div class="fuey-embed-container">
-            <h2 id="embedTitle"></h2>
-            <p id="embedDesc"></p>
-            <ul id="changelogList" class="changelog-list"></ul>
-            <div class="embed-sub">
-                <div class="embed-sub-title" data-lang-key="others">Others</div>
-                <iframe id="gameEmbed" class="embed-frame" src="embed.html" scrolling="no" frameborder="0"></iframe>
-                <iframe id="notesEmbed" class="embed-frame" src="embed-notes.html" scrolling="no" frameborder="0"></iframe>
-            </div>
-            <section class="developer-section" id="developerSection">
-                <div class="developer-title" data-lang-key="developers">Developers</div>
-                <div class="developer-list" id="developerList"></div>
+    <div class="route-view active" id="view-home" data-route="home">
+        <main class="home-container">
+            <section class="hero-left">
+                <h1 class="hero-text">
+                    <span data-lang-key="weAreMaking">We Are Making Some </span><span class="marker-wrap"><span class="marker-text" data-lang-key="interesting">Interesting </span><svg class="marker-line" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M4,10 C40,4 90,14 140,8 C165,5 185,9 196,7" stroke="#FFD400" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M6,11 C42,6 92,15 142,9 C167,6 186,10 196,8" stroke="#FFD400" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/></svg></span> <span class="highlight" data-lang-key="projects">Projects</span>
+                </h1>
             </section>
+            <section class="hero-right">
+                <img src="images/person.png" alt="Person" class="hero-image">
+            </section>
+        </main>
+
+        <div id="homeEmbed" class="home-embed">
+            <div class="fuey-embed-container">
+                <h2 id="embedTitle"></h2>
+                <p id="embedDesc"></p>
+                <ul id="changelogList" class="changelog-list"></ul>
+                <div class="embed-sub">
+                    <div class="embed-sub-title" data-lang-key="others">Others</div>
+                    <iframe id="gameEmbed" class="embed-frame" src="embed.html" scrolling="no" frameborder="0"></iframe>
+                    <iframe id="notesEmbed" class="embed-frame" src="embed-notes.html" scrolling="no" frameborder="0"></iframe>
+                </div>
+                <section class="developer-section" id="developerSection">
+                    <div class="developer-title" data-lang-key="developers">Developers</div>
+                    <div class="developer-list" id="developerList"></div>
+                </section>
+            </div>
         </div>
+
+        <button id="scrollDownBtn" class="scroll-down-btn" aria-label="Scroll Down">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </button>
     </div>
 
-    <button id="scrollDownBtn" class="scroll-down-btn" aria-label="Scroll Down">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-    </button>
+    <div class="route-view" id="view-download" data-route="download">
+        <main class="page-container">
+            <div class="page-card">
+                <h1 data-lang-key="downloadTitle">Download</h1>
+                <p data-lang-key="downloadDesc">Download Content Here</p>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" class="search-input" data-lang-key="searchPlaceholder" placeholder="Search our projects">
+                    <button id="searchBtn" class="search-btn" data-lang-key="searchBtn">Search</button>
+                </div>
+                <div id="downloadList" class="download-list">
+                    <p class="loading-text" data-lang-key="loading">Loading...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="route-view" id="view-other" data-route="other">
+        <main class="page-container">
+            <div class="page-card">
+                <h1 data-lang-key="otherTitle">Other Projects</h1>
+                <p data-lang-key="otherDesc">Other Projects Content Here</p>
+                <div class="search-bar">
+                    <input type="text" id="otherSearchInput" class="search-input" data-lang-key="searchPlaceholder" placeholder="Search our projects">
+                    <button id="otherSearchBtn" class="search-btn" data-lang-key="searchBtn">Search</button>
+                </div>
+                <div id="otherList" class="about-list">
+                    <p class="loading-text" data-lang-key="loading">Loading...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="route-view" id="view-open" data-route="open">
+        <main class="page-container">
+            <div class="page-card">
+                <h1 data-lang-key="aboutTitle">About Us</h1>
+                <p data-lang-key="aboutDesc">About Us Content Here</p>
+                <div id="aboutList" class="about-list">
+                    <p class="loading-text" data-lang-key="loading">Loading...</p>
+                </div>
+            </div>
+        </main>
+    </div>
 
     <footer class="site-footer">
         <span class="footer-text">© 2020-<span id="footerYear">2026</span> Fuey All Rights Reserved</span>
@@ -132,5 +182,10 @@
     <script src="js/rule.js"></script>
     <script src="js/common.js"></script>
     <script src="js/index.js"></script>
+    <script src="js/download.js"></script>
+    <script src="js/other.js"></script>
+    <script src="js/open.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/festival.js"></script>
 </body>
 </html>

@@ -1,0 +1,19 @@
+.route-view {
+    display: none;
+}
+
+.route-view.active {
+    display: block;
+    animation: routeFadeIn 0.5s var(--smooth) both;
+}
+
+@keyframes routeFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+body[data-route="download"] #scrollDownBtn,
+body[data-route="other"] #scrollDownBtn,
+body[data-route="open"] #scrollDownBtn {
+    display: none;
+}

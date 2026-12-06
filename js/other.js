@@ -1,3 +1,4 @@
+(function () {
 let otherData = null;
 let otherFiltered = null;
 let currentDataSrc = null;
@@ -105,8 +106,8 @@ async function loadOtherData(src) {
 }
 
 function applyCurrentSearch() {
-    const input = document.getElementById("searchInput");
-    const btn = document.getElementById("searchBtn");
+    const input = document.getElementById("otherSearchInput");
+    const btn = document.getElementById("otherSearchBtn");
     if (input && input.value.trim() && btn) {
         btn.click();
         return;
@@ -130,8 +131,8 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function bindSearch() {
-    const input = document.getElementById("searchInput");
-    const btn = document.getElementById("searchBtn");
+    const input = document.getElementById("otherSearchInput");
+    const btn = document.getElementById("otherSearchBtn");
     if (!input || !btn) return;
 
     function doSearch() {
@@ -201,3 +202,4 @@ window.__refreshOtherData = function () {
 };
 
 window.__fueyReloadData = window.__refreshOtherData;
+})();

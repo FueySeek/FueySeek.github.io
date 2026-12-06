@@ -1,3 +1,4 @@
+(function () {
 const OTHERS_TEXT = {
     zh: "其它",
     "zh-Hant": "其它",
@@ -263,3 +264,4 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+})();

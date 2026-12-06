@@ -1,0 +1,494 @@
+body.festival-active {
+    --fest-a: #c8102e;
+    --fest-b: #ffb703;
+    --fest-glow: rgba(255, 183, 3, 0.38);
+    --fest-tint: rgba(200, 16, 46, 0.08);
+}
+
+body.festival-spring { --fest-a: #c8102e; --fest-b: #ffb703; --fest-glow: rgba(255, 183, 3, 0.42); --fest-tint: rgba(200, 16, 46, 0.09); }
+body.festival-lantern { --fest-a: #e8543f; --fest-b: #ffd166; --fest-glow: rgba(255, 184, 92, 0.4); --fest-tint: rgba(232, 84, 63, 0.09); }
+body.festival-dragon { --fest-a: #0e7c66; --fest-b: #f2c14e; --fest-glow: rgba(57, 178, 146, 0.35); --fest-tint: rgba(14, 124, 102, 0.09); }
+body.festival-qixi { --fest-a: #7b4bd8; --fest-b: #ff9ec4; --fest-glow: rgba(173, 126, 255, 0.4); --fest-tint: rgba(123, 75, 216, 0.09); }
+body.festival-midautumn { --fest-a: #3d5a9e; --fest-b: #ffcf6b; --fest-glow: rgba(255, 207, 107, 0.36); --fest-tint: rgba(61, 90, 158, 0.09); }
+body.festival-newyear { --fest-a: #1473e6; --fest-b: #66d9ff; --fest-glow: rgba(102, 217, 255, 0.38); --fest-tint: rgba(20, 115, 230, 0.08); }
+body.festival-national { --fest-a: #d71920; --fest-b: #ffcc33; --fest-glow: rgba(255, 204, 51, 0.36); --fest-tint: rgba(215, 25, 32, 0.08); }
+body.festival-halloween { --fest-a: #e86a17; --fest-b: #8b5cf6; --fest-glow: rgba(232, 106, 23, 0.38); --fest-tint: rgba(139, 92, 246, 0.09); }
+body.festival-christmas { --fest-a: #157347; --fest-b: #ff5a5f; --fest-glow: rgba(255, 90, 95, 0.34); --fest-tint: rgba(21, 115, 71, 0.08); }
+
+[data-theme="dark"] body.festival-spring { --fest-a: #ff6b7a; --fest-b: #ffd166; --fest-glow: rgba(255, 209, 102, 0.32); }
+[data-theme="dark"] body.festival-lantern { --fest-a: #ff8a72; --fest-b: #ffe29a; --fest-glow: rgba(255, 226, 154, 0.3); }
+[data-theme="dark"] body.festival-dragon { --fest-a: #4fd1b0; --fest-b: #ffe08a; --fest-glow: rgba(79, 209, 176, 0.28); }
+[data-theme="dark"] body.festival-qixi { --fest-a: #b79bff; --fest-b: #ffb8d5; --fest-glow: rgba(183, 155, 255, 0.3); }
+[data-theme="dark"] body.festival-midautumn { --fest-a: #9db8f0; --fest-b: #ffe0a3; --fest-glow: rgba(255, 224, 163, 0.28); }
+[data-theme="dark"] body.festival-newyear { --fest-a: #6fb5ff; --fest-b: #a8ecff; --fest-glow: rgba(111, 181, 255, 0.3); }
+[data-theme="dark"] body.festival-national { --fest-a: #ff6b6b; --fest-b: #ffe08a; --fest-glow: rgba(255, 107, 107, 0.28); }
+[data-theme="dark"] body.festival-halloween { --fest-a: #ffa45c; --fest-b: #b79bff; --fest-glow: rgba(255, 164, 92, 0.3); }
+[data-theme="dark"] body.festival-christmas { --fest-a: #7ee2b8; --fest-b: #ff9aa0; --fest-glow: rgba(126, 226, 184, 0.28); }
+
+body.festival-active {
+    --accent: var(--fest-a);
+    --accent-soft: var(--fest-tint);
+}
+
+.festival-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+}
+
+body.festival-active .festival-layer {
+    opacity: 1;
+}
+
+.festival-paint {
+    --paint-opacity: 0.62;
+    position: absolute;
+    inset: 0;
+    opacity: var(--paint-opacity);
+    filter: saturate(1.05) contrast(1.02);
+    transform: scale(1.02);
+    animation: festivalPaintIn 2s cubic-bezier(0.22, 1, 0.36, 1) both, festivalPaintDrift 34s ease-in-out infinite alternate 2s;
+}
+
+[data-theme="dark"] .festival-paint {
+    --paint-opacity: 0.42;
+    filter: saturate(0.92) brightness(0.82) contrast(1.05);
+}
+
+.festival-paint::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 78% 62% at 50% 46%, transparent 0%, var(--bg) 96%),
+        linear-gradient(to bottom, transparent 55%, var(--bg) 100%);
+    opacity: 0.55;
+}
+
+.festival-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.festival-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.festival-particle {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.particle-petal {
+    width: var(--s);
+    height: calc(var(--s) * 0.72);
+    border-radius: 72% 8% 72% 8%;
+    background: var(--c, #ffb3c8);
+    opacity: 0.85;
+    animation: festivalFall var(--dur) linear var(--delay) infinite;
+}
+
+.particle-snow {
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+    animation: festivalFall var(--dur) linear var(--delay) infinite;
+}
+
+.particle-glow {
+    width: 7px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--c, #ffcf6b);
+    box-shadow: 0 0 14px 4px var(--c, #ffcf6b);
+    opacity: 0.8;
+    animation: festivalRise var(--dur) ease-in var(--delay) infinite;
+}
+
+.particle-star {
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.75);
+    animation: festivalTwinkle var(--dur) ease-in-out var(--delay) infinite;
+}
+
+.particle-leaf {
+    width: var(--s);
+    height: calc(var(--s) * 0.55);
+    border-radius: 60% 10% 60% 10%;
+    background: var(--c, #f2a541);
+    opacity: 0.75;
+    animation: festivalFall var(--dur) linear var(--delay) infinite;
+}
+
+.festival-card {
+    position: fixed;
+    top: 96px;
+    right: 24px;
+    z-index: 950;
+    width: min(310px, calc(100vw - 40px));
+    padding: 18px 20px 17px;
+    border-radius: var(--radius);
+    border: 1px solid var(--fest-a);
+    background: var(--nav-bg);
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16), 0 0 0 4px var(--fest-tint);
+    overflow: hidden;
+    animation: festivalCardIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.festival-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, var(--fest-a), var(--fest-b), var(--fest-a));
+}
+
+.festival-card::after {
+    content: "";
+    position: absolute;
+    right: -38px;
+    bottom: -46px;
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--fest-glow), transparent 68%);
+    pointer-events: none;
+}
+
+.festival-card-close {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1;
+    cursor: url("../images/mouse.png") 4 4, auto;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.festival-card-close:hover {
+    background: var(--fest-tint);
+    color: var(--fest-a);
+    transform: rotate(90deg);
+}
+
+.festival-card-kicker {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fest-a);
+    margin-bottom: 6px;
+    padding-right: 22px;
+}
+
+.festival-card-title {
+    font-size: 21px;
+    line-height: 1.35;
+    color: var(--text);
+    margin-bottom: 6px;
+    padding-right: 18px;
+}
+
+.festival-card-text {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+}
+
+.festival-card-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    background: var(--fest-tint);
+    color: var(--fest-a);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+}
+
+.festival-card-mark::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--fest-a);
+    box-shadow: 0 0 10px var(--fest-a);
+}
+
+body.festival-active .main-nav {
+    border-color: var(--fest-a);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08), 0 0 0 3px var(--fest-tint), 0 0 30px var(--fest-glow);
+}
+
+body.festival-active .nav-indicator {
+    background: linear-gradient(135deg, var(--fest-a), var(--fest-b));
+}
+
+body.festival-active .nav-item.active {
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="dark"] body.festival-active .nav-item.active {
+    color: #101014;
+    text-shadow: none;
+}
+
+body.festival-active .main-nav::after {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--fest-b), transparent);
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+body.festival-active .hero-text .highlight {
+    color: var(--fest-a);
+    text-shadow: 0 0 26px var(--fest-glow);
+    animation: festivalHeroGlow 3.6s ease-in-out infinite;
+}
+
+body.festival-active .marker-line path {
+    stroke: var(--fest-b);
+}
+
+body.festival-active .page-card {
+    border-color: var(--fest-a);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 0 0 3px var(--fest-tint);
+}
+
+body.festival-active .page-card h1 {
+    background: linear-gradient(100deg, var(--text) 20%, var(--fest-a) 78%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+body.festival-active .search-btn,
+body.festival-active .download-btn,
+body.festival-active .other-item-open-btn {
+    background: linear-gradient(135deg, var(--fest-a), var(--fest-b));
+    color: #fff;
+    box-shadow: 0 6px 18px var(--fest-glow);
+}
+
+[data-theme="dark"] body.festival-active .search-btn,
+[data-theme="dark"] body.festival-active .download-btn,
+[data-theme="dark"] body.festival-active .other-item-open-btn {
+    color: #101014;
+}
+
+body.festival-active .search-btn:hover,
+body.festival-active .download-btn:hover,
+body.festival-active .other-item-open-btn:hover {
+    background: linear-gradient(135deg, var(--fest-b), var(--fest-a));
+}
+
+body.festival-active .download-item:hover,
+body.festival-active .about-item:hover {
+    border-color: var(--fest-a);
+    box-shadow: 0 10px 26px var(--fest-glow);
+}
+
+body.festival-active .site-footer {
+    border-color: var(--fest-a);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 0 22px var(--fest-glow);
+    color: var(--fest-a);
+}
+
+body.festival-active .scroll-down-btn {
+    border-color: var(--fest-a);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12), 0 0 26px var(--fest-glow);
+}
+
+body.festival-active .scroll-down-btn svg {
+    color: var(--fest-a);
+}
+
+body.festival-active .system-tag {
+    background: var(--fest-tint);
+    color: var(--fest-a);
+    border-color: var(--fest-a);
+}
+
+.fest-lantern {
+    transform-box: fill-box;
+    transform-origin: top center;
+    animation: festivalSway 5.5s ease-in-out infinite alternate;
+}
+
+.fest-lantern:nth-child(2n) {
+    animation-duration: 6.8s;
+    animation-delay: -1.4s;
+}
+
+.fest-twinkle {
+    animation: festivalTwinkle 3.4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.fest-twinkle:nth-child(2n) {
+    animation-delay: -1.1s;
+    animation-duration: 2.6s;
+}
+
+.fest-drift {
+    animation: festivalDrift 20s ease-in-out infinite alternate;
+}
+
+.fest-float {
+    animation: festivalFloat 7s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@keyframes festivalPaintIn {
+    from { opacity: 0; transform: scale(1.08); }
+    to { opacity: var(--paint-opacity); transform: scale(1.02); }
+}
+
+@keyframes festivalPaintDrift {
+    0% { transform: scale(1.02) translate3d(0, 0, 0); }
+    100% { transform: scale(1.055) translate3d(-1.2%, -1.4%, 0); }
+}
+
+@keyframes festivalFall {
+    0% { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+    8% { opacity: var(--o, 0.85); }
+    88% { opacity: var(--o, 0.85); }
+    100% { transform: translate3d(var(--dx, 40px), 112vh, 0) rotate(420deg); opacity: 0; }
+}
+
+@keyframes festivalRise {
+    0% { transform: translate3d(0, 24vh, 0) scale(0.5); opacity: 0; }
+    12% { opacity: 0.8; }
+    82% { opacity: 0.55; }
+    100% { transform: translate3d(var(--dx, 30px), -112vh, 0) scale(1.15); opacity: 0; }
+}
+
+@keyframes festivalTwinkle {
+    0%, 100% { opacity: 0.12; transform: scale(0.55); }
+    50% { opacity: 1; transform: scale(1.45); }
+}
+
+@keyframes festivalSway {
+    0% { transform: rotate(-3.2deg); }
+    100% { transform: rotate(3.2deg); }
+}
+
+@keyframes festivalDrift {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(34px, -10px, 0); }
+}
+
+@keyframes festivalFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes festivalCardIn {
+    from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes festivalHeroGlow {
+    0%, 100% { text-shadow: 0 0 18px var(--fest-glow); }
+    50% { text-shadow: 0 0 40px var(--fest-glow), 0 0 70px var(--fest-tint); }
+}
+
+@media (max-width: 900px) {
+    .festival-card {
+        top: 84px;
+        right: 14px;
+        width: min(270px, calc(100vw - 28px));
+        padding: 15px 17px;
+    }
+    .festival-card-title { font-size: 18px; }
+    .festival-paint { opacity: 0.5; }
+}
+
+@media (max-width: 560px) {
+    .festival-card {
+        top: auto;
+        bottom: 84px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+    }
+}
+
+html[data-handed="left"] .festival-card {
+    right: auto;
+    left: 24px;
+}
+
+html[dir="rtl"] .festival-card {
+    right: auto;
+    left: 24px;
+}
+
+html[dir="rtl"] .festival-card-close {
+    right: auto;
+    left: 10px;
+}
+
+html[data-handed="left"] .festival-card-close {
+    right: auto;
+    left: 10px;
+}
+
+html[data-handed="left"] .festival-card::after {
+    right: auto;
+    left: -38px;
+}
+
+@media (max-width: 560px) {
+    html[data-handed="left"] .festival-card,
+    html[dir="rtl"] .festival-card {
+        left: 12px;
+        right: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .festival-particle,
+    .fest-lantern,
+    .fest-twinkle,
+    .fest-drift,
+    .fest-float,
+    .festival-paint,
+    .festival-card,
+    body.festival-active .hero-text .highlight {
+        animation: none !important;
+    }
+    .festival-particles { display: none; }
+}

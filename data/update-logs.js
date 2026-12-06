@@ -7,6 +7,41 @@ window.__EMBED_UPDATE_LOGS__ = {
         sectionFixed: "修复",
         logs: [
             {
+                version: "v26.12.6.0",
+                date: "2026-12-06",
+                title: "多页面合并与节日彩蛋上线",
+                sections: [
+                    {
+                        key: "sectionAdded",
+                        items: [
+                            "将下载、其它项目、关于我们三个页面合并进 index.html，通过 #/download、#/other、#/open 路由切换，导航、标题与滚动状态自动同步。",
+                            "新增节日彩蛋：在元旦、春节、元宵、端午、七夕、中秋、国庆、万圣节、圣诞节期间打开页面，会切换节日主题配色并在背景显示对应的手绘 SVG 场景。",
+                            "节日彩蛋包含雪花、花瓣、灯笼、星光等粒子动画，以及可关闭的节日祝福卡片；支持通过 ?festival=spring 等参数预览，通过 ?festival=off 关闭。",
+                            "新增路由脚本与节日脚本，页面脚本改为独立作用域运行，避免合并后的命名冲突。",
+                            "移动端导航栏自适应收缩，窄屏下所有导航入口保持可见。"
+                        ]
+                    },
+                    {
+                        key: "sectionChanged",
+                        items: [
+                            "首页、下载、其它项目、关于我们共用同一套导航栏、设置面板与页脚，页面切换不再整页刷新。",
+                            "下载页与其它项目页的搜索框使用独立 ID，两个页面的搜索互不干扰。",
+                            "节日彩蛋会跟随亮暗主题、语言、左手模式与 RTL 布局自动调整样式。",
+                            "同步更新 README 多语言文档与启动器内部版本号至 v26.12.6.0。"
+                        ]
+                    },
+                    {
+                        key: "sectionFixed",
+                        items: [
+                            "修复了合并后多个页面脚本重复声明同名变量导致的语法冲突。",
+                            "修复了首页标题中 Interesting 与 Projects 之间缺少断行位置、窄屏下文字被裁切的问题。",
+                            "修复了部分窄屏设备上导航栏超出视口、设置入口无法点击的问题。",
+                            "删除了已合并的 download.html、open.html、other.html，保留 embed.html 与 embed-notes.html 作为独立嵌入页。"
+                        ]
+                    }
+                ]
+            },
+            {
                 version: "v26.11.9.0",
                 date: "2026-11-09",
                 title: "交互体验优化与 DLC 编辑器发布",
@@ -430,6 +465,41 @@ window.__EMBED_UPDATE_LOGS__ = {
         sectionChanged: "Changed",
         sectionFixed: "Fixed",
         logs: [
+            {
+                version: "v26.12.6.0",
+                date: "2026-12-06",
+                title: "Multi-Page Merge & Festival Easter Eggs",
+                sections: [
+                    {
+                        key: "sectionAdded",
+                        items: [
+                            "Merged the Download, Other Projects, and About Us pages into index.html with #/download, #/other, and #/open routes, keeping the navigation, title, and scroll state in sync.",
+                            "Added festival easter eggs for New Year, Spring Festival, Lantern Festival, Dragon Boat Festival, Qixi, Mid-Autumn Festival, National Day, Halloween, and Christmas, switching the theme palette and showing a matching hand-drawn SVG scene in the background.",
+                            "Festival scenes include snow, petals, lanterns, and starlight particle animations plus a dismissible greeting card; preview with ?festival=spring and disable with ?festival=off.",
+                            "Added router and festival scripts and moved page scripts into isolated scopes to prevent naming conflicts after the merge.",
+                            "Made the mobile navigation compact so every entry stays visible on narrow screens."
+                        ]
+                    },
+                    {
+                        key: "sectionChanged",
+                        items: [
+                            "Home, Download, Other Projects, and About Us now share one navigation bar, settings panel, and footer, so route changes no longer reload the page.",
+                            "The Download and Other Projects search boxes now use separate IDs and no longer interfere with each other.",
+                            "Festival effects adapt to light and dark themes, language changes, left-handed mode, and RTL layouts.",
+                            "Synchronized the multilingual README and the launcher's internal version to v26.12.6.0."
+                        ]
+                    },
+                    {
+                        key: "sectionFixed",
+                        items: [
+                            "Fixed syntax conflicts caused by duplicate declarations across page scripts after the merge.",
+                            "Fixed the missing line break between Interesting and Projects and the clipped headline on narrow screens.",
+                            "Fixed the navigation bar overflowing the viewport and blocking the Settings entry on some narrow devices.",
+                            "Removed the merged download.html, open.html, and other.html while keeping embed.html and embed-notes.html as standalone embed pages."
+                        ]
+                    }
+                ]
+            },
             {
                 version: "v26.11.9.0",
                 date: "2026-11-09",

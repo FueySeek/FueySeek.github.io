@@ -1,3 +1,4 @@
+(function () {
 let aboutData = null;
 let currentDataSrc = null;
 let loadToken = 0;
@@ -143,3 +144,4 @@ window.__refreshAboutData = function () {
 };
 
 window.__fueyReloadData = window.__refreshAboutData;
+})();
