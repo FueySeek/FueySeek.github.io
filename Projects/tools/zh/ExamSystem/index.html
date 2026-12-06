@@ -420,6 +420,115 @@ body.light .title-input-wrap textarea:focus{box-shadow:0 0 0 3px rgba(26,26,30,0
 
 .opt-img-thumb{width:30px;height:30px;flex:0 0 30px;object-fit:cover;border-radius:6px;border:1px solid var(--border)}
 
+.card-video{width:100%}
+.card-video video{width:100%;max-height:360px;border-radius:var(--r-sm);background:#000}
+.option{flex-wrap:wrap}
+.opt-audio{flex:0 0 100%;height:34px;margin-top:6px}
+.opt-aud-btn{width:30px;height:30px;flex:0 0 30px;border:1px dashed var(--border-2);border-radius:8px;background:var(--surface-2);color:var(--text-2);font-size:15px;line-height:1;cursor:pointer;transition:all var(--t)}
+.opt-aud-btn:hover{border-color:var(--text-2);color:var(--text)}
+.opt-aud-mark{font-size:11px;color:var(--text-3);white-space:nowrap}
+.file-label{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;padding:8px 14px;border:1px dashed var(--border-2);border-radius:var(--r-sm);background:var(--surface-2);color:var(--text-2);font-size:12px;font-weight:600;cursor:pointer}
+.file-label:hover{border-color:var(--text-2);color:var(--text)}
+.file-label input{display:none}
+
+.opt-video{flex:0 0 100%;width:100%;max-height:220px;margin-top:6px;border-radius:var(--r-sm);background:#000}
+.opt-vid-btn{width:30px;height:30px;flex:0 0 30px;border:1px dashed var(--border-2);border-radius:8px;background:var(--surface-2);color:var(--text-2);font-size:14px;line-height:1;cursor:pointer;transition:all var(--t)}
+.opt-vid-btn:hover{border-color:var(--text-2);color:var(--text)}
+.opt-vid-mark{font-size:11px;color:var(--text-3);white-space:nowrap}
+
+.q-nav-wrap{padding:0 24px;margin:10px 0 0}
+.q-jump-select{width:100%;max-width:560px}
+.q-jump-select .custom-select-menu{max-height:340px}
+.q-jump-select .custom-select-label{display:flex;align-items:center;gap:10px;min-width:0}
+.custom-select-group-label{padding:8px 12px 4px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-3)}
+.q-jump-option{justify-content:space-between;gap:12px}
+.q-jump-num{font-weight:600;color:var(--text)}
+.q-jump-status{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+.q-jump-status.done{color:var(--success);border-color:rgba(34,197,94,0.35);background:rgba(34,197,94,0.1)}
+.q-jump-status.active{color:var(--warning);border-color:rgba(245,158,11,0.35);background:rgba(245,158,11,0.1)}
+.q-jump-status.pending{color:var(--text-3);border-color:var(--border);background:var(--surface-2)}
+.q-jump-option.active .q-jump-num{color:var(--warning)}
+.card{content-visibility:auto;contain-intrinsic-size:700px}
+.q-pick-list{display:flex;flex-direction:column;gap:14px;margin:6px 0 16px}
+.q-pick-group{border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 12px;background:var(--surface-2)}
+.q-pick-title{font-size:12px;font-weight:700;color:var(--text-3);margin-bottom:8px}
+.q-pick-items{display:flex;flex-wrap:wrap;gap:6px}
+.q-pick-item{min-width:38px;height:34px;padding:0 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px;cursor:pointer;transition:all var(--t)}
+.q-pick-item.done{background:var(--text);color:var(--surface);border-color:var(--text)}
+.q-pick-item.current{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.q-set-list{display:flex;flex-direction:column;gap:6px;margin:14px 0 10px;max-height:260px;overflow:auto}
+.q-set-row{display:flex;align-items:center;gap:8px}
+.q-set-no{width:28px;text-align:right;font-size:12px;color:var(--text-3)}
+.q-set-group,.q-set-score{padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--text);font-family:inherit;font-size:12px}
+.q-set-group{flex:1}
+.q-set-score{width:84px}
+.q-set-req{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-2);white-space:nowrap}
+
+.grader-window{position:fixed;top:82px;right:24px;width:min(1000px,calc(100vw - 48px));height:min(720px,calc(100vh - 120px));background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);box-shadow:var(--shadow);display:none;flex-direction:column;z-index:1050;overflow:hidden;animation:modalIn 0.28s var(--ease)}
+.grader-window.open{display:flex}
+.grader-window.minimized{height:auto}
+.grader-window.minimized .grader-tabs,.grader-window.minimized .grader-content{display:none}
+.grader-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--border);cursor:grab;user-select:none;background:var(--surface)}
+.grader-head:active{cursor:grabbing}
+.grader-title{font-size:17px;font-weight:600;color:var(--text)}
+.grader-subtitle{font-size:12px;color:var(--text-3);margin-top:2px;max-width:640px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grader-head-actions{display:flex;align-items:center;gap:8px}
+.grader-icon-btn{width:32px;height:32px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all var(--t)}
+.grader-icon-btn:hover{border-color:var(--border-2);color:var(--text);background:var(--surface-3)}
+.grader-icon-btn svg{width:16px;height:16px}
+.grader-tabs{display:flex;align-items:center;gap:6px;padding:12px 18px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.grader-tab{padding:8px 16px;border:1px solid var(--border);border-bottom:0;border-radius:var(--r-sm) var(--r-sm) 0 0;background:var(--surface-2);color:var(--text-2);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all var(--t)}
+.grader-tab.active{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.grader-refresh{margin-left:auto;margin-bottom:8px;padding:7px 13px;border-radius:var(--r-sm);border:1px solid var(--border);background:transparent;color:var(--text-2);font-family:inherit;font-size:12px;cursor:pointer}
+.grader-refresh:hover{border-color:var(--border-2);color:var(--text);background:var(--surface-2)}
+.grader-content{flex:1;min-height:0;overflow:hidden}
+.grader-layout{display:grid;grid-template-columns:300px 1fr;height:100%;min-height:0}
+.grader-list{border-right:1px solid var(--border);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.grader-student{position:relative;text-align:left;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface-2);padding:11px 12px;padding-right:96px;cursor:pointer;transition:all var(--t)}
+.grader-student:hover{border-color:var(--border-2);background:var(--surface-3)}
+.grader-student.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.grader-student-name{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grader-student-meta{font-size:11px;color:var(--text-3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grader-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text-3);white-space:nowrap}
+.grader-student>.grader-badge{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
+.grader-badge.done{color:var(--success);border-color:rgba(34,197,94,0.35);background:rgba(34,197,94,0.1)}
+.grader-badge.active{color:var(--warning);border-color:rgba(245,158,11,0.35);background:rgba(245,158,11,0.1)}
+.grader-badge.pending{color:var(--text-3);border-color:var(--border);background:var(--surface-2)}
+.grader-badge.wrong{color:var(--danger);border-color:rgba(239,68,68,0.35);background:rgba(239,68,68,0.1)}
+.grader-detail{overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.grader-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.grader-detail-name{font-size:18px;font-weight:600;color:var(--text)}
+.grader-detail-meta{font-size:12px;color:var(--text-3);margin-top:3px}
+.grader-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grader-stat{border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface-2);padding:10px 12px}
+.grader-stat span{display:block;font-size:11px;color:var(--text-3);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em}
+.grader-stat b{font-size:16px;color:var(--text)}
+.grader-questions{display:flex;flex-direction:column;gap:10px}
+.grader-question{border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface-2);padding:12px 14px}
+.grader-question.subjective{border-left:2px solid rgba(245,158,11,0.55)}
+.grader-q-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.grader-q-no{width:24px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border);font-size:11px;color:var(--text-3)}
+.grader-q-type{font-size:11px;color:var(--text-3);border:1px solid var(--border);padding:3px 7px;border-radius:6px}
+.grader-q-head .grader-badge{margin-left:auto}
+.grader-q-title{font-size:13px;line-height:1.6;color:var(--text);margin-bottom:6px}
+.grader-answer{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--text-3);line-height:1.6}
+.grader-answer b{color:var(--text-2);font-weight:500;word-break:break-word}
+.grader-grade-row{display:grid;grid-template-columns:110px 1fr;gap:8px;margin-top:10px;align-items:start}
+.grader-grade-row label{font-size:11px;color:var(--text-3);padding-top:8px}
+.grader-score,.grader-comment{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:inherit;font-size:12px;padding:8px 10px;outline:none}
+.grader-score:focus,.grader-comment:focus{border-color:var(--text-2)}
+.grader-comment{grid-column:2;resize:vertical;min-height:56px}
+.grader-detail-actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:4px}
+.grader-placeholder{padding:40px 20px;text-align:center;color:var(--text-3);font-size:13px;border:1px dashed var(--border);border-radius:var(--r-sm);margin:12px}
+.grader-logs{height:100%;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.grader-log{border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface-2);padding:12px 14px}
+.grader-log-head{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--text-3);margin-bottom:6px}
+.grader-log-head b{color:var(--text);font-weight:600}
+.grader-log pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:12px;line-height:1.6;color:var(--text-2)}
+@media(max-width:760px){.grader-window{top:0;right:0;width:100vw;height:100vh;border-radius:0}.grader-layout{grid-template-columns:1fr}.grader-list{max-height:220px;border-right:0;border-bottom:1px solid var(--border)}}
+.archive-main .grader-badge{margin-left:auto;font-family:inherit}
+
+.q-pick-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
 
 </style>
 </head>
@@ -447,7 +556,7 @@ body.light .title-input-wrap textarea:focus{box-shadow:0 0 0 3px rgba(26,26,30,0
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
             </div>
             <div>
-                <div class="user-name">用户</div>
+                <div class="user-name" id="userNameDisplay">用户</div>
                 <div class="user-role" id="userRoleDisplay">考生</div>
             </div>
         </div>
@@ -480,7 +589,16 @@ body.light .title-input-wrap textarea:focus{box-shadow:0 0 0 3px rgba(26,26,30,0
                 </div>
             </div>
         </div>
-        
+        <div class="settings-item">
+            <label id="languageLabel">语言</label>
+            <div class="custom-select" id="languageSelect" data-value="zh">
+                <button class="custom-select-btn" type="button"><span class="custom-select-label">中文</span></button>
+                <div class="custom-select-menu">
+                    <div class="custom-select-option" data-value="en">English</div>
+                    <div class="custom-select-option" data-value="zh">中文</div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 <div class="main" id="mainArea">
@@ -492,7 +610,7 @@ body.light .title-input-wrap textarea:focus{box-shadow:0 0 0 3px rgba(26,26,30,0
             <button class="new-btn" id="btnNewData" style="display:none">新建数据表</button>
             <button class="new-btn" id="btnCloudImport" style="display:none">在线试卷</button>
         </div>
-        <input type="file" id="fileInput" class="file-input" accept=".js">
+        <input type="file" id="fileInput" class="file-input" accept=".js,.json,.zip">
     </div>
     <div class="workspace" id="workspace">
         <div id="adminView" style="display:none;flex-direction:column;gap:24px">
@@ -535,9 +653,11 @@ body.light .title-input-wrap textarea:focus{box-shadow:0 0 0 3px rgba(26,26,30,0
                 <div class="progress-actions">
                     <button class="btn btn-secondary btn-sm" id="btnLog" style="display:none">日志</button>
                     <span class="timer" id="timerDisplay" style="display:none"></span>
+                    <button class="btn btn-secondary btn-sm" id="btnQList">题目列表</button>
                     <button class="btn btn-secondary btn-sm" id="btnExitQuiz">退出</button>
                 </div>
             </div>
+            <div class="q-nav-wrap" id="qNavWrap"></div>
             <div id="cardsContainer"></div>
             <div class="nav-buttons">
                 <div class="nav-btn" id="prevBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div>
@@ -577,10 +697,76 @@ body.light .title-input-wrap textarea:focus{box-shadow:0 0 0 3px rgba(26,26,30,0
 </div>
 <script>
 const I18N={
+en:{
+headerTitle:"Exam System",userSectionLabel:"User",userRoleStudent:"Candidate",userRoleAdmin:"Admin",adminSectionLabel:"Admin",settingsLabel:"Settings",themeLabel:"Theme",themeDark:"Dark",themeLight:"Light",languageLabel:"Language",
+importTitle:"Exam System",importDesc:"Import a data file or create a new one to get started.",importBtn:"Import",adminImportBar:"Import Exam",importChoiceTitle:"Import Exam",importChoiceDesc:"Choose local file or online URL.",importLocal:"Use Local Import",importLink:"Enter Exam URL",importLinkTitle:"Online Exam URL",importLinkDesc:"Enter a data file URL and validate it.",newDataBtn:"Create New",reImportBtn:"Import New File",
+importSuccess:"Import successful",importFail:"Import failed",exportSuccess:"Export successful",exportZip:"Export ZIP Package",allowMediaReplay:"Allow replay",qListTitle:"Question List",qGroupLabel:"Group",qScoreLabel:"Score",qRequiredLabel:"Required",save:"Save",autoPlay:"Autoplay",playLimitLabel:"Play limit for this item (0 = unlimited)",uploadedFile:"Uploaded file",mediaReplayLimitLabel:"Max playbacks per media",mediaReplayExceeded:"Playback limit reached",mediaNoDownload:"Downloading is disabled",exportModeTitle:"Choose export format",exportModeZip:"ZIP package (recommended)",exportModeData:"Data file (.js)",exportLocalMediaHint:"Local media included: ZIP is required",exportEncrypt:"Encrypt package",exportPassword:"Package password",exportPasswordHint:"Derived from admin name, admin password, subject and title",importPasswordTitle:"Package password",importPasswordHint:"Enter the package password",passwordWrong:"Wrong password",optionVideoTitle:"Option Video",optionVideoHint:"Paste a video URL or upload a file for this option.",optionVideoLabel:"Video URL",removeOptionVideo:"Remove Video",addOptionVideo:"Add video to this option",videoAdded:"Video added",exportFail:"Export failed",imageExported:"Result image exported",imageExportFail:"Failed to export image",studentExported:"Your result has been exported",studentExportFail:"Failed to export result",
+clearDataBtn:"Clear",clearDataConfirmTitle:"Clear all data?",clearDataConfirm:"This will delete all imported questions, candidates and settings, and cannot be undone. Continue?",clearDataDone:"Data cleared",cannotClearInExam:"Cannot clear data during the exam",cannotSwitchDuringExam:"Cannot switch user during the exam",
+statQuestionsLabel:"Questions",statUsersLabel:"Candidates",statScoreLabel:"Total Score",statDurationLabel:"Duration",
+actQuestionsTitle:"Questions",actQuestionsDesc:"Manage question bank",actUsersTitle:"Candidates",actUsersDesc:"Manage candidate accounts",actSettingsTitle:"Settings",actSettingsDesc:"Exam configuration",actExportTitle:"Export",actExportDesc:"Save configuration file",
+userWelcomeTitle:"Ready for the exam?",userWelcomeDesc:"Enter your name and UID / verify code to begin.",startQuiz:"Start Exam",guestQuiz:"Try Without Login",submit:"Submit",back:"Back",exportImage:"Export Image",exportStudent:"Export My Result",loginNewAccount:"Login with New Account",continueWithAccount:"Continue with This Account",backToHome:"Back to Home",
+progress:"{0} / {1}",progressCorrect:"{0} / {1} correct",adminPasswordPrompt:"Enter admin password",adminPasswordWrong:"Wrong password",
+setQuestions:"Question Management",setUsers:"Candidate Management",adminSettings:"Admin Settings",changePassword:"Change Password",addQuestion:"Add Question",addUser:"Add Candidate",
+noQuestions:"No questions",noUsers:"No candidates",delete:"Delete",selectAll:"Select All",deselectAll:"Deselect All",deleteSelected:"Delete Selected",selectedCount:"{0} selected",
+complete:"Complete",cancel:"Cancel",back_btn:"Back",next:"Next",confirm:"Confirm",close:"Close",
+questionDeleted:"Question deleted",userDeleted:"Candidate deleted",deleteSuccess:"Deleted successfully",deleteSelectedSuccess:"Deleted {0} item(s)",
+step1:"Step 1 · Question",step2:"Step 2 · Options",step3:"Step 3 · Correct Answer",step3Fill:"Step 3 · Blank Answers",questionText:"Question Text",questionType:"Question Type",singleChoice:"Single Choice",multipleChoice:"Multiple Choice",judgeQuestion:"True/False",fillQuestion:"Fill in the Blank",trueLabel:"✓",falseLabel:"✗",addImage:"Add Image",addVideo:"Add Video",videoHint:"Paste a video URL or relative path",uploadFile:"Upload File",addAudio:"Add Audio",toggleImage:"Include Image",toggleVideo:"Include Video",toggleAudio:"Include Audio",audioHint:"Paste audio URL (mp3 / wav / ogg)",questionImageHint:"Paste image URL or SVG code",optionCount:"Number of options",correctOption:"Correct Option",correctOptions:"Correct Options (multiple)",optionPlaceholder:"Option {0}",addOptionImage:"Add image to this option",imageAdded:"Image added",optionImageTitle:"Option Image",optionImageHint:"Paste an image URL or an SVG code block for this option.",optionImageLabel:"Image URL or SVG",optionAudioTitle:"Option Audio",optionAudioHint:"Paste an audio URL or upload a file for this option.",optionAudioLabel:"Audio URL",removeOptionAudio:"Remove Audio",addOptionAudio:"Add audio to this option",audioAdded:"Audio added",playOptionAudio:"Play",removeOptionImage:"Remove Image",
+titleRequired:"Question text is required",optionRequired:"Option {0} is required",questionAdded:"Question added",deleteConfirm:"Are you sure you want to delete this?",deleteSelectedConfirm:"Delete {0} selected item(s)?",
+userName:"Name",gender:"Gender",male:"Male",female:"Female",other:"Other",userAdded:"Candidate added",nameRequired:"Name is required",enterName:"Enter your name",enterCred:"Enter UID or verify code",loginCredLabel:"UID / Verify Code",invalidCred:"Invalid UID or verify code",userNotRegistered:"This name is not registered",uid:"UID",verifyCode:"Verify Code",noVerifyCode:"No verify code",
+adminName:"Admin Name",oldPassword:"Old Password",newPassword:"New Password",confirmPassword:"Confirm Password",oldPasswordWrong:"Old password is incorrect",passwordMismatch:"Passwords do not match",passwordTooShort:"Password must be at least 4 characters",
+examStartMode:"Exam Start Time",startModeUnlimited:"Unlimited",startModeNow:"Immediately",startModeCustom:"Custom time",examDuration:"Exam Duration",examDurationUnlimited:"Unlimited",minutes:"min",totalScore:"Total Score",examQuestionCount:"Total Question Cap",examQuestionCountHint:"0 = no cap",uidLength:"UID Length",uidLength9:"9 digits (no verify code)",uidLength18:"18 digits (no verify code)",uidLength32:"32 digits (with verify code)",
+allowGuest:"Allow guest access",disableCustom:"Disable custom settings",requireAll:"Require all answers",showAnswer:"Show answers after submit",randomQuestions:"Randomize within each section",randomOptions:"Randomize option order",enableAudio:"Enable Audio Exam",allowStudentExport:"Allow candidate to export result",
+subject:"Subject",subjectPlaceholder:"e.g., Chinese, Mathematics, English",
+noticeTitle:"Candidate Notice",noticePlaceholder:"Enter notice text for candidates",noticePreset:"Load Preset",
+noticePresetDefault:"1. Please enter the exam room on time.\n2. No cheating of any kind.\n3. Mobile phones and other electronic devices must be turned off and placed in designated areas.\n4. Keep quiet during the exam.\n5. Do not take screenshots, photos, or recordings during the exam.\n6. Submit your answers before the time is up.\n7. For online exams: ensure a stable internet connection before starting.\n8. For online exams: do not switch windows or applications.\n9. For online exams: the exam duration is strictly enforced.\n10. If you encounter technical issues, contact the invigilator immediately.",
+audioTestText:"Custom Audio Test Text",audioTestTextHint:"Leave empty to use the default per-language content",audioTestContent:"This is an apple. I like apples. Apples are good for our health.",
+adminSettingsSaved:"Admin settings saved",passwordChanged:"Password changed",timeUp:"Time is up",scoreLabel:"Score",yourAnswer:"Your answer: {0}",correctAnswer:"Correct: {0}",notAnswered:"Not answered",mustAnswerAll:"Please answer all questions",
+warningRightClick:"Right click is disabled",warningDevtools:"Developer tools are disabled",warningSource:"Viewing source is disabled",
+switchUserConfirm:"Switch to User?",switchUserConfirmMsg:"You will lose admin privileges until you log in again.",switchUserOk:"Switch",switchUserCancel:"Stay",
+cancelConfirm:"This action will not save any changes. Only clicking Complete will save. Continue?",cancelConfirmTitle:"Discard changes?",
+exitQuiz:"Exit Exam",exitQuizConfirm:"Exit the exam? Progress will not be saved.",
+examNotStarted:"Exam has not started yet",examEnded:"This exam has ended. Please wait for the next session.",examEndedTitle:"Exam Session Ended",examEndedDesc:"The scheduled exam time for this exam data has already ended. You cannot start a new exam with this file. Please import a new exam file to continue.",importNewExam:"Import New Exam",examReady:"Exam is ready",waitingExamDesc:"Waiting for exam start time",cancelWaiting:"Cancel",
+startExam:"Start Exam",loginName:"Name",
+fullscreenTitle:"Fullscreen Required",fullscreenDesc:"Press F11 to enter fullscreen, or click the button below. You will be logged out in {0} seconds if not in fullscreen.",enterFullscreen:"Enter Fullscreen",cancelFullscreen:"Cancel",fullscreenTimeout:"You did not enter fullscreen in time",fullscreenExitWarning:"Please stay in fullscreen during the exam",
+noData:"Please import data first",disabledByAdmin:"This setting is managed by admin",uidDuplicate:"UID conflict, please try again",
+basicSettings:"Basic",examSettings:"Exam Configuration",uidSettings:"UID Configuration",noticeSettings:"Candidate Notice",audioSettings:"Audio Test",featureSettings:"Features",
+adminNameHint:"Displayed in the admin panel",passwordHint:"At least 4 characters",totalScoreInvalid:"Total score must be greater than 0",
+uidVerifyWarn:"Verify code regenerated for some candidates",uidChangedWarn:"UID format changed, all candidate UIDs have been regenerated",uidChangedConfirm:"Changing UID length will regenerate all candidate UIDs and verify codes. Continue?",
+candidateInfoTitle:"Candidate Information",candidateInfoDesc:"Please verify your information before starting the exam.",audioTestTitle:"Audio Test",audioTestDesc:"Please play the audio and confirm you can hear it clearly.",audioTestPlay:"Play Audio",audioStop:"Stop",audioTestConfirm:"I can hear clearly",startAfterConfirm:"Start Exam",noticeTitleDisplay:"Candidate Notice",noticeConfirm:"I have read the notice",
+examSubject:"Subject",examTime:"Exam Time",examDurationLabel:"Duration",newDataCreated:"New data table created",noQuestionsWarning:"Please add questions before starting the exam",unknown:"Unknown",continueBtn:"Continue",playbackNotSupported:"Your browser does not support audio playback",noPermission:"You do not have permission to perform this action",
+guestName:"Guest",examTimeEnded:"This exam has ended. Please wait for the next session.",examNotStartedYet:"The exam has not started yet. Please wait.",timeRemaining:"Time remaining",
+dirtyBadge:"Unsaved changes",unsavedWarning:"You have unsaved changes.",unsavedConfirmTitle:"Unsaved Changes",unsavedConfirmDesc:"You have unsaved changes. Are you sure you want to continue? Your changes will be lost.",unsavedOk:"Continue Anyway",unsavedCancel:"Cancel",
+exportPrompt:"Export Data",exportPromptDesc:"Please export your data to keep it.",
+fillAnswer:"Your Answer",fillAnswerHint:"The correct answer (whitespace trimmed, case-insensitive)",fillPlaceholder:"Type your answer...",fillTitlePlaceholder:"e.g. The capital of China is _____.",fillAnswerRequired:"Answer is required",allTypes:"All",
+examTitleLabel:"Exam Title",examSubtitleLabel:"Exam Subtitle",examTitlePlaceholder:"e.g., 2024 Spring Final Exam",examSubtitlePlaceholder:"e.g., Computer Science · Grade 12",
+explanationLabel:"Explanation",toggleExplanation:"Include Explanation",explanationPlaceholder:"Explain the correct answer here...",
+examInfoContinue:"Continue",showAnswerDisabled:"Answer details are hidden by the administrator",
+addBlankBtn:"Add blank",blankHint:"{0} blank(s) added. Use _____ to mark each blank.",blankHintEmpty:"Use _____ in the question text, or click + to insert a blank.",blankAnswerLabel:"Blank {0}",blankAnswerHint:"Enter the correct answer for this blank",blankAnswerRequired:"Answer for blank {0} is required",blankRequired:"Please add at least one blank in the question text",
+dragToReorder:"Drag to reorder",
+typeTabsHint:"Drag question type tabs to change their order. Exams will present questions grouped by this order.",
+typeOrderHint:"Question order in the exam will follow the current tab order.",
+typeQuotasSection:"Type Quotas",quotaSingle:"Single Choice Count",quotaMultiple:"Multiple Choice Count",quotaJudge:"True/False Count",quotaFill:"Fill-in Count",quotaHint:"0 = use all questions of this type",
+readingQuestion:"Reading",shortAnswer:"Short Answer",essayQuestion:"Essay",
+subjectivePlaceholder:"Type your answer here...",subjectiveAnswer:"Your answer: {0}",subjectiveNotGraded:"Not auto-graded. This answer will be reviewed manually.",subjectivePending:"{0} subjective question(s) are excluded from the score",subjectiveNoAnswer:"This question type is not auto-graded. No correct answer is required.",subjectiveTitleHint:"Enter the passage or question. Line breaks are preserved.",charCount:"{0} characters",
+step3Subjective:"Step 3 · Confirm",
+quotaReading:"Reading Count",quotaShort:"Short Answer Count",quotaEssay:"Essay Count",
+audioDictation:"Listening dictation",audioDictationHint:"Require candidates to type the audio text before continuing",audioTranscriptLabel:"Type what you heard",audioTranscriptPlaceholder:"Type the audio text here...",audioCheckBtn:"Check",audioCheckCorrect:"Correct. You can continue.",audioCheckWrong:"Not quite. Listen again and try again.",audioDictationRequired:"Please type the audio text correctly to continue.",audioPlaying:"Playing...",subjectiveAnswerLabel:"Your Answer",
+playAudioText:"Play Listening Text",audioTextLabel:"Listening Text (browser read-aloud)",audioTextHint:"Enter the listening text. It will be read aloud by browser speech synthesis; no audio link is required.",fullscreenExitLogout:"You exited fullscreen. The exam has been ended.",
+archiveBtn:"Archive",archiveTitle:"Candidate Archive",archiveDesc:"Search saved candidate records on this device.",archiveSearch:"Search name, UID or exam",archiveEmpty:"No records",archiveClear:"Clear Archive",archiveClearConfirm:"Delete all saved archive records?",archiveDetail:"Record Detail",archiveSelectedOptions:"Selected options: {0}",
+cloudBtn:"Cloud Exam",cloudTitle:"Load Cloud Exam",cloudDesc:"Enter the URL of an exam data file. The site must allow cross-origin script loading.",cloudUrl:"Exam Data URL",cloudCustomUrl:"Custom Cloud Exam URL",cloudLoad:"Load",cloudUrlRequired:"Please enter a URL",cloudLoading:"Loading cloud exam...",cloudLoaded:"Cloud exam loaded",cloudLoadFail:"Failed to load cloud exam",cloudPrivate404:"HTTP 404: file not found, or the repository is private and needs a GitHub Token with access.",cloudSample:"Sample",cloudDisabled:"Cloud exam is disabled in settings",cloudSettings:"Cloud and GitHub",
+enableCloud:"Enable cloud exam",enableGithub:"Enable GitHub storage",githubToken:"GitHub Token",githubTokenOptional:"Optional, required for private repositories",getToken:"Get Token",githubOwner:"Owner",githubRepo:"Repository",githubBranch:"Branch",githubPath:"Save Path",githubAllowRetake:"Allow candidates to retake after upload",githubCreatePages:"Create Grader and Log Pages",githubNotConfigured:"GitHub is not configured",githubDisabledHint:"Upload, grading, logs and cloud save are disabled until GitHub is configured.",clearLocalData:"Clear Local Data",clearLocalTitle:"Clear Local Data",clearLocalDesc:"Remove saved keys, archive, logs and local settings from this browser?",clearLocalDone:"Local data cleared",githubCreating:"Creating GitHub pages...",githubPagesCreated:"Grader and log pages created",githubFail:"GitHub operation failed",githubLocalFallback:"GitHub write failed; local grader and log pages were generated",githubUpload:"Upload to GitHub",githubUploading:"Uploading to GitHub...",githubUploaded:"Uploaded to GitHub",retakeNotAllowed:"Retake is not allowed for this candidate",
+logBtn:"Log",logTitle:"Candidate Log",logDesc:"Write your notes for this cloud exam. It is saved on this device and can be uploaded to GitHub.",logPlaceholder:"Write your log here...",logSave:"Save Log",logSaved:"Log saved",logUpload:"Upload Log",logUploaded:"Log uploaded",
+aiTitle:"AI Question Generator",aiDesc:"Call an OpenAI-compatible chat completions API. The key is saved only in this browser.",aiApiUrl:"API URL",aiApiKey:"API Key",aiModel:"Model",aiCount:"Question Count",aiType:"Question Type",aiDifficulty:"Difficulty",aiEasy:"Easy",aiMedium:"Medium",aiHard:"Hard",aiTopic:"Topic or Source Material",aiTopicHint:"Enter the subject, knowledge points, or source text",aiGenerate:"Generate",aiGenerating:"Generating...",aiGenerated:"Generated {0} question(s)",aiGenerateFail:"AI generation failed",aiNoContent:"AI returned empty content",aiWriting:"AI is writing...",aiAutoAdd:"Add to question bank automatically",aiNoQuestions:"AI returned no usable questions",aiRawTitle:"Raw AI Response",aiCopyRaw:"Copy Raw Response",aiSelectAll:"Select All",aiSelectNone:"Select None",aiSelectedCount:"{0} selected",aiNoneSelected:"Please select at least one question",aiQuestionPreview:"Preview ({0})",aiAddQuestions:"Add {0} Question(s)",aiAdded:"AI questions added",aiNeedConfig:"Please enter the API URL and key",aiTopicRequired:"Please enter a topic",
+openGrader:"Open Grader",gradeTitle:"Grading",gradeDesc:"Open the built-in grading window",aiProvider:"Provider",aiCustomProvider:"Custom",aiCustomUrl:"Custom API URL",aiCustomUrlHint:"Shown for the selected provider; editable only for Custom.",aiReasoning:"Thinking mode",aiOff:"Off",aiLow:"Low",aiHigh:"High",aiMax:"Max",aiFetchModels:"Fetch Models",aiFetching:"Fetching...",aiModelsLoaded:"Loaded {0} models",aiFetchFail:"Failed to fetch models",aiFile:"Reference File",aiFileHint:"Optional: upload a .txt, .md, .csv, .json or .html file",aiCustomModel:"Custom Model",aiCustomModelHint:"Enter the exact model ID",aiChooseFile:"Choose Reference File",aiWebSearch:"Web Search",examStartHint:"If set, timing starts from this time; entry after the end time is blocked.",startTimeRequired:"Please set a custom start time",
+edit:"Edit",editQuestion:"Edit Question",questionUpdated:"Question updated",editUser:"Edit Candidate",userUpdated:"Candidate updated",uidRequired:"UID is required",invalidFile:"Unsupported file type",filterAll:"All",searchPlaceholder:"Search questions...",questionNo:"Question {0}",
+completed:"Completed",notCompleted:"Not completed",inProgress:"In progress",correct:"Correct",incorrect:"Incorrect",
+uploadArchive:"Upload Archive",uploadAllArchives:"Upload All Archives",archiveUploading:"Uploading archive...",archiveUploaded:"Archive uploaded",archiveUploadFailed:"Archive upload failed",archiveUploadHint:"Upload this record to the configured GitHub repository.",
+graderTitle:"Grading Center",graderStudents:"Students",graderLogs:"Logs",graderRefresh:"Refresh",graderEmpty:"No student records",graderSelect:"Select a student to review answers",graderObjective:"Objective",graderSubjective:"Subjective",graderComment:"Comment",graderSaveGrade:"Save Grade",graderGradeSaved:"Grade saved",graderExport:"Export Grades",graderLoading:"Loading...",graderLoadFail:"Failed to load records",graderLogEmpty:"No logs",graderUploadAll:"Upload All",graderArchiveMissing:"No archive file",graderNoDetails:"No answer details",graderSavedLocal:"Saved locally",graderTotal:"Total",graderOpenHint:"Open the built-in grading window",graderClose:"Close",graderMinimize:"Minimize",graderScore:"Score",graderUploadOne:"Upload",graderStatusDone:"Completed",graderStatusPending:"Not completed",graderStatusActive:"In progress"
+},
 zh:{
 headerTitle:"考试系统",userSectionLabel:"用户",userRoleStudent:"考生",userRoleAdmin:"管理员",adminSectionLabel:"管理",settingsLabel:"设置",themeLabel:"主题",themeDark:"深色",themeLight:"浅色",languageLabel:"语言",
 importTitle:"考试系统",importDesc:"导入数据文件或新建数据表开始使用。",importBtn:"导入",adminImportBar:"导入试卷",importChoiceTitle:"导入试卷",importChoiceDesc:"选择本地文件或在线地址。",importLocal:"使用本地导入",importLink:"填写试卷链接",importLinkTitle:"在线试卷地址",importLinkDesc:"输入试卷数据文件地址并校验。",newDataBtn:"新建数据表",reImportBtn:"重新导入",
-importSuccess:"导入成功",importFail:"导入失败",exportSuccess:"导出成功",exportFail:"导出失败",imageExported:"成绩图片已导出",imageExportFail:"成绩图片导出失败",studentExported:"成绩已导出",studentExportFail:"成绩导出失败",
+importSuccess:"导入成功",importFail:"导入失败",exportSuccess:"导出成功",exportZip:"导出 ZIP 包",allowMediaReplay:"允许重复播放",qListTitle:"题目列表",qGroupLabel:"分组",qScoreLabel:"分值",qRequiredLabel:"必答",save:"保存",autoPlay:"自动播放",playLimitLabel:"本项播放次数（0 表示不限）",uploadedFile:"已上传文件",mediaReplayLimitLabel:"每个音视频最多播放次数",mediaReplayExceeded:"已达播放次数上限",mediaNoDownload:"已禁止下载",exportModeTitle:"选择导出方式",exportModeZip:"ZIP 压缩包（推荐）",exportModeData:"数据文件（.js）",exportLocalMediaHint:"包含本地音视频，只能导出 ZIP",exportEncrypt:"加密压缩包",exportPassword:"压缩包密码",exportPasswordHint:"由管理员名称、管理员密码、科目和标题计算得出",importPasswordTitle:"压缩包密码",importPasswordHint:"请输入压缩包密码",passwordWrong:"密码错误",optionVideoTitle:"选项视频",optionVideoHint:"粘贴视频链接，或直接上传本地视频文件。",optionVideoLabel:"视频链接",removeOptionVideo:"移除视频",addOptionVideo:"为该选项添加视频",videoAdded:"已添加视频",exportFail:"导出失败",imageExported:"成绩图片已导出",imageExportFail:"成绩图片导出失败",studentExported:"成绩已导出",studentExportFail:"成绩导出失败",
 clearDataBtn:"清空",clearDataConfirmTitle:"清空所有数据？",clearDataConfirm:"此操作将删除所有已导入的题目、考生和设置，且无法撤销。是否继续？",clearDataDone:"数据已清空",cannotClearInExam:"考试进行中无法清空数据",cannotSwitchDuringExam:"考试进行中无法切换用户",
 statQuestionsLabel:"题目",statUsersLabel:"考生",statScoreLabel:"总分",statDurationLabel:"时长",
 actQuestionsTitle:"题目",actQuestionsDesc:"管理题库",actUsersTitle:"考生",actUsersDesc:"管理考生账号",actSettingsTitle:"设置",actSettingsDesc:"考试配置",actExportTitle:"导出",actExportDesc:"保存配置文件",
@@ -590,7 +776,7 @@ setQuestions:"试卷管理",setUsers:"考生管理",adminSettings:"管理员设�
 noQuestions:"暂无题目",noUsers:"暂无考生",delete:"删除",selectAll:"全选",deselectAll:"全不选",deleteSelected:"删除选中",selectedCount:"已选 {0} 项",
 complete:"完成",cancel:"取消",back_btn:"上一步",next:"下一步",confirm:"确定",close:"关闭",
 questionDeleted:"题目已删除",userDeleted:"考生已删除",deleteSuccess:"删除成功",deleteSelectedSuccess:"已删除 {0} 项",
-step1:"第 1 步 · 题目信息",step2:"第 2 步 · 选项内容",step3:"第 3 步 · 正确答案",step3Fill:"第 3 步 · 每个空的答案",questionText:"题目内容",questionType:"题目类型",singleChoice:"单选题",multipleChoice:"多选题",judgeQuestion:"判断题",fillQuestion:"填空题",trueLabel:"✓",falseLabel:"✗",addImage:"添加图片",addAudio:"添加音频",toggleImage:"包含图片",toggleAudio:"包含音频",audioHint:"粘贴音频 URL（mp3 / wav / ogg）",questionImageHint:"粘贴图片 URL 或 SVG 代码",optionCount:"选项数量",correctOption:"正确选项",correctOptions:"正确选项（可多选）",optionPlaceholder:"选项 {0}",addOptionImage:"给这个选项添加图片",imageAdded:"已添加图片",optionImageTitle:"选项图片",optionImageHint:"粘贴图片链接，或直接粘贴 SVG 代码。",optionImageLabel:"图片链接或 SVG",removeOptionImage:"移除图片",
+step1:"第 1 步 · 题目信息",step2:"第 2 步 · 选项内容",step3:"第 3 步 · 正确答案",step3Fill:"第 3 步 · 每个空的答案",questionText:"题目内容",questionType:"题目类型",singleChoice:"单选题",multipleChoice:"多选题",judgeQuestion:"判断题",fillQuestion:"填空题",trueLabel:"✓",falseLabel:"✗",addImage:"添加图片",addVideo:"添加视频",videoHint:"粘贴视频链接或相对·径",uploadFile:"上传文件",addAudio:"添加音频",toggleImage:"包含图片",toggleVideo:"包含视频",toggleAudio:"包含音频",audioHint:"粘贴音频 URL（mp3 / wav / ogg）",questionImageHint:"粘贴图片 URL 或 SVG 代码",optionCount:"选项数量",correctOption:"正确选项",correctOptions:"正确选项（可多选）",optionPlaceholder:"选项 {0}",addOptionImage:"给这个选项添加图片",imageAdded:"已添加图片",optionImageTitle:"选项图片",optionImageHint:"粘贴图片链接，或直接粘贴 SVG 代码。",optionImageLabel:"图片链接或 SVG",optionAudioTitle:"选项音频",optionAudioHint:"粘贴音频链接，或直接上传本地音频文件。",optionAudioLabel:"音频链接",removeOptionAudio:"移除音频",addOptionAudio:"为该选项添加音频",audioAdded:"已添加音频",playOptionAudio:"播放",removeOptionImage:"移除图片",
 titleRequired:"题目内容不能为空",optionRequired:"选项 {0} 不能为空",questionAdded:"题目已添加",deleteConfirm:"确定要删除此项吗？",deleteSelectedConfirm:"确定要删除选中的 {0} 项吗？",
 userName:"姓名",gender:"性别",male:"男",female:"女",other:"其他",userAdded:"考生已添加",nameRequired:"姓名不能为空",enterName:"请输入你的姓名",enterCred:"请输入 UID 或验证码",loginCredLabel:"UID / 验证码",invalidCred:"UID 或验证码错误",userNotRegistered:"该姓名未注册",uid:"UID",verifyCode:"验证码",noVerifyCode:"无需验证码",
 adminName:"管理员名称",oldPassword:"旧密码",newPassword:"新密码",confirmPassword:"确认密码",oldPasswordWrong:"旧密码不正确",passwordMismatch:"两次密码不一致",passwordTooShort:"密码至少 4 位",
@@ -637,14 +823,14 @@ cloudBtn:"在线试卷",cloudTitle:"加载在线试卷",cloudDesc:"输入考试�
 enableCloud:"启用在线试卷",enableGithub:"启用 GitHub 云存档",githubToken:"GitHub 令牌",githubTokenOptional:"可选，私有仓库需要填写",getToken:"获取令牌",githubOwner:"仓库所有者",githubRepo:"仓库名称",githubBranch:"分支",githubPath:"保存目录",githubAllowRetake:"允许考生上传后再次答题",githubCreatePages:"创建批改器与日志页面",githubNotConfigured:"GitHub 尚未配置",githubDisabledHint:"未配置 GitHub 时，上传、批改、日志和云保存功能将不可用。",clearLocalData:"清除本机数据",clearLocalTitle:"清除本机数据",clearLocalDesc:"确定删除本机保存的密钥、档案、日志和本地设置吗？",clearLocalDone:"本机数据已清除",githubCreating:"正在创建 GitHub 页面...",githubPagesCreated:"批改器和日志页面已创建",githubFail:"GitHub 操作失败",githubLocalFallback:"GitHub 写入失败，已生成到本地下载",githubUpload:"上传到 GitHub",githubUploading:"正在上传到 GitHub...",githubUploaded:"已上传到 GitHub",retakeNotAllowed:"该考生不允许再次答题",
 logBtn:"日志",logTitle:"考生日志",logDesc:"记录本次云试卷的笔记，会保存在本机，也可上传到 GitHub。",logPlaceholder:"在此写下你的日志...",logSave:"保存日志",logSaved:"日志已保存",logUpload:"上传日志",logUploaded:"日志已上传",
 aiTitle:"AI 出题",aiDesc:"调用兼容 OpenAI 的 chat completions 接口，密钥只保存在本浏览器。",aiApiUrl:"API 地址",aiApiKey:"API 密钥",aiModel:"模型",aiCount:"题目数量",aiType:"题目类型",aiDifficulty:"难度",aiEasy:"简单",aiMedium:"中等",aiHard:"困难",aiTopic:"主题或素材",aiTopicHint:"输入学科、知识点或原文素材",aiGenerate:"开始出题",aiGenerating:"正在生成...",aiGenerated:"已生成 {0} 道题",aiGenerateFail:"AI 出题失败",aiNoContent:"AI 返回内容为空",aiWriting:"AI 正在生成...",aiAutoAdd:"生成后自动加入题库",aiNoQuestions:"AI 没有返回可用题目",aiRawTitle:"AI 原始返回",aiCopyRaw:"复制原始返回",aiSelectAll:"全选",aiSelectNone:"全不选",aiSelectedCount:"已选 {0} 道",aiNoneSelected:"请至少选择一道题",aiQuestionPreview:"题目预览（{0}）",aiAddQuestions:"添加 {0} 道题",aiAdded:"AI 题目已添加",aiNeedConfig:"请填写 API 地址和密钥",aiTopicRequired:"请填写主题",
-openGrader:"打开批改器",gradeTitle:"批改",gradeDesc:"打开仓库批改页面",aiProvider:"服务商",aiCustomProvider:"自定义",aiCustomUrl:"自定义 API 地址",aiCustomUrlHint:"显示当前服务商地址，仅自定义时可编辑。",aiReasoning:"思考模式",aiOff:"关闭",aiLow:"低",aiHigh:"高",aiMax:"最高",aiFetchModels:"拉取模型",aiFetching:"拉取中...",aiModelsLoaded:"已加载 {0} 个模型",aiFetchFail:"拉取模型失败",aiFile:"参考文件",aiFileHint:"可选：上传 .txt、.md、.csv、.json 或 .html 文件",aiCustomModel:"自定义模型",aiCustomModelHint:"输入指定的模型 ID",aiChooseFile:"选择参考文件",aiWebSearch:"联网搜索",examStartHint:"设置后从该时间开始计时；超过结束时间将无法进入。",startTimeRequired:"请设置自定义开始时间"
-}
+openGrader:"打开批改器",gradeTitle:"批改",gradeDesc:"打开内置批改悬浮窗",aiProvider:"服务商",aiCustomProvider:"自定义",aiCustomUrl:"自定义 API 地址",aiCustomUrlHint:"显示当前服务商地址，仅自定义时可编辑。",aiReasoning:"思考模式",aiOff:"关闭",aiLow:"低",aiHigh:"高",aiMax:"最高",aiFetchModels:"拉取模型",aiFetching:"拉取中...",aiModelsLoaded:"已加载 {0} 个模型",aiFetchFail:"拉取模型失败",aiFile:"参考文件",aiFileHint:"可选：上传 .txt、.md、.csv、.json 或 .html 文件",aiCustomModel:"自定义模型",aiCustomModelHint:"输入指定的模型 ID",aiChooseFile:"选择参考文件",aiWebSearch:"联网搜索",examStartHint:"设置后从该时间开始计时；超过结束时间将无法进入。",startTimeRequired:"请设置自定义开始时间"
+,edit:"编辑",editQuestion:"编辑题目",questionUpdated:"题目已更新",editUser:"编辑考生",userUpdated:"考生已更新",uidRequired:"考生 UID 不能为空",invalidFile:"不支持的文件类型",filterAll:"全部",searchPlaceholder:"搜索题目...",questionNo:"第 {0} 题",completed:"已完成",notCompleted:"未完成",inProgress:"正在完成",correct:"正确",incorrect:"错误",uploadArchive:"上传档案",uploadAllArchives:"上传全部档案",archiveUploading:"正在上传档案...",archiveUploaded:"档案已上传",archiveUploadFailed:"档案上传失败",archiveUploadHint:"将这条记录上传到已配置的 GitHub 仓库。",graderTitle:"批改中心",graderStudents:"考生",graderLogs:"日志",graderRefresh:"刷新",graderEmpty:"暂无考生记录",graderSelect:"选择一名考生查看作答",graderObjective:"客观题",graderSubjective:"主观题",graderComment:"评语",graderSaveGrade:"保存批改",graderGradeSaved:"批改已保存",graderExport:"导出批改结果",graderLoading:"正在加载...",graderLoadFail:"记录加载失败",graderLogEmpty:"暂无日志",graderUploadAll:"全部上传",graderArchiveMissing:"没有档案文件",graderNoDetails:"暂无作答详情",graderSavedLocal:"已保存到本机",graderTotal:"总分",graderOpenHint:"打开内置批改悬浮窗",graderClose:"关闭",graderMinimize:"最小化",graderScore:"得分",graderUploadOne:"上传",graderStatusDone:"已完成",graderStatusPending:"未完成",graderStatusActive:"正在完成"}
 };
 
 const UID_LENGTH_OPTIONS=[9,18,32];
 const VERIFY_LENGTH=9;
 const FULLSCREEN_TIMEOUT=30;
-const SUPPORTED_LANGS=["zh"];
+const SUPPORTED_LANGS=["en","zh"];
 const AUDIO_CONFIRMED_KEY="audioConfirmedUsers";
 const ARCHIVE_KEY="examArchiveRecords";
 const AI_CONFIG_KEY="examAIConfig";
@@ -665,7 +851,7 @@ const state={
   dragSrcId:null,
   dragSrcType:null,
   appData:{
-    admin:{name:"管理员",password:"password"},
+    admin:{name:"Administrator",password:"password"},
     settings:Object.assign({},DEFAULT_SETTINGS),
     questions:[],
     users:[]
@@ -682,8 +868,9 @@ const state={
     lastResult:null,
     audioConfirmedUsers:new Set()
   },
-  wizard:{step:1,type:"single",image:"",audio:"",audioText:"",title:"",optionCount:4,options:["","","",""],optionImages:["","","",""],correct:[0],includeImage:false,includeAudio:false,includeExplanation:false,explanation:"",blankAnswers:[]},
+  wizard:{step:1,type:"single",image:"",audio:"",audioText:"",video:"",title:"",optionCount:4,options:["","","",""],optionImages:["","","",""],optionAudios:["","","",""],optionVideos:["","","",""],optionAudioAuto:[false,false,false,false],optionAudioLimit:[0,0,0,0],optionVideoAuto:[false,false,false,false],optionVideoLimit:[0,0,0,0],audioAuto:false,audioLimit:0,videoAuto:false,videoLimit:0,correct:[0],includeImage:false,includeAudio:false,includeVideo:false,includeExplanation:false,explanation:"",blankAnswers:[]},
   selection:{questions:new Set(),users:new Set()},
+  grader:{open:false,tab:"students",loading:false,records:[],selectedKey:"",logs:[]},
   fullscreen:{interval:null,countdown:0,active:false,entered:false,logoutOnExit:false,watch:null,loggingOut:false,onSuccess:null},
   lastWarn:0,
   toastTimer:null
@@ -751,8 +938,8 @@ function saveAudioConfirmedUsers(){}
 function markDirty(){state.dirty=true;refreshDirtyBadge();}
 function markClean(){state.dirty=false;refreshDirtyBadge();}
 function refreshDirtyBadge(){const b=$("dirtyBadge");if(!b)return;b.style.display=state.dirty?"inline-flex":"none";const span=$("dirtyText");if(span)span.textContent=t("dirtyBadge");}
-function normalizeLang(code){return "zh";}
-function t(key,...args){let str=I18N.zh[key]||key;args.forEach((arg,i)=>{str=str.split("{"+i+"}").join(String(arg));});return str;}
+function normalizeLang(code){return SUPPORTED_LANGS.indexOf(code)>=0?code:"en";}
+function t(key,...args){const dict=I18N[state.currentLang]||I18N.en;let str=dict[key]||I18N.en[key]||key;args.forEach((arg,i)=>{str=str.split("{"+i+"}").join(String(arg));});return str;}
 function showToast(msg,type){const el=$("toast");el.textContent=msg;el.classList.remove("warn","success");if(type==="warn")el.classList.add("warn");else if(type==="success")el.classList.add("success");el.classList.add("show");clearTimeout(state.toastTimer);state.toastTimer=setTimeout(()=>el.classList.remove("show"),2200);}
 function warnThrottled(msg){const now=Date.now();if(now-state.lastWarn<1500)return;state.lastWarn=now;showToast(msg,"warn");}
 function applyTheme(){document.body.classList.toggle("light",state.currentTheme==="light");}
@@ -762,6 +949,7 @@ function setCustomSelect(id,value){const el=$(id);if(!el)return;el.dataset.value
 function refreshThemeLabels(){const el=$("themeSelect");if(!el)return;const opts=el.querySelectorAll(".custom-select-option");if(opts[0])opts[0].textContent=t("themeDark");if(opts[1])opts[1].textContent=t("themeLight");setCustomSelect("themeSelect",state.currentTheme);}
 function initCustomSelects(){
   document.querySelectorAll(".custom-select").forEach((sel)=>{
+    if(sel.id==="qJump"||sel.classList.contains("q-jump-select"))return;
     const btn=sel.querySelector(".custom-select-btn");
     if(btn){
       btn.onclick=(e)=>{
@@ -779,6 +967,9 @@ function initCustomSelects(){
         if(sel.id==="themeSelect"){
           if(state.currentUser!=="admin"&&state.appData.settings.disableCustom){setCustomSelect("themeSelect",state.currentTheme);showToast(t("disabledByAdmin"),"warn");return;}
           state.currentTheme=val;state.appData.settings.theme=val;applyTheme();markDirty();
+        }else if(sel.id==="languageSelect"){
+          if(state.currentUser!=="admin"&&state.appData.settings.disableCustom){setCustomSelect("languageSelect",state.currentLang);showToast(t("disabledByAdmin"),"warn");return;}
+          state.currentLang=normalizeLang(val);state.appData.settings.language=state.currentLang;applyLang();
         }
         if(typeof sel.onSelect==="function")sel.onSelect(val);
       };
@@ -801,22 +992,23 @@ function setSelectOptions(id,items,selected){
 
 function applyLang(){
   state.currentLang=normalizeLang(state.currentLang);
-  document.documentElement.lang="zh-CN";
+  document.documentElement.lang=state.currentLang==="zh"?"zh-CN":"en";
   const adminNameEl=$("adminNameDisplay");
-  if(adminNameEl)adminNameEl.textContent=state.appData.admin.name||"管理员";
+  if(adminNameEl)adminNameEl.textContent=state.appData.admin.name||"Administrator";
   document.title=t("headerTitle");
-  const map={headerTitle:"headerTitle",userSectionLabel:"userSectionLabel",userRoleDisplay:"userRoleStudent",adminRoleDisplay:"userRoleAdmin",adminSectionLabel:"adminSectionLabel",settingsLabel:"settingsLabel",themeLabel:"themeLabel",languageLabel:"languageLabel",importTitle:"importTitle",importDesc:"importDesc",importBtnLabel:"importBtn",btnNewData:"newDataBtn",btnReImport:"reImportBtn",btnAdminImport:"importBtn",btnClearData:"clearDataBtn",statQuestionsLabel:"statQuestionsLabel",statUsersLabel:"statUsersLabel",statScoreLabel:"statScoreLabel",statDurationLabel:"statDurationLabel",actQuestionsTitle:"actQuestionsTitle",actQuestionsDesc:"actQuestionsDesc",actUsersTitle:"actUsersTitle",actUsersDesc:"actUsersDesc",actSettingsTitle:"actSettingsTitle",actSettingsDesc:"actSettingsDesc",actExportTitle:"actExportTitle",actExportDesc:"actExportDesc",userWelcomeTitle:"userWelcomeTitle",userWelcomeDesc:"userWelcomeDesc",btnStartQuiz:"startQuiz",btnGuestQuiz:"guestQuiz",btnSubmit:"submit",btnExitQuiz:"exitQuiz",waitingTitle:"examReady",waitingDesc:"waitingExamDesc",btnCancelWaiting:"cancelWaiting",fullscreenTitle:"fullscreenTitle",btnEnterFullscreen:"enterFullscreen",btnCancelFullscreen:"cancelFullscreen",btnArchiveUser:"archiveBtn",actArchiveTitle:"archiveTitle",actArchiveDesc:"archiveDesc",actAITitle:"aiTitle",actAIDesc:"aiDesc",actCloudTitle:"cloudBtn",actCloudDesc:"cloudDesc",btnCloudImport:"cloudBtn",btnCloudUser:"cloudBtn",btnLog:"logBtn",actGradeTitle:"gradeTitle",actGradeDesc:"gradeDesc",adminImportBarText:"adminImportBar"};
+  const map={headerTitle:"headerTitle",userSectionLabel:"userSectionLabel",userNameDisplay:"userSectionLabel",userRoleDisplay:"userRoleStudent",adminRoleDisplay:"userRoleAdmin",adminSectionLabel:"adminSectionLabel",settingsLabel:"settingsLabel",themeLabel:"themeLabel",languageLabel:"languageLabel",importTitle:"importTitle",importDesc:"importDesc",importBtnLabel:"importBtn",btnNewData:"newDataBtn",btnReImport:"reImportBtn",btnAdminImport:"importBtn",btnClearData:"clearDataBtn",statQuestionsLabel:"statQuestionsLabel",statUsersLabel:"statUsersLabel",statScoreLabel:"statScoreLabel",statDurationLabel:"statDurationLabel",actQuestionsTitle:"actQuestionsTitle",actQuestionsDesc:"actQuestionsDesc",actUsersTitle:"actUsersTitle",actUsersDesc:"actUsersDesc",actSettingsTitle:"actSettingsTitle",actSettingsDesc:"actSettingsDesc",actExportTitle:"actExportTitle",actExportDesc:"actExportDesc",userWelcomeTitle:"userWelcomeTitle",userWelcomeDesc:"userWelcomeDesc",btnStartQuiz:"startQuiz",btnGuestQuiz:"guestQuiz",btnSubmit:"submit",btnExitQuiz:"exitQuiz",waitingTitle:"examReady",waitingDesc:"waitingExamDesc",btnCancelWaiting:"cancelWaiting",fullscreenTitle:"fullscreenTitle",btnEnterFullscreen:"enterFullscreen",btnCancelFullscreen:"cancelFullscreen",btnArchiveUser:"archiveBtn",actArchiveTitle:"archiveTitle",actArchiveDesc:"archiveDesc",actAITitle:"aiTitle",actAIDesc:"aiDesc",actCloudTitle:"cloudBtn",actCloudDesc:"cloudDesc",btnCloudImport:"cloudBtn",btnCloudUser:"cloudBtn",btnLog:"logBtn",btnQList:"qListTitle",actGradeTitle:"gradeTitle",actGradeDesc:"gradeDesc",adminImportBarText:"adminImportBar"};
   Object.entries(map).forEach(([id,key])=>{const el=$(id);if(el)el.textContent=t(key);});
   refreshThemeLabels();
-  
+  setCustomSelect("languageSelect",state.currentLang);
   updateRoleUI();
   updateStats();
   refreshDirtyBadge();
   if(state.quiz.active)updateQuizUI();
+  if(state.grader&&state.grader.open)renderGraderWindow();
 }
 function toNum(v,def){const n=parseInt(v);return isNaN(n)?def:n;}
 function updateStats(){$("statQuestions").textContent=state.appData.questions.length;$("statUsers").textContent=state.appData.users.length;$("statScore").textContent=state.appData.settings.totalScore;const dur=state.appData.settings.examDuration;$("statDuration").textContent=dur>0?dur+" "+t("minutes"):t("examDurationUnlimited");}
-function updateRoleUI(){const isAdmin=state.currentUser==="admin";$("userCard").classList.toggle("active",!isAdmin);$("adminCard").classList.toggle("active",isAdmin);const canCustom=isAdmin||!state.appData.settings.disableCustom;$("themeSelect").classList.toggle("disabled",!canCustom);$("adminActions").style.display=isAdmin?"flex":"none";const newBtn=$("btnNewData");if(newBtn)newBtn.style.display=isAdmin?"inline-flex":"none";const reImportBtn=$("btnReImport");if(reImportBtn)reImportBtn.style.display=isAdmin?"none":"inline-flex";if(!state.quiz.active&&!$("resultArea").classList.contains("active")){if(isAdmin){$("adminView").style.display="flex";$("userView").style.display="none";$("quizArea").classList.remove("active");}else{$("adminView").style.display="none";$("userView").style.display="flex";$("quizArea").classList.remove("active");}}const guestBtn=$("btnGuestQuiz");if(guestBtn)guestBtn.style.display=(state.appData.settings.allowGuest&&!isAdmin)?"inline-flex":"none";refreshArchiveUI();refreshCloudUI();const logBtn=$("btnLog");if(logBtn)logBtn.style.display=(state.appData.settings.enableCloud||state.appData.settings.enableGithub)?"inline-flex":"none";const gradeBtn=$("actGrade");if(gradeBtn)gradeBtn.style.display=githubConfigured()?"":"none";}
+function updateRoleUI(){const isAdmin=state.currentUser==="admin";$("userCard").classList.toggle("active",!isAdmin);$("adminCard").classList.toggle("active",isAdmin);const canCustom=isAdmin||!state.appData.settings.disableCustom;$("themeSelect").classList.toggle("disabled",!canCustom);$("languageSelect").classList.toggle("disabled",!canCustom);$("adminActions").style.display=isAdmin?"flex":"none";const newBtn=$("btnNewData");if(newBtn)newBtn.style.display=isAdmin?"inline-flex":"none";const reImportBtn=$("btnReImport");if(reImportBtn)reImportBtn.style.display=isAdmin?"none":"inline-flex";if(!state.quiz.active&&!$("resultArea").classList.contains("active")){if(isAdmin){$("adminView").style.display="flex";$("userView").style.display="none";$("quizArea").classList.remove("active");}else{$("adminView").style.display="none";$("userView").style.display="flex";$("quizArea").classList.remove("active");}}const guestBtn=$("btnGuestQuiz");if(guestBtn)guestBtn.style.display=(state.appData.settings.allowGuest&&!isAdmin)?"inline-flex":"none";refreshArchiveUI();refreshCloudUI();const logBtn=$("btnLog");if(logBtn)logBtn.style.display=(state.appData.settings.enableCloud||state.appData.settings.enableGithub)?"inline-flex":"none";const gradeBtn=$("actGrade");if(gradeBtn)gradeBtn.style.display="";}
 function openModal(html,closable){state.modalClosable=closable!==false;$("modalContent").innerHTML=html;$("modalOverlay").classList.add("open");}
 function closeModal(){stopAllMedia();state.modalClosable=true;$("modalOverlay").classList.remove("open");$("modalContent").classList.remove("settings-modal");$("modalContent").innerHTML="";}
 function confirmDialog(title,message,okText,cancelText,onOk){
@@ -864,7 +1056,7 @@ function normalizeQuestion(q){
     while(correct.length<blanks)correct.push("");
     if(correct.length>blanks)correct=correct.slice(0,blanks);
   }
-  return {_id:q._id||newId(),title:title,image:q.image||"",audio:q.audio||"",audioText:q.audioText||"",options:Array.isArray(q.options)?q.options.slice():[],optionImages:Array.isArray(q.optionImages)?q.optionImages.map((x)=>String(x||"")):[],type,correct,explanation:q.explanation||""};
+  return {_id:q._id||newId(),title:title,image:q.image||"",audio:q.audio||"",audioText:q.audioText||"",video:q.video||"",options:Array.isArray(q.options)?q.options.slice():[],optionImages:Array.isArray(q.optionImages)?q.optionImages.map((x)=>String(x||"")):[],optionAudios:Array.isArray(q.optionAudios)?q.optionAudios.map((x)=>String(x||"")):[],optionVideos:Array.isArray(q.optionVideos)?q.optionVideos.map((x)=>String(x||"")):[],title_en:q.title_en||"",group:q.group||"",score:Math.max(0,Number(q.score)||0),required:q.required===true,options_en:Array.isArray(q.options_en)?q.options_en.slice():[],explanation_en:q.explanation_en||"",audioAuto:q.audioAuto===true,audioLimit:Math.max(0,Number(q.audioLimit)||0),videoAuto:q.videoAuto===true,videoLimit:Math.max(0,Number(q.videoLimit)||0),optionAudioAuto:Array.isArray(q.optionAudioAuto)?q.optionAudioAuto.map((x)=>x===true):[],optionAudioLimit:Array.isArray(q.optionAudioLimit)?q.optionAudioLimit.map((x)=>Math.max(0,Number(x)||0)):[],optionVideoAuto:Array.isArray(q.optionVideoAuto)?q.optionVideoAuto.map((x)=>x===true):[],optionVideoLimit:Array.isArray(q.optionVideoLimit)?q.optionVideoLimit.map((x)=>Math.max(0,Number(x)||0)):[],type,correct,explanation:q.explanation||""};
 }
 
 function getQuestions(){return state.appData.questions;}
@@ -937,7 +1129,7 @@ function exportStudentResult(){
 }
 
 function loadData(data){
-  state.appData.admin=(data.admin&&typeof data.admin==="object")?{name:data.admin.name||"管理员",password:data.admin.password||"password"}:{name:"管理员",password:"password"};
+  state.appData.admin=(data.admin&&typeof data.admin==="object")?{name:data.admin.name||"Administrator",password:data.admin.password||"password"}:{name:"Administrator",password:"password"};
   const merged=Object.assign({},DEFAULT_SETTINGS,data.settings||{});
   state.appData.settings=merged;
   state.appData.settings.totalScore=Math.max(1,toNum(merged.totalScore,100));
@@ -966,7 +1158,7 @@ function loadData(data){
   state.appData.users=Array.isArray(data.users)?data.users.filter((u)=>u&&u.uid).map((u)=>({_id:newId(),name:u.name||"",gender:u.gender||"other",uid:u.uid,verifyCode:u.verifyCode||""})):[];
   const regenCount=verifyImportedUsers(state.appData.users);
   state.currentTheme=state.appData.settings.theme||"dark";
-  state.currentLang="zh";
+  state.currentLang=normalizeLang(state.appData.settings.language||"en");
   state.quiz.active=false;
   state.quiz.answers=[];
   state.quiz.questions=[];
@@ -1015,7 +1207,7 @@ function openImportLinkForm(){
 }
 function importDataFromFile(file){if(!file)return;const reader=new FileReader();reader.onerror=()=>showToast(t("importFail"),"warn");reader.onload=(e)=>{try{const fn=new Function(e.target.result+"\nreturn (typeof window!=='undefined'&&window.APP_DATA)?window.APP_DATA:null;");const data=fn();if(!isValidExamData(data))throw new Error("invalid");loadData(data);state.remoteUrl="";state.sessionKey="file:"+(file.name||"data");showToast(t("importSuccess"),"success");}catch(err){showToast(t("importFail"),"warn");}};reader.readAsText(file);}
 function createNewData(){if(state.currentUser!=="admin"){showToast(t("noPermission"),"warn");return;}const doCreate=()=>{loadData({admin:state.appData.admin,settings:state.appData.settings,questions:[],users:[]});showToast(t("newDataCreated"),"success");};if(state.dirty){confirmDialog(t("unsavedConfirmTitle"),t("unsavedConfirmDesc"),t("unsavedOk"),t("unsavedCancel"),doCreate);}else{doCreate();}}
-function clearAllData(){if(state.currentUser!=="admin"){showToast(t("noPermission"),"warn");return;}if(state.quiz.active){showToast(t("cannotClearInExam"),"warn");return;}confirmDialog(t("clearDataConfirmTitle"),t("clearDataConfirm"),t("confirm"),t("cancel"),()=>{state.appData={admin:{name:"管理员",password:"password"},settings:Object.assign({},DEFAULT_SETTINGS),questions:[],users:[]};state.currentTheme="dark";state.currentLang="zh";state.currentUser="user";state.qFilter="all";state.remoteUrl="";state.sessionKey="";state.quiz.active=false;state.quiz.answers=[];state.quiz.questions=[];state.quiz.currentUserInfo=null;state.quiz.pendingAdvance=null;state.quiz.lastResult=null;state.quiz.audioConfirmedUsers.clear();saveAudioConfirmedUsers();state.selection.questions.clear();state.selection.users.clear();$("importCard").style.display="block";$("workspace").classList.remove("active");$("quizArea").classList.remove("active");$("resultArea").classList.remove("active");applyTheme();applyLang();markClean();showToast(t("clearDataDone"),"success");});}
+function clearAllData(){if(state.currentUser!=="admin"){showToast(t("noPermission"),"warn");return;}if(state.quiz.active){showToast(t("cannotClearInExam"),"warn");return;}confirmDialog(t("clearDataConfirmTitle"),t("clearDataConfirm"),t("confirm"),t("cancel"),()=>{state.appData={admin:{name:"Administrator",password:"password"},settings:Object.assign({},DEFAULT_SETTINGS),questions:[],users:[]};state.currentTheme="dark";state.currentLang="en";state.currentUser="user";state.qFilter="all";state.remoteUrl="";state.sessionKey="";state.quiz.active=false;state.quiz.answers=[];state.quiz.questions=[];state.quiz.currentUserInfo=null;state.quiz.pendingAdvance=null;state.quiz.lastResult=null;state.quiz.audioConfirmedUsers.clear();saveAudioConfirmedUsers();state.selection.questions.clear();state.selection.users.clear();$("importCard").style.display="block";$("workspace").classList.remove("active");$("quizArea").classList.remove("active");$("resultArea").classList.remove("active");applyTheme();applyLang();markClean();showToast(t("clearDataDone"),"success");});}
 
 function sampleByGroup(groups,typeOrder,limit){
   const total=typeOrder.reduce((s,tp)=>s+(groups[tp]?groups[tp].length:0),0);
@@ -1052,7 +1244,7 @@ function buildSessionQuestions(){
   const base=state.appData.questions.map((q)=>{
     const norm=normalizeQuestion(q);
     const correct=norm.type==="multiple"?[...norm.correct]:norm.type==="fill"?[...norm.correct]:norm.correct;
-    return {_id:norm._id,title:norm.title,image:norm.image,audio:norm.audio,audioText:norm.audioText,options:norm.options.slice(),optionImages:(norm.optionImages||[]).slice(),optionOrder:norm.options.map((_,idx)=>idx),type:norm.type,correct,explanation:norm.explanation||""};
+    return {_id:norm._id,title:norm.title,image:norm.image,audio:norm.audio,audioText:norm.audioText,video:norm.video,options:norm.options.slice(),optionImages:(norm.optionImages||[]).slice(),optionAudios:(norm.optionAudios||[]).slice(),optionVideos:(norm.optionVideos||[]).slice(),optionOrder:norm.options.map((_,idx)=>idx),type:norm.type,correct,explanation:norm.explanation||""};
   });
   const groups={};
   typeOrder.forEach((tp)=>{groups[tp]=[];});
@@ -1090,7 +1282,7 @@ function buildSessionQuestions(){
       }else{
         newCorrect=opts.findIndex((o)=>o.isCorrect);
       }
-      return {_id:q._id,title:q.title,image:q.image,audio:q.audio,audioText:q.audioText,type:q.type,options:opts.map((o)=>o.text),optionImages:opts.map((o)=>(q.optionImages||[])[o.originalIndex]||""),optionOrder:opts.map((o)=>o.originalIndex),correct:newCorrect,explanation:q.explanation||""};
+      return {_id:q._id,title:q.title,image:q.image,audio:q.audio,audioText:q.audioText,video:q.video,type:q.type,options:opts.map((o)=>o.text),optionImages:opts.map((o)=>(q.optionImages||[])[o.originalIndex]||""),optionAudios:opts.map((o)=>(q.optionAudios||[])[o.originalIndex]||""),optionVideos:opts.map((o)=>(q.optionVideos||[])[o.originalIndex]||""),optionOrder:opts.map((o)=>o.originalIndex),correct:newCorrect,explanation:q.explanation||""};
     });
   }
   return qs;
@@ -1121,11 +1313,11 @@ function extractSvgMarkup(image){
 function buildQuestionImageHtml(image){
   const raw=String(image==null?"":image).trim();
   if(!raw)return "";
-  if(/^data:image\//i.test(raw))return '<img class="card-image" src="'+esc(raw)+'" alt="">';
+  if(/^data:image\//i.test(raw))return '<img class="card-image" loading="lazy" decoding="async" src="'+esc(raw)+'" alt="">';
   if(/^<img[\s>]/i.test(raw))return '<div class="card-image-wrap">'+raw+'</div>';
   const svg=extractSvgMarkup(raw);
   if(svg)return '<div class="card-image svg-image">'+svg+'</div>';
-  return '<img class="card-image" src="'+esc(raw)+'" alt="">';
+  return '<img class="card-image" loading="lazy" decoding="async" src="'+esc(raw)+'" alt="">';
 }
 
 function renderQuizCards(){
@@ -1136,6 +1328,10 @@ function renderQuizCards(){
     return;
   }
   state.quiz.questions.forEach((q,i)=>{
+    const isEn=state.currentLang==="en";
+    const qTitle=isEn&&q.title_en?q.title_en:q.title;
+    const qOpts=isEn&&Array.isArray(q.options_en)&&q.options_en.length===q.options.length?q.options_en:q.options;
+    const qExp=isEn&&q.explanation_en?q.explanation_en:(q.explanation||"");
     const card=document.createElement("div");
     card.className="card"+(i===state.quiz.currentIndex?" active":"");
     const htmlParts=[];
@@ -1144,16 +1340,19 @@ function renderQuizCards(){
       if(imageHtml)htmlParts.push(imageHtml);
     }
     if(q.audio){
-      htmlParts.push('<div class="card-audio"><audio controls preload="metadata" src="'+esc(q.audio)+'"></audio></div>');
+      htmlParts.push('<div class="card-audio"><audio controlslist="nodownload noplaybackrate" disablepictureinpicture preload="metadata" src="'+esc(mediaSrc(q.audio))+'" data-auto="1" data-limit="'+(q.audioLimit||0)+'"></audio></div>');
     }
     if(q.audioText){
       htmlParts.push('<div class="card-audio card-audio-text"><button type="button" class="btn btn-secondary audio-play-btn" data-q="'+i+'">'+t("playAudioText")+'</button><span class="audio-text-hint">'+t("audioTextLabel")+'</span></div>');
+    }
+    if(q.video){
+      htmlParts.push('<div class="card-video"><video controlslist="nodownload noplaybackrate" disablepictureinpicture preload="metadata" src="'+esc(mediaSrc(q.video))+'" data-auto="1" data-limit="'+(q.videoLimit||0)+'"></video></div>');
     }
     htmlParts.push('<div class="q-header"><div class="q-num">'+(i+1)+'</div><span>'+t("progress",i+1,state.quiz.questions.length)+'</span><span class="q-type">'+typeLabel(q.type)+'</span></div>');
     if(q.type==="fill"){
       const blankCount=q.correct.length;
       const vals=Array.isArray(state.quiz.answers[i])?state.quiz.answers[i]:new Array(blankCount).fill("");
-      const title=String(q.title);
+      const title=String(qTitle);
       const hasPlaceholder=countBlanks(title)>0;
       if(hasPlaceholder&&countBlanks(title)===blankCount){
         const parts=title.split(/(_{3,}|空\s*\d+)/g);
@@ -1164,7 +1363,7 @@ function renderQuizCards(){
             inl+='<span>'+esc(parts[p])+'</span>';
           }else{
             const b=blankIndex++;
-            inl+='<span class="fill-blank"><span class="fill-blank-no">空'+(b+1)+'</span><input class="fill-inline-input" type="text" data-q="'+i+'" data-blank="'+b+'" value="'+esc(vals[b]||"")+'" placeholder="'+esc(t("fillAnswer"))+'" autocomplete="off"></span>';
+            inl+='<span class="fill-blank"><span class="fill-blank-no">'+esc(t("blankAnswerLabel",b+1))+'</span><input class="fill-inline-input" type="text" data-q="'+i+'" data-blank="'+b+'" value="'+esc(vals[b]||"")+'" placeholder="'+esc(t("fillAnswer"))+'" autocomplete="off"></span>';
           }
         }
         inl+='</div>';
@@ -1181,10 +1380,10 @@ function renderQuizCards(){
     }else if(isSubjectiveType(q.type)){
       const val=typeof state.quiz.answers[i]==="string"?state.quiz.answers[i]:"";
       const rows=q.type==="essay"?10:(q.type==="reading"?8:5);
-      htmlParts.push('<div class="q-text'+(q.type==="reading"?" reading-passage":"")+'">'+esc(q.title)+'</div>');
+      htmlParts.push('<div class="q-text'+(q.type==="reading"?" reading-passage":"")+'">'+esc(qTitle)+'</div>');
       htmlParts.push('<div class="subjective-box"><textarea class="subjective-input" data-q="'+i+'" rows="'+rows+'" placeholder="'+esc(t("subjectivePlaceholder"))+'">'+esc(val)+'</textarea><div class="subjective-meta" data-count="'+i+'">'+esc(t("charCount",val.length))+'</div></div>');
     }else{
-      htmlParts.push('<div class="q-text">'+esc(q.title)+'</div>');
+      htmlParts.push('<div class="q-text">'+esc(qTitle)+'</div>');
       if(q.type==="judge"){
         const optParts=['<div class="options judge-options">'];
         [t("trueLabel"),t("falseLabel")].forEach((opt,j)=>{
@@ -1196,7 +1395,7 @@ function renderQuizCards(){
         htmlParts.push(optParts.join(""));
       }else{
         const optParts=['<div class="options">'];
-        q.options.forEach((opt,j)=>{
+        qOpts.forEach((opt,j)=>{
           const letter=String.fromCharCode(65+j);
           let selected;
           if(q.type==="multiple"){
@@ -1205,7 +1404,7 @@ function renderQuizCards(){
             selected=state.quiz.answers[i]===j;
           }
           const cls="option"+(selected?" selected":"");
-          optParts.push('<div class="'+cls+'" data-q="'+i+'" data-opt="'+j+'"><div class="option-letter">'+letter+'</div>'+optionContentHtml(opt,(q.optionImages||[])[j]||"")+'</div>');
+          optParts.push('<div class="'+cls+'" data-q="'+i+'" data-opt="'+j+'"><div class="option-letter">'+letter+'</div>'+optionContentHtml(opt,(q.optionImages||[])[j]||"")+(((q.optionAudios||[])[j])?'<audio class="opt-audio" controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="none" src="'+esc(mediaSrc((q.optionAudios||[])[j]))+'" data-auto="'+(((q.optionAudioAuto||[])[j])?"1":"0")+'" data-limit="'+(((q.optionAudioLimit||[])[j])||0)+'"></audio>':'')+(((q.optionVideos||[])[j])?'<video class="opt-video" controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="none" src="'+esc(mediaSrc((q.optionVideos||[])[j]))+'" data-auto="'+(((q.optionVideoAuto||[])[j])?"1":"0")+'" data-limit="'+(((q.optionVideoLimit||[])[j])||0)+'"></video>':'')+'</div>');
         });
         optParts.push('</div>');
         htmlParts.push(optParts.join(""));
@@ -1214,6 +1413,9 @@ function renderQuizCards(){
     card.innerHTML=htmlParts.join("");
     container.appendChild(card);
   });
+  container.querySelectorAll(".option audio,.option video").forEach((media)=>{media.onclick=(e)=>e.stopPropagation();});
+  container.querySelectorAll("img").forEach((img)=>{img.draggable=false;img.oncontextmenu=(e)=>e.preventDefault();});
+  container.querySelectorAll("audio").forEach((a)=>{a.onplaying=()=>{container.querySelectorAll("audio").forEach((b)=>{if(b!==a){try{b.pause();}catch(_){}}});};});
   container.querySelectorAll(".option").forEach((el)=>{
     el.onclick=()=>handleOptionClick(el);
   });
@@ -1254,7 +1456,33 @@ function renderQuizCards(){
       });
     };
   });
-  container.querySelectorAll("audio").forEach((a)=>{a.onplay=()=>stopSpeech();});
+  const mediaNodes=Array.from(container.querySelectorAll("audio,video"));
+  mediaNodes.forEach((media)=>{
+    media.setAttribute("controlsList","nodownload");
+    media.oncontextmenu=(e)=>e.preventDefault();
+    media.onratechange=()=>{if(media.playbackRate!==1)media.playbackRate=1;};
+    media.oncontextmenu=(e)=>e.preventDefault();
+    media.addEventListener("contextmenu",(e)=>e.preventDefault());
+    media.onseeking=()=>{
+      const lim=Number(media.dataset.limit||0);
+      if(lim>0&&Number(media.dataset.plays||0)>=lim){try{media.pause();media.currentTime=0;}catch(_){}showToast(t("mediaReplayExceeded"),"warn");}
+    };
+    media.onplay=()=>{
+      mediaNodes.forEach((other)=>{if(other!==media){try{other.pause();}catch(_){}}});
+      stopSpeech();
+      const limit=Number(media.dataset.limit||0);
+      if(limit>0){
+        const used=Number(media.dataset.plays||"0");
+        if(used>=limit){
+          try{media.pause();}catch(_){}
+          try{media.remove();}catch(_){}
+          showToast(t("mediaReplayExceeded"),"warn");
+          return;
+        }
+        media.dataset.plays=String(used+1);
+      }
+    };
+  });
 }
 
 function handleOptionClick(el){
@@ -1321,6 +1549,90 @@ function updateProgress(){
   $("progressText").textContent=t("progress",answered,total);
 }
 
+function hasQuizAnswer(a,type){
+  if(type==="multiple")return Array.isArray(a)&&a.length>0;
+  if(type==="fill")return Array.isArray(a)&&a.some((x)=>String(x==null?"":x).trim()!=="");
+  if(isSubjectiveType(type))return String(a==null?"":a).trim()!=="";
+  return a!==null&&a!==undefined;
+}
+function goToQuestion(i){
+  if(i<0||i>=state.quiz.questions.length)return;
+  state.quiz.currentIndex=i;
+  updateQuizUI();
+}
+function renderQuestionNav(){
+  const wrap=$("qNavWrap");
+  if(!wrap)return;
+  const qs=state.quiz.questions||[];
+  if(!qs.length){wrap.innerHTML="";return;}
+  const groups=state.appData.settings.questionGroups||{};
+  const order=state.appData.settings.typeOrder||["single","multiple","judge","fill","short"];
+  const curIndex=state.quiz.currentIndex;
+  const statusText=(stateKey)=>stateKey==="active"?t("inProgress"):(stateKey==="done"?t("completed"):t("notCompleted"));
+  const curStatus=t("inProgress");
+  let html='<div class="custom-select q-jump-select" id="qJump" data-value="'+curIndex+'">';
+  html+='<button type="button" class="custom-select-btn"><span class="custom-select-label"><span class="q-jump-num">'+esc(t("questionNo",curIndex+1))+'</span><span class="q-jump-status active">'+esc(curStatus)+'</span></span></button>';
+  html+='<div class="custom-select-menu">';
+  order.forEach((tp)=>{
+    const idxs=[];
+    qs.forEach((q,i)=>{if(q.type===tp)idxs.push(i);});
+    if(!idxs.length)return;
+    html+='<div class="custom-select-group-label">'+esc((groups[tp]||typeLabel(tp))+" ("+idxs.length+")")+'</div>';
+    idxs.forEach((i)=>{
+      const q=qs[i];
+      const done=hasQuizAnswer(state.quiz.answers[i],q.type);
+      const cls=i===curIndex?"active":(done?"done":"pending");
+      html+='<button type="button" class="custom-select-option q-jump-option '+cls+(i===curIndex?" selected":"")+'" data-value="'+i+'"><span class="q-jump-num">'+esc(t("questionNo",i+1))+'</span><span class="q-jump-status '+cls+'">'+esc(statusText(cls))+'</span></button>';
+    });
+  });
+  html+='</div></div>';
+  wrap.innerHTML=html;
+  const sel=$("qJump");
+  if(!sel)return;
+  const btn=sel.querySelector(".custom-select-btn");
+  if(btn){
+    btn.onclick=(e)=>{
+      e.stopPropagation();
+      document.querySelectorAll(".custom-select").forEach((s)=>{if(s!==sel)s.classList.remove("open");});
+      sel.classList.toggle("open");
+    };
+  }
+  sel.querySelectorAll(".q-jump-option").forEach((opt)=>{
+    opt.onclick=(e)=>{
+      e.stopPropagation();
+      sel.classList.remove("open");
+      goToQuestion(Number(opt.dataset.value));
+    };
+  });
+}
+function questionPickerHtml(){
+  const qs=state.quiz.questions||[];
+  if(!qs.length)return "";
+  const groups={};
+  qs.forEach((q,i)=>{
+    const key=q.group||typeLabel(q.type);
+    (groups[key]=groups[key]||[]).push(i);
+  });
+  let html='<div class="q-pick-list">';
+  Object.keys(groups).forEach((key)=>{
+    const idxs=groups[key];
+    html+='<div class="q-pick-group"><div class="q-pick-title">'+esc(key)+' ('+idxs.length+')</div><div class="q-pick-items">';
+    idxs.forEach((i)=>{
+      const cur=i===state.quiz.currentIndex;
+      const done=hasQuizAnswer(state.quiz.answers[i],qs[i].type);
+      const statusText=cur?t("inProgress"):(done?t("completed"):t("notCompleted"));
+      html+='<button type="button" class="q-pick-item'+(cur?" current":"")+(done?" done":"")+'" data-q="'+i+'" title="'+esc(t("questionNo",i+1)+" · "+statusText)+'">'+(i+1)+'</button>';
+    });
+    html+='</div></div>';
+  });
+  return html+'</div>';
+}
+function openQuestionPicker(){
+  if(!(state.quiz.questions||[]).length)return;
+  openModal('<h2>'+t("qListTitle")+'</h2><div class="q-pick-legend"><span class="grader-badge done">'+t("completed")+'</span><span class="grader-badge active">'+t("inProgress")+'</span><span class="grader-badge pending">'+t("notCompleted")+'</span></div>'+questionPickerHtml()+'<div class="modal-actions"><button class="btn btn-secondary" id="qPickClose">'+t("close")+'</button></div>',false);
+  document.querySelectorAll(".q-pick-item").forEach((btn)=>btn.onclick=()=>{closeModal();goToQuestion(Number(btn.dataset.q));});
+  $("qPickClose").onclick=closeModal;
+}
 function updateQuizUI(){
   stopSpeech();
   const cards=$("cardsContainer").querySelectorAll(".card");
@@ -1328,13 +1640,22 @@ function updateQuizUI(){
     const active=i===state.quiz.currentIndex;
     card.classList.toggle("active",active);
     if(!active){
-      card.querySelectorAll("audio").forEach((a)=>{try{a.pause();}catch(_){}});
+      card.querySelectorAll("audio,video").forEach((a)=>{try{a.pause();}catch(_){}});
       card.querySelectorAll(".audio-play-btn").forEach((btn)=>{btn.disabled=false;btn.textContent=t("playAudioText");});
     }
   });
+  const activeCard=cards[state.quiz.currentIndex];
+  if(activeCard){
+    activeCard.querySelectorAll("audio[data-auto='1'],video[data-auto='1']").forEach((media)=>{
+      if(Number(media.dataset.plays||"0")>0)return;
+      try{media.currentTime=0;}catch(_){}
+      media.play().catch(()=>{});
+    });
+  }
   $("prevBtn").disabled=state.quiz.currentIndex===0;
   $("nextBtn").disabled=state.quiz.currentIndex>=state.quiz.questions.length-1;
   updateProgress();
+  renderQuestionNav();
 }
 function formatTime(sec){const m=Math.floor(sec/60);const s=sec%60;return m+":"+String(s).padStart(2,"0");}
 function formatHMS(sec){const h=Math.floor(sec/3600);const m=Math.floor((sec%3600)/60);const s=sec%60;return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");}
@@ -1568,6 +1889,11 @@ function startQuiz(userInfo){
 
 function submitQuiz(timeUp){
   if(state.quiz.pendingAdvance){clearTimeout(state.quiz.pendingAdvance);state.quiz.pendingAdvance=null;}
+  if(!timeUp){
+    let reqMissing=0;
+    state.quiz.questions.forEach((q,i)=>{if(q.required&&!hasQuizAnswer(state.quiz.answers[i],q.type))reqMissing++;});
+    if(reqMissing>0){showToast(t("mustAnswerAll"),"warn");return;}
+  }
   if(!timeUp&&state.appData.settings.requireAll){
     let unanswered=0;
     state.quiz.questions.forEach((q,i)=>{
@@ -1622,6 +1948,9 @@ function submitQuiz(timeUp){
   if(state.appData.settings.showAnswer){
     state.quiz.questions.forEach((q,i)=>{
       const userAns=state.quiz.answers[i];
+      const isEn=state.currentLang==="en";
+      const rTitle=isEn&&q.title_en?q.title_en:q.title;
+      const rExp=isEn&&q.explanation_en?q.explanation_en:(q.explanation||"");
       const subjective=isSubjectiveType(q.type);
       const ok=!subjective&&isAnswerCorrect(userAns,q.correct,q.type);
       let lines="";
@@ -1645,9 +1974,9 @@ function submitQuiz(timeUp){
         if(!ok){lines+='<div class="result-line correct">'+t("correctAnswer",esc(formatAnswer(q.correct,q.type)))+'</div>';}
       }
       if(q.explanation&&q.explanation.trim()){
-        lines+='<div class="explanation-box"><div class="explanation-label">'+t("explanationLabel")+'</div><div class="explanation-text">'+esc(q.explanation)+'</div></div>';
+        lines+='<div class="explanation-box"><div class="explanation-label">'+t("explanationLabel")+'</div><div class="explanation-text">'+esc(rExp)+'</div></div>';
       }
-      listHtml+='<div class="result-item"><div class="result-item-title">'+(i+1)+'. '+esc(q.title)+'</div>'+lines+'</div>';
+      listHtml+='<div class="result-item"><div class="result-item-title">'+(i+1)+'. '+esc(rTitle)+'</div>'+lines+'</div>';
     });
   }
   $("resultList").innerHTML=listHtml;
@@ -1828,7 +2157,7 @@ function exportResultImage(){
     ctx.fillStyle=muted;
     ctx.font="500 11px "+fontCN;
     ctx.textAlign="right";
-    ctx.fillText("© "+new Date().getFullYear()+" fuey All Rights Reserved",width-padding,height-24);
+    ctx.fillText("©"+new Date().getFullYear()+" fuey All Rights Reserved",width-padding,height-24);
     const url=canvas.toDataURL("image/png");
     const a=document.createElement("a");
     a.href=url;
@@ -1922,8 +2251,14 @@ function renderQuestionListItems(){
     item.draggable=true;
     item.dataset.id=q._id;
     const checked=state.selection.questions.has(q._id)?" checked":"";
-    item.innerHTML='<div class="drag-handle" title="'+esc(t("dragToReorder"))+'"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5" cy="3" r="1.1"/><circle cx="11" cy="3" r="1.1"/><circle cx="5" cy="8" r="1.1"/><circle cx="11" cy="8" r="1.1"/><circle cx="5" cy="13" r="1.1"/><circle cx="11" cy="13" r="1.1"/></svg></div><input type="checkbox" draggable="false" data-sel="'+q._id+'"'+checked+'><div class="list-item-body"><div class="list-item-title">'+(i+1)+'. '+esc(q.title)+'</div><div class="list-item-meta">'+esc(typeLabel(q.type))+'</div></div><div class="list-item-actions"><button class="btn btn-danger btn-sm" draggable="false" data-del="'+q._id+'">'+t("delete")+'</button></div>';
+    item.innerHTML='<div class="drag-handle" title="'+esc(t("dragToReorder"))+'"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5" cy="3" r="1.1"/><circle cx="11" cy="3" r="1.1"/><circle cx="5" cy="8" r="1.1"/><circle cx="11" cy="8" r="1.1"/><circle cx="5" cy="13" r="1.1"/><circle cx="11" cy="13" r="1.1"/></svg></div><input type="checkbox" draggable="false" data-sel="'+q._id+'"'+checked+'><div class="list-item-body"><div class="list-item-title">'+(i+1)+'. '+esc(q.title)+'</div><div class="list-item-meta">'+esc(typeLabel(q.type))+'</div></div><div class="list-item-actions"><button class="btn btn-secondary btn-sm" draggable="false" data-edit="'+q._id+'">'+t("edit")+'</button><button class="btn btn-danger btn-sm" draggable="false" data-del="'+q._id+'">'+t("delete")+'</button></div>';
     list.appendChild(item);
+  });
+  list.querySelectorAll("[data-edit]").forEach((btn)=>{
+    btn.onclick=(e)=>{
+      e.stopPropagation();
+      openQuestionWizard(btn.dataset.edit);
+    };
   });
   list.querySelectorAll("[data-del]").forEach((btn)=>{
     btn.onclick=()=>{
@@ -2038,8 +2373,15 @@ function renderUserListItems(){
     }else{
       verifyLine='<div class="list-item-meta">'+t("noVerifyCode")+'</div>';
     }
-    item.innerHTML='<input type="checkbox" data-sel="'+u._id+'"'+checked+'><div class="list-item-body"><div class="list-item-title">'+esc(u.name)+' · '+t(genderKey)+'</div><div class="list-item-meta selectable">'+t("uid")+': '+esc(u.uid)+'</div>'+verifyLine+'</div><div class="list-item-actions"><button class="btn btn-danger btn-sm" data-del="'+u._id+'">'+t("delete")+'</button></div>';
+    item.innerHTML='<input type="checkbox" data-sel="'+u._id+'"'+checked+'><div class="list-item-body"><div class="list-item-title">'+esc(u.name)+' · '+t(genderKey)+'</div><div class="list-item-meta selectable">'+t("uid")+': '+esc(u.uid)+'</div>'+verifyLine+'</div><div class="list-item-actions"><button class="btn btn-secondary btn-sm" data-edit="'+u._id+'">'+t("edit")+'</button><button class="btn btn-danger btn-sm" data-del="'+u._id+'">'+t("delete")+'</button></div>';
     list.appendChild(item);
+  });
+  list.querySelectorAll("[data-edit]").forEach((btn)=>{
+    btn.onclick=(e)=>{
+      e.stopPropagation();
+      const user=getUsers().find((u)=>u._id===btn.dataset.edit);
+      if(user)openUserForm(user);
+    };
   });
   list.querySelectorAll("[data-del]").forEach((btn)=>{
     btn.onclick=()=>{
@@ -2173,10 +2515,53 @@ function renderUserEditorModal(){
 function openQuestionEditor(){state.selection.questions.clear();renderQuestionEditorModal();}
 function openUserEditor(){state.selection.users.clear();renderUserEditorModal();}
 
-function openQuestionWizard(){
+function openQuestionWizard(editId){
+  const existing=editId?state.appData.questions.find((q)=>q._id===editId):null;
+  if(existing){
+    const optionCount=Math.max(2,(existing.options||[]).length||4);
+    const fillCount=existing.type==="fill"?Math.max(1,countBlanks(existing.title)):0;
+    let existingCorrect=existing.correct;
+    if(existing.type==="single"||existing.type==="judge")existingCorrect=[Number(existing.correct)||0];
+    else if(existing.type==="multiple")existingCorrect=Array.isArray(existing.correct)?existing.correct.map(Number):[0];
+    else if(existing.type==="fill")existingCorrect=Array.isArray(existing.correct)?existing.correct.slice():[""];
+    else existingCorrect=null;
+    state.wizard={
+      step:1,
+      editId:existing._id,
+      type:existing.type,
+      image:existing.image||"",
+      audio:existing.audio||"",
+      audioText:existing.audioText||"",
+      video:existing.video||"",
+      title:existing.title||"",
+      optionCount:optionCount,
+      options:Array.from({length:optionCount},(_,i)=>(existing.options||[])[i]||""),
+      optionImages:Array.from({length:optionCount},(_,i)=>(existing.optionImages||[])[i]||""),
+      optionAudios:Array.from({length:optionCount},(_,i)=>(existing.optionAudios||[])[i]||""),
+      optionVideos:Array.from({length:optionCount},(_,i)=>(existing.optionVideos||[])[i]||""),
+      optionAudioAuto:Array.from({length:optionCount},(_,i)=>(existing.optionAudioAuto||[])[i]===true),
+      optionAudioLimit:Array.from({length:optionCount},(_,i)=>Math.max(0,Number((existing.optionAudioLimit||[])[i])||0)),
+      optionVideoAuto:Array.from({length:optionCount},(_,i)=>(existing.optionVideoAuto||[])[i]===true),
+      optionVideoLimit:Array.from({length:optionCount},(_,i)=>Math.max(0,Number((existing.optionVideoLimit||[])[i])||0)),
+      correct:existingCorrect,
+      includeImage:!!existing.image,
+      includeAudio:!!(existing.audio||existing.audioText),
+      includeVideo:!!existing.video,
+      audioAuto:existing.audioAuto===true,
+      audioLimit:Math.max(0,Number(existing.audioLimit)||0),
+      videoAuto:existing.videoAuto===true,
+      videoLimit:Math.max(0,Number(existing.videoLimit)||0),
+      includeExplanation:!!existing.explanation,
+      explanation:existing.explanation||"",
+      blankAnswers:existing.type==="fill"?Array.from({length:fillCount},(_,i)=>(existingCorrect||[])[i]||""):[]
+    };
+    renderWizard();
+    return;
+  }
   const defaultType=(state.qFilter&&state.qFilter!=="all")?state.qFilter:"single";
   state.wizard={
     step:1,
+    editId:null,
     type:defaultType,
     image:"",
     audio:"",
@@ -2188,6 +2573,10 @@ function openQuestionWizard(){
     correct: defaultType==="fill" ? [""] : (isSubjectiveType(defaultType) ? null : [0]),
     includeImage:false,
     includeAudio:false,
+    includeVideo:false,
+    video:"",
+    optionAudios:["","","",""],
+    optionVideos:["","","",""],
     includeExplanation:false,
     explanation:"",
     blankAnswers: defaultType==="fill" ? [""] : []
@@ -2209,17 +2598,48 @@ function updateWizardBlankHint(){
   }
 }
 
+function displayMediaValue(value){return /^data:/i.test(String(value||""))?t("uploadedFile"):String(value||"");}
+function readMediaValue(el){if(!el)return "";if(el.dataset&&el.dataset.src)return el.dataset.src;return String(el.value||"").trim();}
+function setMediaField(el,value){
+  if(!el)return;
+  const raw=String(value||"");
+  if(/^data:/i.test(raw)){el.dataset.src=raw;el.value=t("uploadedFile");}
+  else{delete el.dataset.src;el.value=raw;}
+}
 function openOptionImageEditor(index){
   const w=state.wizard;
   const current=(w.optionImages||[])[index]||"";
-  openModal('<h2>'+t("optionImageTitle")+'</h2><p class="modal-tip">'+t("optionImageHint")+'</p><div class="form-group"><label>'+t("optionImageLabel")+'</label><textarea id="optImgInput" rows="6" placeholder="https://example.com/image.png">'+esc(current)+'</textarea></div><div class="modal-actions"><button class="btn btn-danger" id="optImgRemove">'+t("removeOptionImage")+'</button><button class="btn btn-secondary" id="optImgCancel">'+t("cancel")+'</button><button class="btn btn-primary" id="optImgSave">'+t("confirm")+'</button></div>',false);
+  openModal('<h2>'+t("optionImageTitle")+'</h2><p class="modal-tip">'+t("optionImageHint")+'</p><div class="form-group"><label>'+t("optionImageLabel")+'</label><textarea id="optImgInput" rows="6" placeholder="https://example.com/image.png">'+esc(displayMediaValue(current))+'</textarea><label class="file-label">'+t("uploadFile")+'<input type="file" accept="image/*" id="optImgFile" class="file-input"></label></div><div class="modal-actions"><button class="btn btn-danger" id="optImgRemove">'+t("removeOptionImage")+'</button><button class="btn btn-secondary" id="optImgCancel">'+t("cancel")+'</button><button class="btn btn-primary" id="optImgSave">'+t("confirm")+'</button></div>',false);
+  setMediaField($("optImgInput"),current);
+  const imgFile=$("optImgFile");
+  if(imgFile)imgFile.onchange=(e)=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const box=$("optImgInput");if(box){box.dataset.src=String(r.result||"");box.value=f.name;}};r.readAsDataURL(f);e.target.value="";};
   $("optImgRemove").onclick=()=>{(w.optionImages||[])[index]="";closeModal();renderWizard();};
   $("optImgCancel").onclick=()=>{closeModal();renderWizard();};
-  $("optImgSave").onclick=()=>{w.optionImages=w.optionImages||[];w.optionImages[index]=$("optImgInput").value.trim();closeModal();renderWizard();};
+  $("optImgSave").onclick=()=>{w.optionImages=w.optionImages||[];w.optionImages[index]=readMediaValue($("optImgInput"));closeModal();renderWizard();};
+}
+function openOptionAudioEditor(index){
+  const w=state.wizard;
+  const current=(w.optionAudios||[])[index]||"";
+  openModal('<h2>'+t("optionAudioTitle")+'</h2><p class="modal-tip">'+t("optionAudioHint")+'</p><div class="form-group"><label>'+t("optionAudioLabel")+'</label><textarea id="optAudInput" rows="3" placeholder="https://example.com/audio.mp3">'+esc(displayMediaValue(current))+'</textarea><label class="file-label">'+t("uploadFile")+'<input type="file" accept="audio/*" id="optAudFile" class="file-input"></label></div><div class="checkbox-row"><input type="checkbox" id="optAudAuto"'+(((w.optionAudioAuto||[])[index])?" checked":"")+'><span>'+t("autoPlay")+'</span></div><div class="form-group"><label>'+t("playLimitLabel")+'</label><input id="optAudLimit" type="number" min="0" value="'+Math.max(0,Number(((w.optionAudioLimit||[])[index])||0))+'"></div><div class="modal-actions"><button class="btn btn-danger" id="optAudRemove">'+t("removeOptionAudio")+'</button><button class="btn btn-secondary" id="optAudCancel">'+t("cancel")+'</button><button class="btn btn-primary" id="optAudSave">'+t("confirm")+'</button></div>',false);
+  const file=$("optAudFile");
+  if(file)file.onchange=(e)=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const box=$("optAudInput");if(box)box.value=String(r.result||"");};r.readAsDataURL(f);e.target.value="";};
+  $("optAudRemove").onclick=()=>{w.optionAudios=w.optionAudios||[];w.optionAudios[index]="";closeModal();renderWizard();};
+  $("optAudCancel").onclick=()=>{closeModal();renderWizard();};
+  $("optAudSave").onclick=()=>{w.optionAudios=w.optionAudios||[];w.optionAudios[index]=readMediaValue($("optAudInput"));w.optionAudioAuto=w.optionAudioAuto||[];w.optionAudioAuto[index]=$("optAudAuto").checked;w.optionAudioLimit=w.optionAudioLimit||[];w.optionAudioLimit[index]=Math.max(0,toNum($("optAudLimit").value,0));closeModal();renderWizard();};
+}
+function openOptionVideoEditor(index){
+  const w=state.wizard;
+  const current=(w.optionVideos||[])[index]||"";
+  openModal('<h2>'+t("optionVideoTitle")+'</h2><p class="modal-tip">'+t("optionVideoHint")+'</p><div class="form-group"><label>'+t("optionVideoLabel")+'</label><textarea id="optVidInput" rows="3" placeholder="https://example.com/video.mp4">'+esc(displayMediaValue(current))+'</textarea><label class="file-label">'+t("uploadFile")+'<input type="file" accept="video/*" id="optVidFile" class="file-input"></label></div><div class="checkbox-row"><input type="checkbox" id="optVidAuto"'+(((w.optionVideoAuto||[])[index])?" checked":"")+'><span>'+t("autoPlay")+'</span></div><div class="form-group"><label>'+t("playLimitLabel")+'</label><input id="optVidLimit" type="number" min="0" value="'+Math.max(0,Number(((w.optionVideoLimit||[])[index])||0))+'"></div><div class="modal-actions"><button class="btn btn-danger" id="optVidRemove">'+t("removeOptionVideo")+'</button><button class="btn btn-secondary" id="optVidCancel">'+t("cancel")+'</button><button class="btn btn-primary" id="optVidSave">'+t("confirm")+'</button></div>',false);
+  const file=$("optVidFile");
+  if(file)file.onchange=(e)=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const box=$("optVidInput");if(box)box.value=String(r.result||"");};r.readAsDataURL(f);e.target.value="";};
+  $("optVidRemove").onclick=()=>{w.optionVideos=w.optionVideos||[];w.optionVideos[index]="";closeModal();renderWizard();};
+  $("optVidCancel").onclick=()=>{closeModal();renderWizard();};
+  $("optVidSave").onclick=()=>{w.optionVideos=w.optionVideos||[];w.optionVideos[index]=readMediaValue($("optVidInput"));w.optionVideoAuto=w.optionVideoAuto||[];w.optionVideoAuto[index]=$("optVidAuto").checked;w.optionVideoLimit=w.optionVideoLimit||[];w.optionVideoLimit[index]=Math.max(0,toNum($("optVidLimit").value,0));closeModal();renderWizard();};
 }
 function renderWizard(){
   const w=state.wizard;
-  let html='<h2>'+t("addQuestion")+'</h2>'+renderStepIndicator();
+  let html='<h2>'+t(w.editId?"editQuestion":"addQuestion")+'</h2>'+renderStepIndicator();
   if(w.step===1){
     html+='<h3>'+t("step1")+'</h3>';
     const typeOptions=QUESTION_TYPES.map((tp)=>'<div class="custom-select-option" data-value="'+tp+'">'+typeLabel(tp)+'</div>').join("");
@@ -2235,9 +2655,11 @@ function renderWizard(){
       html+='<div class="form-group"><label>'+t("questionText")+'</label><textarea id="wTitle" rows="3">'+esc(w.title||"")+'</textarea></div>';
     }
     html+='<div class="checkbox-row"><input type="checkbox" id="wIncludeImage"'+(w.includeImage?" checked":"")+'><span>'+t("toggleImage")+'</span></div>';
-    html+='<div class="form-group" id="wImageGroup" style="display:'+(w.includeImage?"flex":"none")+'"><label>'+t("addImage")+'</label><textarea id="wImage" placeholder="'+t("questionImageHint")+'">'+esc(w.image||"")+'</textarea></div>';
+    html+='<div class="form-group" id="wImageGroup" style="display:'+(w.includeImage?"flex":"none")+'"><label>'+t("addImage")+'</label><textarea id="wImage" placeholder="'+t("questionImageHint")+'">'+esc(w.image||"")+'</textarea><label class="file-label">'+t("uploadFile")+'<input type="file" accept="image/*" id="wImageFile" class="file-input"></label></div>';
     html+='<div class="checkbox-row"><input type="checkbox" id="wIncludeAudio"'+(w.includeAudio?" checked":"")+'><span>'+t("toggleAudio")+'</span></div>';
-    html+='<div class="form-group" id="wAudioGroup" style="display:'+(w.includeAudio?"flex":"none")+'"><label>'+t("addAudio")+'</label><input id="wAudio" type="text" placeholder="'+t("audioHint")+'" value="'+esc(w.audio||"")+'"><label>'+t("audioTextLabel")+'</label><textarea id="wAudioText" rows="3" placeholder="'+t("audioTextHint")+'">'+esc(w.audioText||"")+'</textarea></div>';
+    html+='<div class="form-group" id="wAudioGroup" style="display:'+(w.includeAudio?"flex":"none")+'"><label>'+t("addAudio")+'</label><input id="wAudio" type="text" placeholder="'+t("audioHint")+'" value="'+esc(w.audio||"")+'"><label class="file-label">'+t("uploadFile")+'<input type="file" accept="audio/*" id="wAudioFile" class="file-input"></label><label>'+t("audioTextLabel")+'</label><textarea id="wAudioText" rows="3" placeholder="'+t("audioTextHint")+'">'+esc(w.audioText||"")+'</textarea><div class="checkbox-row"><input type="checkbox" id="wAudioAuto"'+(w.audioAuto?" checked":"")+'><span>'+t("autoPlay")+'</span></div><div class="form-group"><label>'+t("playLimitLabel")+'</label><input id="wAudioLimit" type="number" min="0" value="'+Math.max(0,Number(w.audioLimit)||0)+'"></div></div>';
+    html+='<div class="checkbox-row"><input type="checkbox" id="wIncludeVideo"'+(w.includeVideo?" checked":"")+'><span>'+t("toggleVideo")+'</span></div>';
+    html+='<div class="form-group" id="wVideoGroup" style="display:'+(w.includeVideo?"flex":"none")+'"><label>'+t("addVideo")+'</label><input id="wVideo" type="text" placeholder="'+t("videoHint")+'" value="'+esc(w.video||"")+'"><label class="file-label">'+t("uploadFile")+'<input type="file" accept="video/*" id="wVideoFile" class="file-input"></label><div class="checkbox-row"><input type="checkbox" id="wVideoAuto"'+(w.videoAuto?" checked":"")+'><span>'+t("autoPlay")+'</span></div><div class="form-group"><label>'+t("playLimitLabel")+'</label><input id="wVideoLimit" type="number" min="0" value="'+Math.max(0,Number(w.videoLimit)||0)+'"></div></div>';
     html+='<div class="checkbox-row"><input type="checkbox" id="wIncludeExplanation"'+(w.includeExplanation?" checked":"")+'><span>'+t("toggleExplanation")+'</span></div>';
     html+='<div class="form-group" id="wExplanationGroup" style="display:'+(w.includeExplanation?"flex":"none")+'"><label>'+t("explanationLabel")+'</label><textarea id="wExplanation" placeholder="'+t("explanationPlaceholder")+'">'+esc(w.explanation||"")+'</textarea></div>';
     html+='<div class="modal-actions"><button class="btn btn-secondary" id="wCancel">'+t("cancel")+'</button><button class="btn btn-primary" id="wNext">'+t("next")+'</button></div>';
@@ -2248,7 +2670,9 @@ function renderWizard(){
     for(let i=0;i<w.optionCount;i++){
       const letter=String.fromCharCode(65+i);
       const img=w.optionImages&&w.optionImages[i];
-      html+='<div class="option-input-row"><div class="letter">'+letter+'</div><input type="text" id="wOpt_'+i+'" value="'+esc(w.options[i]||"")+'" placeholder="'+t("optionPlaceholder",letter)+'"><button type="button" class="opt-img-btn" data-opt="'+i+'" title="'+t("addOptionImage")+'">+</button>'+(img?'<img class="opt-img-thumb" src="'+esc(optionImageSrc(img)||img)+'" alt="">':'')+(img?'<span class="opt-img-mark">'+t("imageAdded")+'</span>':'')+'</div>';
+      const aud=w.optionAudios&&w.optionAudios[i];
+      const vid=w.optionVideos&&w.optionVideos[i];
+      html+='<div class="option-input-row"><div class="letter">'+letter+'</div><input type="text" id="wOpt_'+i+'" value="'+esc(w.options[i]||"")+'" placeholder="'+t("optionPlaceholder",letter)+'"><button type="button" class="opt-img-btn" data-opt="'+i+'" title="'+t("addOptionImage")+'">+</button>'+(img?'<img class="opt-img-thumb" src="'+esc(optionImageSrc(img)||img)+'" alt="">':'')+(img?'<span class="opt-img-mark">'+t("imageAdded")+'</span>':'')+'<button type="button" class="opt-aud-btn" data-opt="'+i+'" title="'+t("addOptionAudio")+'">&#9835;</button>'+(aud?'<span class="opt-aud-mark">'+t("audioAdded")+'</span>':'')+'<button type="button" class="opt-vid-btn" data-opt="'+i+'" title="'+t("addOptionVideo")+'">&#9654;</button>'+(vid?'<span class="opt-vid-mark">'+t("videoAdded")+'</span>':'')+'</div>';
     }
     html+='</div>';
     html+='<div class="modal-actions"><button class="btn btn-secondary" id="wCancel">'+t("cancel")+'</button><button class="btn btn-secondary" id="wBack">'+t("back_btn")+'</button><button class="btn btn-primary" id="wNext">'+t("next")+'</button></div>';
@@ -2351,15 +2775,25 @@ function renderWizard(){
     }
     $("wIncludeImage").onchange=(e)=>{$("wImageGroup").style.display=e.target.checked?"flex":"none";w.includeImage=e.target.checked;};
     $("wIncludeAudio").onchange=(e)=>{$("wAudioGroup").style.display=e.target.checked?"flex":"none";w.includeAudio=e.target.checked;};
+    $("wIncludeVideo").onchange=(e)=>{$("wVideoGroup").style.display=e.target.checked?"flex":"none";w.includeVideo=e.target.checked;};
     $("wIncludeExplanation").onchange=(e)=>{$("wExplanationGroup").style.display=e.target.checked?"flex":"none";w.includeExplanation=e.target.checked;};
+    const bindUpload=(inputId,targetId)=>{const el=$(inputId);if(el)el.onchange=(e)=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const target=$(targetId);if(target){target.dataset.src=String(r.result||"");target.value=f.name;target.classList.add("has-file");}};r.readAsDataURL(f);e.target.value="";};};
+    bindUpload("wImageFile","wImage");bindUpload("wAudioFile","wAudio");bindUpload("wVideoFile","wVideo");
+    setMediaField($("wImage"),w.image);setMediaField($("wAudio"),w.audio);setMediaField($("wVideo"),w.video);
     const titleEl=$("wTitle");if(titleEl)setTimeout(()=>titleEl.focus(),50);
     $("wNext").onclick=()=>{
       const title=$("wTitle").value.trim();
       if(!title){showToast(t("titleRequired"),"warn");return;}
       w.title=title;
-      w.image=w.includeImage?$("wImage").value.trim():"";
+      w.image=w.includeImage?readMediaValue($("wImage")):"";
       w.audio=w.includeAudio?$("wAudio").value.trim():"";
       w.audioText=w.includeAudio?$("wAudioText").value.trim():"";
+      w.video=w.includeVideo?readMediaValue($("wVideo")):"";
+      w.audio=w.includeAudio?readMediaValue($("wAudio")):"";
+      w.audioAuto=w.includeAudio?$("wAudioAuto").checked:false;
+      w.audioLimit=w.includeAudio?Math.max(0,toNum($("wAudioLimit").value,0)):0;
+      w.videoAuto=w.includeVideo?$("wVideoAuto").checked:false;
+      w.videoLimit=w.includeVideo?Math.max(0,toNum($("wVideoLimit").value,0)):0;
 
       w.explanation=w.includeExplanation?$("wExplanation").value.trim():"";
       if(w.type==="single"||w.type==="multiple"){
@@ -2387,6 +2821,10 @@ function renderWizard(){
       w.optionImages=w.optionImages||[];
       w.optionImages=w.optionImages.slice(0,count);
       while(w.optionImages.length<count)w.optionImages.push("");
+      w.optionAudios=w.optionAudios||[];
+      w.optionAudios=Array.from({length:count},(_,i)=>w.optionAudios[i]||"");
+      w.optionVideos=w.optionVideos||[];
+      w.optionVideos=Array.from({length:count},(_,i)=>w.optionVideos[i]||"");
       if(Array.isArray(w.correct)){
         w.correct=w.correct.filter((i)=>i<count);
         if(w.correct.length===0)w.correct=[0];
@@ -2395,6 +2833,8 @@ function renderWizard(){
     };
     $("wBack").onclick=()=>{collectOptions();w.step=1;renderWizard();};
     document.querySelectorAll(".opt-img-btn").forEach((btn)=>btn.onclick=()=>{collectOptions();openOptionImageEditor(Number(btn.dataset.opt));});
+    document.querySelectorAll(".opt-aud-btn").forEach((btn)=>btn.onclick=()=>{collectOptions();openOptionAudioEditor(Number(btn.dataset.opt));});
+    document.querySelectorAll(".opt-vid-btn").forEach((btn)=>btn.onclick=()=>{collectOptions();openOptionVideoEditor(Number(btn.dataset.opt));});
     $("wNext").onclick=()=>{
       collectOptions();
       for(let i=0;i<w.optionCount;i++){
@@ -2461,20 +2901,36 @@ function renderWizard(){
         finalCorrect=checked?parseInt(checked.value):0;
       }
       const optionsToSave=(w.type==="single"||w.type==="multiple")?w.options.slice():[];
-      state.appData.questions.push({
-        _id:newId(),
+      const questionData={
         type:w.type,
         title:w.type==="fill"?normalizeFillTitle(w.title):w.title,
         image:w.image||"",
         audio:w.audio||"",
         audioText:w.audioText||"",
+        video:w.video||"",
         options:optionsToSave,
         optionImages:(w.type==="single"||w.type==="multiple")?(w.optionImages||[]).slice(0,optionsToSave.length):[],
+        optionAudios:(w.type==="single"||w.type==="multiple")?(w.optionAudios||[]).slice(0,optionsToSave.length):[],
+        optionVideos:(w.type==="single"||w.type==="multiple")?(w.optionVideos||[]).slice(0,optionsToSave.length):[],
+        audioAuto:!!w.audioAuto,
+        audioLimit:Math.max(0,Number(w.audioLimit)||0),
+        videoAuto:!!w.videoAuto,
+        videoLimit:Math.max(0,Number(w.videoLimit)||0),
+        optionAudioAuto:(w.type==="single"||w.type==="multiple")?(w.optionAudioAuto||[]).slice(0,optionsToSave.length):[],
+        optionAudioLimit:(w.type==="single"||w.type==="multiple")?(w.optionAudioLimit||[]).slice(0,optionsToSave.length):[],
+        optionVideoAuto:(w.type==="single"||w.type==="multiple")?(w.optionVideoAuto||[]).slice(0,optionsToSave.length):[],
+        optionVideoLimit:(w.type==="single"||w.type==="multiple")?(w.optionVideoLimit||[]).slice(0,optionsToSave.length):[],
         correct:finalCorrect,
         explanation:w.includeExplanation?(w.explanation||""):""
-      });
+      };
+      if(w.editId){
+        const idx=state.appData.questions.findIndex((q)=>q._id===w.editId);
+        if(idx>=0)state.appData.questions[idx]=Object.assign({},state.appData.questions[idx],questionData,{_id:w.editId});
+      }else{
+        state.appData.questions.push(Object.assign({_id:newId()},questionData));
+      }
       markDirty();
-      showToast(t("questionAdded"),"success");
+      showToast(t(w.editId?"questionUpdated":"questionAdded"),"success");
       renderQuestionEditorModal();
       updateStats();
     };
@@ -2502,15 +2958,18 @@ function collectFillAnswers(){
   state.wizard.blankAnswers=answers;
 }
 
-function openUserForm(){
+function openUserForm(user){
+  const editing=!!user;
   let genderRadios="";
   const genderOpts=[{v:"male",l:t("male")},{v:"female",l:t("female")},{v:"other",l:t("other")}];
-  genderOpts.forEach((g,idx)=>{
-    const checked=idx===0?" checked":"";
+  const currentGender=editing?(user.gender||"other"):"male";
+  genderOpts.forEach((g)=>{
+    const checked=g.v===currentGender?" checked":"";
     genderRadios+='<label class="radio-option"><input type="radio" name="uGender" value="'+g.v+'"'+checked+'><span>'+g.l+'</span></label>';
   });
-  openModal('<h2>'+t("addUser")+'</h2><div class="form-group"><label>'+t("userName")+'</label><input id="uName"></div><div class="form-group"><label>'+t("gender")+'</label><div class="radio-row" id="uGenderGroup">'+genderRadios+'</div></div><div class="modal-actions"><button class="btn btn-secondary" id="uCancel">'+t("cancel")+'</button><button class="btn btn-primary" id="uSave">'+t("complete")+'</button></div>',false);
-  setTimeout(()=>$("uName").focus(),50);
+  const uidField=editing?'<div class="form-group"><label>'+t("uid")+'</label><input id="uUid" value="'+esc(user.uid||"")+'"></div>':'';
+  openModal('<h2>'+t(editing?"editUser":"addUser")+'</h2><div class="form-group"><label>'+t("userName")+'</label><input id="uName" value="'+esc(editing?user.name:"")+'"></div>'+uidField+'<div class="form-group"><label>'+t("gender")+'</label><div class="radio-row" id="uGenderGroup">'+genderRadios+'</div></div><div class="modal-actions"><button class="btn btn-secondary" id="uCancel">'+t("cancel")+'</button><button class="btn btn-primary" id="uSave">'+t("complete")+'</button></div>',false);
+  setTimeout(()=>{const el=$("uName");if(el)el.focus();},50);
   $("uCancel").onclick=()=>{renderUserEditorModal();};
   $("uSave").onclick=()=>{
     const name=$("uName").value.trim();
@@ -2518,6 +2977,19 @@ function openUserForm(){
     const gender=genderEl?genderEl.value:"other";
     if(!name){showToast(t("nameRequired"),"warn");return;}
     const list=state.appData.users;
+    if(editing){
+      const uid=($("uUid").value||"").trim();
+      if(!uid){showToast(t("uidRequired"),"warn");return;}
+      if(list.some((u)=>u._id!==user._id&&u.uid===uid)){showToast(t("uidDuplicate"),"warn");return;}
+      const verifyCode=needsVerifyCode(uid)?generateVerifyCode(uid):"";
+      const item=list.find((u)=>u._id===user._id);
+      if(item){item.name=name;item.gender=gender;item.uid=uid;item.verifyCode=verifyCode;}
+      markDirty();
+      showToast(t("userUpdated"),"success");
+      renderUserEditorModal();
+      updateStats();
+      return;
+    }
     const uidLen=state.appData.settings.uidLength;
     let uid=generateUID(list.length+1,gender,uidLen);
     let attempts=0;
@@ -2575,14 +3047,23 @@ function openAdminSettings(){
   const examSubtitle=s.examSubtitle||"";
   const customGroupDisplay=startMode==="custom"?"flex":"none";
   const tabs=[["basic",t("basicSettings")],["exam",t("examSettings")],["types",t("typeQuotasSection")],["cloud",t("cloudSettings")],["audio",t("audioSettings")],["features",t("featureSettings")]];
+  if(state.quiz.active)tabs.splice(1,0,["questions",t("qListTitle")]);
   const tabHtml=tabs.map((item,idx)=>'<button type="button" class="settings-tab'+(idx===0?" active":"")+'" data-pane="'+item[0]+'">'+esc(item[1])+'</button>').join("");
   let panes="";
-  panes+='<div class="settings-pane active" data-pane="basic"><div class="settings-grid"><div class="form-group"><label>'+t("adminName")+'</label><input id="asName" value="'+esc(state.appData.admin.name)+'" placeholder="'+t("adminNameHint")+'"></div><div class="form-group"><label>'+t("subject")+'</label><input id="asSubject" value="'+esc(s.subject||"")+'" placeholder="'+t("subjectPlaceholder")+'"></div><div class="form-group"><label>'+t("examTitleLabel")+'</label><input id="asExamTitle" value="'+esc(examTitle)+'" placeholder="'+t("examTitlePlaceholder")+'"></div><div class="form-group"><label>'+t("examSubtitleLabel")+'</label><input id="asExamSubtitle" value="'+esc(examSubtitle)+'" placeholder="'+t("examSubtitlePlaceholder")+'"></div></div><button class="btn btn-secondary btn-lg" id="asChangePwd" style="align-self:flex-start">'+t("changePassword")+'</button><button class="btn btn-danger btn-lg" id="asClearLocal" style="align-self:flex-start">'+t("clearLocalData")+'</button></div>';
+  panes+='<div class="settings-pane active" data-pane="basic"><div class="settings-grid"><div class="form-group"><label>'+t("adminName")+'</label><input id="asName" value="'+esc(state.appData.admin.name)+'" placeholder="'+t("adminNameHint")+'"></div><div class="form-group"><label>'+t("subject")+'</label><input id="asSubject" value="'+esc(s.subject||"")+'" placeholder="'+t("subjectPlaceholder")+'"></div><div class="form-group"><label>'+t("examTitleLabel")+'</label><input id="asExamTitle" value="'+esc(examTitle)+'" placeholder="'+t("examTitlePlaceholder")+'"></div><div class="form-group"><label>'+t("examSubtitleLabel")+'</label><input id="asExamSubtitle" value="'+esc(examSubtitle)+'" placeholder="'+t("examSubtitlePlaceholder")+'"></div></div><button class="btn btn-secondary btn-lg" id="asChangePwd" style="align-self:flex-start">'+t("changePassword")+'</button><button class="btn btn-secondary btn-lg" id="asExportZip" style="align-self:flex-start">'+t("exportZip")+'</button><button class="btn btn-danger btn-lg" id="asClearLocal" style="align-self:flex-start">'+t("clearLocalData")+'</button></div>';
   panes+='<div class="settings-pane" data-pane="exam"><div class="form-group"><label>'+t("examStartMode")+'</label><div class="radio-row" id="asStartModeGroup">'+startModeRadios+'</div></div><div class="form-group" id="asStartCustomGroup" style="display:'+customGroupDisplay+'"><label>'+t("examStartMode")+'</label><input id="asStartCustom" type="datetime-local" value="'+(startCustom||"")+'"><div class="form-hint">'+t("examStartHint")+'</div></div><div class="settings-grid"><div class="form-group"><label>'+t("examDuration")+'</label><input id="asDuration" type="number" min="0" value="'+durVal+'" placeholder="'+t("examDurationUnlimited")+'"><div class="duration-preset-row">'+presets+'</div></div><div class="form-group"><label>'+t("totalScore")+'</label><input id="asTotalScore" type="number" min="1" value="'+s.totalScore+'"></div><div class="form-group"><label>'+t("examQuestionCount")+'</label><input id="asQCount" type="number" min="0" value="'+qCountVal+'" placeholder="'+t("examQuestionCountHint")+'"></div></div><div class="form-group"><label>'+t("uidSettings")+'</label><div class="radio-row">'+uidRadios+'</div></div></div>';
-  panes+='<div class="settings-pane" data-pane="types"><div class="settings-grid"><div class="form-group"><label>'+t("quotaSingle")+'</label><input id="asQuotaSingle" type="number" min="0" value="'+quotaSingleVal+'" placeholder="0"></div><div class="form-group"><label>'+t("quotaMultiple")+'</label><input id="asQuotaMultiple" type="number" min="0" value="'+quotaMultipleVal+'" placeholder="0"></div><div class="form-group"><label>'+t("quotaJudge")+'</label><input id="asQuotaJudge" type="number" min="0" value="'+quotaJudgeVal+'" placeholder="0"></div><div class="form-group"><label>'+t("quotaFill")+'</label><input id="asQuotaFill" type="number" min="0" value="'+quotaFillVal+'" placeholder="0"></div><div class="form-group"><label>'+t("quotaShort")+'</label><input id="asQuotaShort" type="number" min="0" value="'+quotaShortVal+'" placeholder="0"></div></div><p class="form-hint">'+t("quotaHint")+'</p></div>';
-  panes+='<div class="settings-pane" data-pane="cloud"><div class="checkbox-row"><input type="checkbox" id="asEnableCloud"'+(s.enableCloud?" checked":"")+'><span>'+t("enableCloud")+'</span></div><div class="checkbox-row"><input type="checkbox" id="asEnableGithub"'+(s.enableGithub?" checked":"")+'><span>'+t("enableGithub")+'</span></div><div class="form-group"><label>'+t("cloudCustomUrl")+'</label><input id="asCloudUrl" value="'+esc(s.cloudUrl||"")+'" placeholder="https://example.com/data.js"></div><div class="form-hint">'+t("githubDisabledHint")+'</div><div class="settings-grid"><div class="form-group"><label>'+t("githubToken")+'</label><div class="settings-inline"><input id="asGithubToken" type="password" value="'+esc(s.githubToken||"")+'"><button type="button" class="btn btn-secondary btn-sm" id="asGetToken">'+t("getToken")+'</button></div></div><div class="form-group"><label>'+t("githubBranch")+'</label><input id="asGithubBranch" value="'+esc(s.githubBranch||"main")+'"></div><div class="form-group"><label>'+t("githubOwner")+'</label><input id="asGithubOwner" value="'+esc(s.githubOwner||"")+'"></div><div class="form-group"><label>'+t("githubRepo")+'</label><input id="asGithubRepo" value="'+esc(s.githubRepo||"")+'"></div><div class="form-group"><label>'+t("githubPath")+'</label><input id="asGithubPath" value="'+esc(s.githubPath||"exam-system")+'"></div></div><div class="checkbox-row"><input type="checkbox" id="asGithubRetake"'+(s.githubAllowRetake!==false?" checked":"")+'><span>'+t("githubAllowRetake")+'</span></div><div class="settings-actions"><button class="btn btn-primary btn-lg" id="asGithubPages">'+t("githubCreatePages")+'</button><button class="btn btn-secondary btn-lg" id="asGithubGrade">'+t("openGrader")+'</button></div></div>';
+  panes+='<div class="settings-pane" data-pane="types"><div class="settings-grid"><div class="form-group"><label>'+t("quotaSingle")+'</label><input id="asQuotaSingle" type="number" min="0" value="'+quotaSingleVal+'" placeholder="0"></div><div class="form-group"><label>'+t("quotaMultiple")+'</label><input id="asQuotaMultiple" type="number" min="0" value="'+quotaMultipleVal+'" placeholder="0"></div><div class="form-group"><label>'+t("quotaJudge")+'</label><input id="asQuotaJudge" type="number" min="0" value="'+quotaJudgeVal+'" placeholder="0"></div><div class="form-group"><label>'+t("quotaFill")+'</label><input id="asQuotaFill" type="number" min="0" value="'+quotaFillVal+'" placeholder="0"></div><div class="form-group"><label>'+t("quotaShort")+'</label><input id="asQuotaShort" type="number" min="0" value="'+quotaShortVal+'" placeholder="0"></div></div><p class="form-hint">'+t("quotaHint")+'</p><div class="form-group"><label>'+t("qListTitle")+'</label><div class="settings-grid">'+["single","multiple","judge","fill","short"].map((tp)=>'<div class="form-group"><label>'+typeLabel(tp)+'</label><input id="asGroup_'+tp+'" value="'+esc(((s.questionGroups||{})[tp])||typeLabel(tp))+'"></div>').join("")+'</div></div></div>';
+  panes+='<div class="settings-pane" data-pane="cloud"><div class="checkbox-row"><input type="checkbox" id="asEnableCloud"'+(s.enableCloud?" checked":"")+'><span>'+t("enableCloud")+'</span></div><div class="checkbox-row"><input type="checkbox" id="asEnableGithub"'+(s.enableGithub?" checked":"")+'><span>'+t("enableGithub")+'</span></div><div class="form-group"><label>'+t("cloudCustomUrl")+'</label><input id="asCloudUrl" value="'+esc(s.cloudUrl||"")+'" placeholder="https://example.com/data.js"></div><div class="form-hint">'+t("githubDisabledHint")+'</div><div class="settings-grid"><div class="form-group"><label>'+t("githubToken")+'</label><div class="settings-inline"><input id="asGithubToken" type="password" value="'+esc(s.githubToken||"")+'"><button type="button" class="btn btn-secondary btn-sm" id="asGetToken">'+t("getToken")+'</button></div></div><div class="form-group"><label>'+t("githubBranch")+'</label><input id="asGithubBranch" value="'+esc(s.githubBranch||"main")+'"></div><div class="form-group"><label>'+t("githubOwner")+'</label><input id="asGithubOwner" value="'+esc(s.githubOwner||"")+'"></div><div class="form-group"><label>'+t("githubRepo")+'</label><input id="asGithubRepo" value="'+esc(s.githubRepo||"")+'"></div><div class="form-group"><label>'+t("githubPath")+'</label><input id="asGithubPath" value="'+esc(s.githubPath||"exam-system")+'"></div></div><div class="checkbox-row"><input type="checkbox" id="asGithubRetake"'+(s.githubAllowRetake!==false?" checked":"")+'><span>'+t("githubAllowRetake")+'</span></div><div class="settings-actions"><button class="btn btn-primary btn-lg" id="asGithubGrade">'+t("openGrader")+'</button><button class="btn btn-secondary btn-lg" id="asGithubUploadAll">'+t("uploadAllArchives")+'</button></div><div class="form-hint">'+t("graderOpenHint")+'</div></div>';
   panes+='<div class="settings-pane" data-pane="audio"><div class="checkbox-row"><input type="checkbox" id="asEnableAudio"'+(s.enableAudio?" checked":"")+'><span>'+t("enableAudio")+'</span></div><div class="form-group"><label>'+t("audioTestText")+'</label><textarea id="asAudioTest" rows="4" placeholder="'+t("audioTestTextHint")+'">'+esc(audioTestText)+'</textarea><div class="form-hint">'+t("audioTestTextHint")+'</div></div><div class="settings-actions"><button class="btn btn-secondary btn-lg" id="asAudioPreview">'+t("audioTestPlay")+'</button></div></div>';
   panes+='<div class="settings-pane" data-pane="features"><div class="settings-grid"><div class="checkbox-row"><input type="checkbox" id="asAllowGuest"'+(s.allowGuest?" checked":"")+'><span>'+t("allowGuest")+'</span></div><div class="checkbox-row"><input type="checkbox" id="asDisableCustom"'+(s.disableCustom?" checked":"")+'><span>'+t("disableCustom")+'</span></div><div class="checkbox-row"><input type="checkbox" id="asRequireAll"'+(s.requireAll?" checked":"")+'><span>'+t("requireAll")+'</span></div><div class="checkbox-row"><input type="checkbox" id="asShowAnswer"'+(s.showAnswer?" checked":"")+'><span>'+t("showAnswer")+'</span></div><div class="checkbox-row"><input type="checkbox" id="asRandomQuestions"'+(s.randomQuestions?" checked":"")+'><span>'+t("randomQuestions")+'</span></div><div class="checkbox-row"><input type="checkbox" id="asRandomOptions"'+(s.randomOptions?" checked":"")+'><span>'+t("randomOptions")+'</span></div><div class="checkbox-row"><input type="checkbox" id="asAllowStudentExport"'+(s.allowStudentExport?" checked":"")+'><span>'+t("allowStudentExport")+'</span></div></div></div>';
+  if(state.quiz.active){
+    let qset='<div class="q-set-list">';
+    state.quiz.questions.forEach((q,i)=>{
+      qset+='<div class="q-set-row" data-i="'+i+'"><span class="q-set-no">'+(i+1)+'</span><input class="q-set-group" placeholder="'+t("qGroupLabel")+'" value="'+esc(q.group||"")+'"><input class="q-set-score" type="number" min="0" placeholder="'+t("qScoreLabel")+'" value="'+(q.score||"")+'"><label class="q-set-req"><input type="checkbox" '+(q.required?"checked":"")+'>'+t("qRequiredLabel")+'</label></div>';
+    });
+    qset+='</div><button class="btn btn-secondary btn-lg" id="qSetSave">'+t("save")+'</button>';
+    panes+='<div class="settings-pane" data-pane="questions">'+questionPickerHtml()+qset+'</div>';
+  }
   openModal('<h2>'+t("adminSettings")+'</h2><div class="settings-tabs" id="settingsTabs">'+tabHtml+'</div>'+panes+'<div class="modal-actions"><button class="btn btn-secondary" id="asCancel">'+t("cancel")+'</button><button class="btn btn-primary" id="asSave">'+t("complete")+'</button></div>',false);
   $("modalContent").classList.add("settings-modal");
   document.querySelectorAll(".settings-tab").forEach((tab)=>{
@@ -2592,6 +3073,30 @@ function openAdminSettings(){
     };
   });
   $("asChangePwd").onclick=()=>openChangePassword();
+  document.querySelectorAll("#modalContent .q-pick-item").forEach((btn)=>btn.onclick=()=>{closeModal();goToQuestion(Number(btn.dataset.q));});
+  const qSetSave=$("qSetSave");
+  if(qSetSave){
+    qSetSave.onclick=()=>{
+      document.querySelectorAll("#modalContent .q-set-row").forEach((row)=>{
+        const i=Number(row.dataset.i);
+        const q=state.quiz.questions[i];
+        if(!q)return;
+        const g=row.querySelector(".q-set-group");
+        const s=row.querySelector(".q-set-score");
+        q.group=g?g.value.trim():"";
+        q.score=s?Math.max(0,toNum(s.value,0)):0;
+        const c=row.querySelector("input[type=checkbox]");
+        q.required=!!(c&&c.checked);
+        const meta=state.appData.questions.find((x)=>x._id===q._id);
+        if(meta){meta.group=q.group;meta.score=q.score;meta.required=q.required;}
+      });
+      markDirty();
+      showToast(t("adminSettingsSaved"),"success");
+      closeModal();
+      updateQuizUI();
+    };
+  }
+  $("asExportZip").onclick=()=>openExportModal();
   const audioPreviewBtn=$("asAudioPreview");
   if(audioPreviewBtn){
     audioPreviewBtn.onclick=()=>{
@@ -2603,32 +3108,30 @@ function openAdminSettings(){
       playSpeech(text,()=>{audioPreviewBtn.dataset.playing="";audioPreviewBtn.textContent=t("audioTestPlay");});
     };
   }
-  const syncGithubButtons=()=>{
-    const enabled=!!($("asEnableGithub").checked&&$("asGithubToken").value.trim()&&$("asGithubOwner").value.trim()&&$("asGithubRepo").value.trim());
-    $("asGithubPages").disabled=!enabled;
-    $("asGithubGrade").disabled=!enabled;
-  };
-  ["asEnableGithub","asGithubToken","asGithubOwner","asGithubRepo"].forEach((id)=>{const el=$(id);if(el){el.oninput=syncGithubButtons;el.onchange=syncGithubButtons;}});
-  syncGithubButtons();
-  $("asGithubPages").onclick=()=>{
+  const saveGithubFields=()=>{
     state.appData.settings.enableGithub=$("asEnableGithub").checked;
     state.appData.settings.githubToken=$("asGithubToken").value.trim();
-    
     state.appData.settings.githubOwner=$("asGithubOwner").value.trim();
     state.appData.settings.githubRepo=$("asGithubRepo").value.trim();
     state.appData.settings.githubBranch=$("asGithubBranch").value.trim()||"main";
     state.appData.settings.githubPath=$("asGithubPath").value.trim()||"exam-system";
     state.appData.settings.githubAllowRetake=$("asGithubRetake").checked;
-    ensureGithubPages();
+    markDirty();
   };
+  const syncGithubButtons=()=>{
+    const enabled=!!($("asEnableGithub").checked&&$("asGithubToken").value.trim()&&$("asGithubOwner").value.trim()&&$("asGithubRepo").value.trim());
+    $("asGithubUploadAll").disabled=!enabled;
+  };
+  ["asEnableGithub","asGithubToken","asGithubOwner","asGithubRepo"].forEach((id)=>{const el=$(id);if(el){el.oninput=syncGithubButtons;el.onchange=syncGithubButtons;}});
+  syncGithubButtons();
   $("asGithubGrade").onclick=()=>{
-    state.appData.settings.enableGithub=$("asEnableGithub").checked;
-    state.appData.settings.githubToken=$("asGithubToken").value.trim();
-    state.appData.settings.githubOwner=$("asGithubOwner").value.trim();
-    state.appData.settings.githubRepo=$("asGithubRepo").value.trim();
-    state.appData.settings.githubBranch=$("asGithubBranch").value.trim()||"main";
-    state.appData.settings.githubPath=$("asGithubPath").value.trim()||"exam-system";
-    openGithubPage("grader.html");
+    saveGithubFields();
+    closeModal();
+    openGraderWindow();
+  };
+  $("asGithubUploadAll").onclick=()=>{
+    saveGithubFields();
+    uploadAllArchivesToGithub();
   };
   $("asClearLocal").onclick=clearLocalData;
   $("asGetToken").onclick=()=>window.open("https://github.com/settings/tokens?type=beta","_blank");
@@ -2643,13 +3146,13 @@ function openAdminSettings(){
   document.querySelectorAll('input[name="asStartMode"]').forEach((radio)=>{
     radio.onchange=()=>{
       const group=$("asStartCustomGroup");
-      if(radio.value==="custom"){group.style.display="flex";setTimeout(()=>$("asStartCustom").focus(),50);}
+      if(radio.value==="custom"){group.style.display="flex";setTimeout(()=>{const el=$("asStartCustom");if(el)el.focus();},50);}
       else{group.style.display="none";}
     };
   });
   $("asCancel").onclick=()=>{closeModal();};
   $("asSave").onclick=()=>{
-    const name=$("asName").value.trim()||"管理员";
+    const name=$("asName").value.trim()||"Administrator";
     const subject=$("asSubject").value.trim();
     const title=$("asExamTitle").value.trim();
     const subtitle=$("asExamSubtitle").value.trim();
@@ -2682,6 +3185,7 @@ function openAdminSettings(){
       state.appData.settings.examTitle=title;
       state.appData.settings.examSubtitle=subtitle;
       state.appData.settings.audioTestText=audioTestTextVal;
+      state.appData.settings.questionGroups={single:$("asGroup_single").value.trim()||typeLabel("single"),multiple:$("asGroup_multiple").value.trim()||typeLabel("multiple"),judge:$("asGroup_judge").value.trim()||typeLabel("judge"),fill:$("asGroup_fill").value.trim()||typeLabel("fill"),short:$("asGroup_short").value.trim()||typeLabel("short")};
       state.appData.settings.enableAudio=$("asEnableAudio").checked;
 
       state.appData.settings.allowGuest=$("asAllowGuest").checked;
@@ -2708,7 +3212,6 @@ function openAdminSettings(){
       updateRoleUI();
       updateStats();
       applyLang();
-      if(state.appData.settings.enableGithub&&githubConfigured())setTimeout(()=>ensureGithubPages(),100);
     };
     if(uidLen!==oldUidLen&&state.appData.users.length>0){
       confirmDialog(t("uidSettings"),t("uidChangedConfirm"),t("confirm"),t("cancel"),()=>{
@@ -2727,7 +3230,7 @@ function openAdminSettings(){
 }
 function openChangePassword(){
   openModal('<h2>'+t("changePassword")+'</h2><div class="form-group"><label>'+t("oldPassword")+'</label><input id="cpOld" type="password" autocomplete="current-password"></div><div class="form-group"><label>'+t("newPassword")+'</label><input id="cpNew" type="password" autocomplete="new-password" placeholder="'+t("passwordHint")+'"></div><div class="form-group"><label>'+t("confirmPassword")+'</label><input id="cpConfirm" type="password" autocomplete="new-password"></div><div class="modal-actions"><button class="btn btn-secondary" id="cpCancel">'+t("cancel")+'</button><button class="btn btn-primary" id="cpSave">'+t("complete")+'</button></div>',false);
-  setTimeout(()=>$("cpOld").focus(),50);
+  setTimeout(()=>{const el=$("cpOld");if(el)el.focus();},50);
   $("cpCancel").onclick=()=>openAdminSettings();
   $("cpSave").onclick=()=>{
     const oldPwd=$("cpOld").value;
@@ -2755,7 +3258,7 @@ function optionContentHtml(text,image){
   const src=optionImageSrc(image||"")||optionImageSrc(text);
   let html="";
   if(text&&!optionImageSrc(text))html+='<div class="option-text">'+esc(text)+'</div>';
-  if(src)html+='<img class="option-image" src="'+esc(src)+'" alt="">';
+  if(src)html+='<img class="option-image" loading="lazy" decoding="async" src="'+esc(src)+'" alt="">';
   return html||'<div class="option-text">'+esc(text)+'</div>';
 }
 const memoryStore=new Map();
@@ -2772,17 +3275,21 @@ function clearLocalData(){
   confirmDialog(t("clearLocalTitle"),t("clearLocalDesc"),t("confirm"),t("cancel"),()=>{
     memoryStore.clear();
     state.cloudToken="";
-    ["examAIConfig","examGithubToken","examCloudUrl","examArchiveRecords","audioConfirmedUsers"].forEach((key)=>{localStorage.removeItem(key);sessionStorage.removeItem(key);});
-    Object.keys(localStorage).forEach((key)=>{if(key.indexOf("examLog:")===0||key.indexOf("examGithubUploaded:")===0)localStorage.removeItem(key);});
-    Object.keys(sessionStorage).forEach((key)=>{if(key.indexOf("examLog:")===0||key.indexOf("examGithubUploaded:")===0)sessionStorage.removeItem(key);});
-    sessionStorage.clear();
+    try{
+      ["examAIConfig","examGithubToken","examCloudUrl","examArchiveRecords","audioConfirmedUsers"].forEach((key)=>{localStorage.removeItem(key);sessionStorage.removeItem(key);});
+      Object.keys(localStorage).forEach((key)=>{if(key.indexOf("examLog:")===0||key.indexOf("examGithubUploaded:")===0)localStorage.removeItem(key);});
+      Object.keys(sessionStorage).forEach((key)=>{if(key.indexOf("examLog:")===0||key.indexOf("examGithubUploaded:")===0)sessionStorage.removeItem(key);});
+      sessionStorage.clear();
+    }catch(e){}
     showToast(t("clearLocalDone"),"success");
     setTimeout(()=>location.reload(),400);
   });
 }
 function clearLegacyStorage(){
-  ["examAIConfig","examGithubToken","examCloudUrl","examArchiveRecords","audioConfirmedUsers"].forEach((key)=>localStorage.removeItem(key));
-  Object.keys(localStorage).forEach((key)=>{if(key.indexOf("examLog:")===0||key.indexOf("examGithubUploaded:")===0)localStorage.removeItem(key);});
+  try{
+    ["examAIConfig","examGithubToken","examCloudUrl","examArchiveRecords","audioConfirmedUsers"].forEach((key)=>localStorage.removeItem(key));
+    Object.keys(localStorage).forEach((key)=>{if(key.indexOf("examLog:")===0||key.indexOf("examGithubUploaded:")===0)localStorage.removeItem(key);});
+  }catch(e){}
 }
 function safeSegment(value,fallback){
   const s=String(value==null?"":value).trim().replace(/[^a-zA-Z0-9._\u4e00-\u9fff-]+/g,"_").replace(/^_+|_+$/g,"");
@@ -2807,13 +3314,17 @@ function buildStudentResultData(){
     const base={
       type:q.type,
       title:q.title,
+      score:Math.max(0,Number(q.score)||0),
       options:options,
       optionImages:(q.optionImages||[]).slice(),
       optionOrder:Array.isArray(q.optionOrder)?q.optionOrder.slice():[],
       userAnswer:answer,
       userAnswerText:formatAnswer(answer,q.type),
       selectedOptions:selected.filter((n)=>n!==null&&n!==undefined&&Number.isInteger(Number(n))&&options[Number(n)]!=null).map((n)=>options[Number(n)]),
-      isCorrect:subjective?null:isAnswerCorrect(answer,q.correct,q.type)
+      isCorrect:subjective?null:isAnswerCorrect(answer,q.correct,q.type),
+      graded:false,
+      gradeScore:null,
+      comment:""
     };
     if(subjective)base.subjective=true;
     if(!subjective&&showDetail){base.correct=q.correct;if(q.explanation)base.explanation=q.explanation;}
@@ -2849,10 +3360,14 @@ function saveArchiveRecord(){
       return {
         type:q.type,
         title:q.title,
+        score:Math.max(0,Number(q.score)||0),
         userAnswer:answer,
         userAnswerText:formatAnswer(answer,q.type),
         isCorrect:isSubjectiveType(q.type)?null:isAnswerCorrect(answer,q.correct,q.type),
         subjective:isSubjectiveType(q.type),
+        graded:false,
+        gradeScore:null,
+        comment:"",
         options:(q.options||[]).slice(),
         optionImages:(q.optionImages||[]).slice(),
         optionOrder:(q.optionOrder||[]).slice(),
@@ -2866,33 +3381,41 @@ function saveArchiveRecord(){
   return record;
 }
 function openArchive(){
-  openModal('<h2>'+t("archiveTitle")+'</h2><p class="modal-tip">'+t("archiveDesc")+'</p><div class="form-group"><input id="archiveSearch" placeholder="'+t("archiveSearch")+'"></div><div class="archive-list" id="archiveList"></div><div class="modal-actions"><button class="btn btn-danger" id="archiveClear">'+t("archiveClear")+'</button><button class="btn btn-secondary" id="archiveClose">'+t("close")+'</button></div>',false);
+  openModal('<h2>'+t("archiveTitle")+'</h2><p class="modal-tip">'+t("archiveDesc")+'</p><div class="form-group"><input id="archiveSearch" placeholder="'+t("archiveSearch")+'"></div><div class="archive-list" id="archiveList"></div><div class="modal-actions"><button class="btn btn-secondary" id="archiveUploadAll"'+(githubConfigured()?"":" disabled")+'>'+t("uploadAllArchives")+'</button><button class="btn btn-danger" id="archiveClear">'+t("archiveClear")+'</button><button class="btn btn-secondary" id="archiveClose">'+t("close")+'</button></div>',false);
   const render=(query)=>{
     const q=String(query||"").trim().toLowerCase();
     const records=loadArchiveRecords().filter((r)=>!q||((r.name||"")+" "+(r.uid||"")+" "+(r.examTitle||"")).toLowerCase().indexOf(q)>=0);
     const list=$("archiveList");
     if(!records.length){list.innerHTML='<div class="empty-state">'+t("archiveEmpty")+'</div>';return;}
-    list.innerHTML=records.map((r)=>'<div class="archive-item" data-id="'+esc(r.id)+'"><div class="archive-main"><b>'+esc(r.name||"")+'</b><span>'+esc(r.uid||"")+'</span></div><div class="archive-meta">'+esc(r.examTitle||"")+' · '+r.score+' / '+r.totalScore+' · '+esc(new Date(r.time).toLocaleString())+'</div></div>').join("");
+    list.innerHTML=records.map((r)=>{
+      const rec=normalizeGraderRecord(r,"local");
+      const status=rec.graded?"done":(Array.isArray(r.details)&&r.details.length?"pending":"active");
+      return '<div class="archive-item" data-id="'+esc(r.id)+'"><div class="archive-main"><b>'+esc(r.name||"")+'</b><span>'+esc(r.uid||"")+'</span><span class="grader-badge '+status+'">'+esc(graderStatusText(status))+'</span></div><div class="archive-meta">'+esc(r.examTitle||"")+' · '+r.score+' / '+r.totalScore+' · '+esc(new Date(r.time).toLocaleString())+'</div></div>';
+    }).join("");
     list.querySelectorAll(".archive-item").forEach((el)=>{el.onclick=()=>openArchiveDetail(el.dataset.id);});
   };
   render("");
   $("archiveSearch").oninput=(e)=>render(e.target.value);
   $("archiveClose").onclick=closeModal;
+  $("archiveUploadAll").onclick=uploadAllArchivesToGithub;
   $("archiveClear").onclick=()=>confirmDialog(t("archiveClear"),t("archiveClearConfirm"),t("confirm"),t("cancel"),()=>{memoryRemove("examArchiveRecords");render("");});
 }
 function openArchiveDetail(id){
   const r=loadArchiveRecords().find((x)=>x.id===id);
   if(!r)return;
-  let html='<h2>'+t("archiveDetail")+'</h2><div class="result-summary" style="padding:22px"><div class="result-user">'+esc(r.name||"")+'</div><div class="result-label">'+esc(r.examTitle||"")+'</div><div class="result-score">'+r.score+' / '+r.totalScore+'</div><div class="result-sub">'+t("progressCorrect",r.correctCount,r.gradedTotal||0)+'</div></div><div class="archive-detail-list">';
+  const rec=normalizeGraderRecord(r,"local");
+  const status=rec.graded?"done":"pending";
+  let html='<h2>'+t("archiveDetail")+' <span class="grader-badge '+status+'">'+esc(graderStatusText(status))+'</span></h2><div class="result-summary" style="padding:22px"><div class="result-user">'+esc(r.name||"")+'</div><div class="result-label">'+esc(r.examTitle||"")+'</div><div class="result-score">'+r.score+' / '+r.totalScore+'</div><div class="result-sub">'+t("progressCorrect",r.correctCount,r.gradedTotal||0)+'</div></div><div class="archive-detail-list">';
   (r.details||[]).forEach((d,i)=>{
     html+='<div class="archive-detail-item"><div class="archive-detail-title">'+(i+1)+'. '+esc(d.title||"")+'</div>';
     html+='<div class="result-line '+(d.subjective?"neutral":(d.isCorrect?"correct":"wrong"))+'">'+t("yourAnswer",esc(d.userAnswerText||""))+'</div>';
     if(d.selectedOptions&&d.selectedOptions.length)html+='<div class="result-line neutral">'+t("archiveSelectedOptions",esc(d.selectedOptions.join(" | ")))+'</div>';
-    if(d.subjective)html+='<div class="result-line neutral">'+t("subjectiveNotGraded")+'</div>';
+    if(d.subjective)html+='<div class="result-line neutral">'+(d.graded?t("graderSubjective")+": "+esc(d.gradeScore==null?"-":d.gradeScore)+" · "+esc(d.comment||""):t("subjectiveNotGraded"))+'</div>';
     html+='</div>';
   });
-  html+='</div><div class="modal-actions"><button class="btn btn-secondary" id="archiveBack">'+t("back_btn")+'</button></div>';
+  html+='</div><div class="modal-actions"><button class="btn btn-primary" id="archiveUpload"'+(githubConfigured()?"":" disabled")+'>'+t("uploadArchive")+'</button><button class="btn btn-secondary" id="archiveBack">'+t("back_btn")+'</button></div>';
   openModal(html,false);
+  $("archiveUpload").onclick=()=>uploadArchiveToGithub(rec);
   $("archiveBack").onclick=openArchive;
 }
 function refreshArchiveUI(){
@@ -2999,6 +3522,12 @@ async function loadCloudExam(url,tokenOverride){
     try{
       const res=await fetch(candidate,{cache:"no-store"});
       if(!res.ok){lastError="HTTP "+res.status;continue;}
+      if(/\.zip(\?|$)/i.test(candidate)){
+        const data=await parseZipPackage(await res.arrayBuffer(),candidate);
+        if(useData(data,candidate))return;
+        lastError=t("invalidFile");
+        continue;
+      }
       const text=await res.text();
       const data=parseExamText(text);
       if(useData(data,candidate))return;
@@ -3033,56 +3562,11 @@ function githubConfigured(){
 function githubBasePath(){
   return String(state.appData.settings.githubPath||"exam-system").replace(/^\/+|\/+$/g,"");
 }
-function githubPagesUrl(file){
-  const s=state.appData.settings;
-  if(!s.githubOwner||!s.githubRepo)return "";
-  const owner=s.githubOwner;
-  const repo=s.githubRepo;
-  const base=repo.toLowerCase()===owner.toLowerCase()+".github.io"?"https://"+owner+".github.io":"https://"+owner+".github.io/"+repo;
-  const p=githubBasePath();
-  return base+"/"+(p?p+"/":"")+file;
-}
 function b64DecodeUnicode(str){
   const bin=atob(String(str||"").replace(/\s/g,""));
   const bytes=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   return new TextDecoder().decode(bytes);
-}
-function downloadHtml(html,filename){
-  const blob=new Blob([html],{type:"text/html"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;a.download=filename;a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),60000);
-}
-async function openGithubPage(file){
-  const localHtml=file==="grader.html"?githubGraderHtml():githubLogsHtml();
-  if(!githubConfigured()){
-    const win=window.open("","_blank");
-    const blob=new Blob([localHtml],{type:"text/html"});
-    const url=URL.createObjectURL(blob);
-    if(win)win.location.href=url;
-    setTimeout(()=>URL.revokeObjectURL(url),60000);
-    return;
-  }
-  const win=window.open("","_blank");
-  const ref=encodeURIComponent(state.appData.settings.githubBranch||"main");
-  try{
-    const res=await fetch(githubApiUrl(githubBasePath()+"/"+file)+"?ref="+ref,{headers:githubHeaders()});
-    if(res.ok){
-      const info=await res.json();
-      const blob=new Blob([b64DecodeUnicode(info.content)],{type:"text/html"});
-      const url=URL.createObjectURL(blob);
-      if(win)win.location.href=url;
-      setTimeout(()=>URL.revokeObjectURL(url),60000);
-      return;
-    }
-  }catch(e){}
-  const html=file==="grader.html"?githubGraderHtml():githubLogsHtml();
-  const blob=new Blob([html],{type:"text/html"});
-  const url=URL.createObjectURL(blob);
-  if(win)win.location.href=url;
-  setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 function githubHeaders(){
   const s=state.appData.settings;
@@ -3090,7 +3574,8 @@ function githubHeaders(){
 }
 function githubApiUrl(path){
   const s=state.appData.settings;
-  return "https://api.github.com/repos/"+encodeURIComponent(s.githubOwner)+"/"+encodeURIComponent(s.githubRepo)+"/contents/"+path.split("/").map(encodeURIComponent).join("/");
+  const clean=String(path||"").replace(/^\/+/,"");
+  return "https://api.github.com/repos/"+encodeURIComponent(s.githubOwner)+"/"+encodeURIComponent(s.githubRepo)+"/contents/"+clean.split("/").map(encodeURIComponent).join("/");
 }
 function b64EncodeUnicode(str){
   const bytes=new TextEncoder().encode(String(str));
@@ -3120,6 +3605,331 @@ async function githubGetText(filePath){
   if(info.content)return b64DecodeUnicode(info.content);
   if(info.download_url){const raw=await fetch(info.download_url);if(!raw.ok)throw new Error("GitHub "+raw.status);return raw.text();}
   return "";
+}
+function graderRecordDone(rec){
+  const details=Array.isArray(rec.details)?rec.details:[];
+  if(!details.length)return false;
+  const subjective=details.filter((d)=>d.subjective||d.type==="short");
+  if(!subjective.length)return true;
+  return subjective.every((d)=>d.graded===true);
+}
+function graderRecordStatus(rec){
+  if(graderRecordDone(rec))return "done";
+  if(rec.key===state.grader.selectedKey)return "active";
+  return "pending";
+}
+function graderStatusText(statusKey){
+  return statusKey==="done"?t("completed"):statusKey==="active"?t("inProgress"):t("notCompleted");
+}
+function graderQuestionPoints(detail,rec){
+  const points=Number(detail&&detail.score)||0;
+  if(points>0)return points;
+  const total=Number(rec&&rec.totalScore)||0;
+  const count=(rec&&Array.isArray(rec.details)&&rec.details.length)||1;
+  return total>0?total/count:0;
+}
+function computeGraderTotal(rec){
+  let total=0;
+  (rec.details||[]).forEach((d)=>{
+    if(d.subjective||d.type==="short"){
+      total+=Math.max(0,Number(d.gradeScore)||0);
+    }else{
+      total+=d.isCorrect?graderQuestionPoints(d,rec):0;
+    }
+  });
+  return Math.round(total*100)/100;
+}
+function normalizeGraderRecord(raw,source){
+  const details=(Array.isArray(raw.details)?raw.details:(raw.result&&Array.isArray(raw.result.details)?raw.result.details:[])).map((d)=>Object.assign({},d,{graded:d.graded===true||d.gradeScore!=null,gradeScore:d.gradeScore!=null?Number(d.gradeScore):null,comment:d.comment||""}));
+  const time=Number(raw.time)||Date.parse(raw.submittedAt||"")||0;
+  const key=source+":"+(raw.id||((raw.uid||"")+"|"+time));
+  const record={key:key,id:raw.id||"",name:raw.name||"",uid:raw.uid||"",examTitle:raw.examTitle||"",subject:raw.subject||"",time:time,score:raw.score,totalScore:raw.totalScore,details:details,graded:raw.graded===true,submitted:raw.submitted!==false,source:source,raw:raw};
+  record.graded=raw.graded===true||graderRecordDone(record);
+  return record;
+}
+function getGraderSelected(){
+  const records=state.grader.records||[];
+  return records.find((r)=>r.key===state.grader.selectedKey)||records[0]||null;
+}
+function ensureGraderWindow(){
+  let win=$("graderWindow");
+  if(win)return win;
+  win=document.createElement("div");
+  win.id="graderWindow";
+  win.className="grader-window";
+  win.innerHTML='<div class="grader-head" id="graderDrag"><div class="grader-title-wrap"><div class="grader-title" id="graderTitle"></div><div class="grader-subtitle" id="graderSubtitle"></div></div><div class="grader-head-actions"><button type="button" class="grader-icon-btn" id="graderMinimize" title="'+esc(t("graderMinimize"))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></button><button type="button" class="grader-icon-btn" id="graderClose" title="'+esc(t("graderClose"))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button></div></div><div class="grader-tabs" id="graderTabs"></div><div class="grader-content" id="graderContent"></div>';
+  document.body.appendChild(win);
+  $("graderClose").onclick=closeGraderWindow;
+  $("graderMinimize").onclick=()=>win.classList.toggle("minimized");
+  const head=$("graderDrag");
+  let drag=false,sx=0,sy=0,ox=0,oy=0;
+  head.addEventListener("pointerdown",(e)=>{
+    if(e.target.closest("button"))return;
+    const rect=win.getBoundingClientRect();
+    drag=true;sx=e.clientX;sy=e.clientY;ox=rect.left;oy=rect.top;
+    win.style.right="auto";
+    try{head.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  head.addEventListener("pointermove",(e)=>{
+    if(!drag)return;
+    const w=win.offsetWidth;
+    win.style.left=Math.max(8,Math.min(window.innerWidth-w-8,ox+e.clientX-sx))+"px";
+    win.style.top=Math.max(8,Math.min(window.innerHeight-60,oy+e.clientY-sy))+"px";
+  });
+  head.addEventListener("pointerup",()=>{drag=false;});
+  head.addEventListener("pointercancel",()=>{drag=false;});
+  return win;
+}
+function openGraderWindow(){
+  const win=ensureGraderWindow();
+  win.classList.add("open");
+  win.classList.remove("minimized");
+  if(win.style.left===""){win.style.top="82px";win.style.right="24px";}
+  state.grader.open=true;
+  state.grader.tab="students";
+  renderGraderWindow();
+  loadGraderData();
+}
+function closeGraderWindow(){
+  const win=$("graderWindow");
+  if(win)win.classList.remove("open");
+  state.grader.open=false;
+}
+function renderGraderWindow(){
+  const win=ensureGraderWindow();
+  if(!win)return;
+  $("graderTitle").textContent=t("graderTitle");
+  $("graderSubtitle").textContent=githubConfigured()?("GitHub · "+(state.appData.settings.githubOwner||"")+"/"+(state.appData.settings.githubRepo||"")):t("archiveDesc");
+  const tabs=[["students","graderStudents"],["logs","graderLogs"]];
+  $("graderTabs").innerHTML=tabs.map((item)=>'<button type="button" class="grader-tab'+(state.grader.tab===item[0]?" active":"")+'" data-tab="'+item[0]+'">'+t(item[1])+'</button>').join("")+'<button type="button" class="grader-refresh" id="graderRefresh">'+t("graderRefresh")+'</button>';
+  $("graderTabs").querySelectorAll("[data-tab]").forEach((btn)=>{
+    btn.onclick=()=>{
+      state.grader.tab=btn.dataset.tab;
+      renderGraderWindow();
+      if(state.grader.tab==="logs")loadGraderLogs();
+    };
+  });
+  $("graderRefresh").onclick=()=>{loadGraderData();if(state.grader.tab==="logs")loadGraderLogs();};
+  const content=$("graderContent");
+  if(state.grader.loading){content.innerHTML='<div class="grader-placeholder">'+t("graderLoading")+'</div>';return;}
+  if(state.grader.tab==="logs"){content.innerHTML=renderGraderLogsHtml();return;}
+  content.innerHTML=renderGraderStudentsHtml();
+  content.querySelectorAll(".grader-student").forEach((btn)=>{
+    btn.onclick=()=>{state.grader.selectedKey=btn.dataset.key;renderGraderWindow();};
+  });
+  const save=$("graderSave");
+  if(save)save.onclick=saveGraderGrade;
+  const upload=$("graderUploadOne");
+  if(upload)upload.onclick=()=>{const rec=getGraderSelected();if(rec)uploadArchiveToGithub(rec);};
+  const exportBtn=$("graderExport");
+  if(exportBtn)exportBtn.onclick=exportGraderGrades;
+}
+function renderGraderStudentsHtml(){
+  const records=state.grader.records||[];
+  let left='<div class="grader-list">';
+  if(!records.length){left+='<div class="grader-placeholder">'+t("graderEmpty")+'</div>';}
+  records.forEach((rec)=>{
+    const status=graderRecordStatus(rec);
+    const selected=rec.key===state.grader.selectedKey?" active":"";
+    left+='<button type="button" class="grader-student'+selected+'" data-key="'+esc(rec.key)+'"><div class="grader-student-name">'+esc(rec.name||t("unknown"))+'</div><div class="grader-student-meta">'+esc(rec.uid||"")+' · '+esc(rec.examTitle||"")+'</div><span class="grader-badge '+status+'">'+esc(graderStatusText(status))+'</span></button>';
+  });
+  left+='</div>';
+  const rec=getGraderSelected();
+  if(!rec)return '<div class="grader-layout">'+left+'<div class="grader-detail"><div class="grader-placeholder">'+t("graderSelect")+'</div></div></div>';
+  const status=graderRecordStatus(rec);
+  const details=rec.details||[];
+  const subjective=details.filter((d)=>d.subjective||d.type==="short");
+  const objective=details.filter((d)=>!(d.subjective||d.type==="short"));
+  const correctCount=objective.filter((d)=>d.isCorrect).length;
+  const gradedCount=subjective.filter((d)=>d.graded).length;
+  let right='<div class="grader-detail-head"><div><div class="grader-detail-name">'+esc(rec.name||t("unknown"))+'</div><div class="grader-detail-meta">'+esc(rec.uid||"")+' · '+esc(rec.examTitle||"")+'</div></div><span class="grader-badge '+status+'">'+esc(graderStatusText(status))+'</span></div>';
+  right+='<div class="grader-stats"><div class="grader-stat"><span>'+t("graderObjective")+'</span><b>'+correctCount+' / '+objective.length+'</b></div><div class="grader-stat"><span>'+t("graderSubjective")+'</span><b>'+gradedCount+' / '+subjective.length+'</b></div><div class="grader-stat"><span>'+t("graderTotal")+'</span><b>'+(rec.score==null?"-":esc(rec.score))+' / '+(rec.totalScore==null?"-":esc(rec.totalScore))+'</b></div></div>';
+  if(rec.submitted===false){
+    right+='<div class="grader-placeholder">'+t("graderArchiveMissing")+'</div>';
+  }else if(!details.length){
+    right+='<div class="grader-placeholder">'+t("graderNoDetails")+'</div>';
+  }else{
+    right+='<div class="grader-questions">';
+    details.forEach((d,idx)=>{
+      const sub=d.subjective||d.type==="short";
+      const qStatus=sub?(d.graded?"done":"pending"):(d.isCorrect?"done":"wrong");
+      const qStatusText=sub?graderStatusText(qStatus):(d.isCorrect?t("correct"):t("incorrect"));
+      right+='<div class="grader-question'+(sub?" subjective":"")+'"><div class="grader-q-head"><span class="grader-q-no">'+(idx+1)+'</span><span class="grader-q-type">'+esc(typeLabel(d.type))+'</span><span class="grader-badge '+qStatus+'">'+esc(qStatusText)+'</span></div><div class="grader-q-title">'+esc(d.title||"")+'</div><div class="grader-answer"><span>'+t("yourAnswer",'')+'</span><b>'+esc(d.userAnswerText!=null?d.userAnswerText:formatAnswer(d.userAnswer,d.type))+'</b></div>';
+      if(sub){
+        const points=Math.round(graderQuestionPoints(d,rec)*100)/100;
+        right+='<div class="grader-grade-row"><label>'+t("graderScore")+'</label><input type="number" min="0" max="'+points+'" step="0.5" class="grader-score" id="graderScore_'+idx+'" value="'+(d.gradeScore!=null?esc(d.gradeScore):"")+'" placeholder="0 - '+points+'"><textarea class="grader-comment" id="graderComment_'+idx+'" rows="2" placeholder="'+esc(t("graderComment"))+'">'+esc(d.comment||"")+'</textarea></div>';
+      }
+      right+='</div>';
+    });
+    right+='</div>';
+  }
+  right+='<div class="grader-detail-actions"><button type="button" class="btn btn-primary btn-sm" id="graderSave">'+t("graderSaveGrade")+'</button><button type="button" class="btn btn-secondary btn-sm" id="graderUploadOne"'+(githubConfigured()?"":" disabled")+'>'+t("uploadArchive")+'</button><button type="button" class="btn btn-secondary btn-sm" id="graderExport">'+t("graderExport")+'</button></div>';
+  return '<div class="grader-layout">'+left+'<div class="grader-detail">'+right+'</div></div>';
+}
+function renderGraderLogsHtml(){
+  const logs=state.grader.logs||[];
+  if(!logs.length)return '<div class="grader-placeholder">'+t("graderLogEmpty")+'</div>';
+  return '<div class="grader-logs">'+logs.map((item)=>'<div class="grader-log"><div class="grader-log-head"><b>'+esc(item.name||"")+'</b><span>'+esc(item.time||"")+'</span></div><pre>'+esc(item.text||"")+'</pre></div>').join("")+'</div>';
+}
+function persistGraderRecord(rec){
+  const records=loadArchiveRecords();
+  const payload=Object.assign({},rec.raw||{},{id:rec.id||rec.raw&&rec.raw.id||Date.now().toString(36),time:rec.time||Date.now(),name:rec.name,uid:rec.uid,examTitle:rec.examTitle,subject:rec.subject,score:rec.score,totalScore:rec.totalScore,graded:rec.graded,details:rec.details});
+  const idx=records.findIndex((item)=>item.id&&payload.id&&item.id===payload.id);
+  if(idx>=0)records[idx]=payload;else records.unshift(payload);
+  setStoredJson("examArchiveRecords",records);
+  rec.id=payload.id;
+  rec.raw=payload;
+}
+function saveGraderGrade(){
+  const rec=getGraderSelected();
+  if(!rec)return;
+  (rec.details||[]).forEach((d,idx)=>{
+    if(!(d.subjective||d.type==="short"))return;
+    const scoreEl=$("graderScore_"+idx);
+    const commentEl=$("graderComment_"+idx);
+    const value=scoreEl&&scoreEl.value!==""?Math.max(0,Number(scoreEl.value)):null;
+    d.gradeScore=value===null||isNaN(value)?null:value;
+    d.graded=d.gradeScore!=null;
+    d.comment=commentEl?commentEl.value:"";
+  });
+  rec.graded=graderRecordDone(rec);
+  rec.score=computeGraderTotal(rec);
+  persistGraderRecord(rec);
+  renderGraderWindow();
+  showToast(t("graderGradeSaved"),"success");
+}
+function exportGraderGrades(){
+  const payload=(state.grader.records||[]).map((rec)=>({name:rec.name,uid:rec.uid,examTitle:rec.examTitle,score:rec.score,totalScore:rec.totalScore,graded:rec.graded,details:(rec.details||[]).map((d)=>({title:d.title,type:d.type,userAnswer:d.userAnswer,isCorrect:d.isCorrect,gradeScore:d.gradeScore,comment:d.comment,graded:d.graded}))}));
+  downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),"grades.json");
+}
+async function githubListDir(path){
+  const ref=encodeURIComponent(state.appData.settings.githubBranch||"main");
+  const res=await fetch(githubApiUrl(path)+"?ref="+ref,{headers:githubHeaders()});
+  if(res.status===404)return [];
+  if(!res.ok)throw new Error("GitHub "+res.status);
+  const items=await res.json();
+  return Array.isArray(items)?items:[];
+}
+async function fetchGithubArchives(){
+  const items=await githubListDir(githubBasePath()+"/archives");
+  const out=[];
+  for(const item of items.slice(0,200)){
+    if(item.type!=="file"||!/\.json$/i.test(item.name||""))continue;
+    try{
+      let text="";
+      if(item.download_url){const raw=await fetch(item.download_url);if(raw.ok)text=await raw.text();}
+      if(!text&&item.url){const res=await fetch(item.url,{headers:githubHeaders()});if(res.ok){const info=await res.json();text=b64DecodeUnicode(info.content||"");}}
+      if(text)out.push(JSON.parse(text));
+    }catch(e){}
+  }
+  if(!out.length){
+    const students=await githubListDir(githubBasePath()+"/students");
+    for(const item of students.slice(0,200)){
+      if(item.type!=="file"||!/\.json$/i.test(item.name||""))continue;
+      try{
+        let text="";
+        if(item.download_url){const raw=await fetch(item.download_url);if(raw.ok)text=await raw.text();}
+        if(!text&&item.url){const res=await fetch(item.url,{headers:githubHeaders()});if(res.ok){const info=await res.json();text=b64DecodeUnicode(info.content||"");}}
+        if(!text)continue;
+        const parsed=JSON.parse(text);
+        out.push(Object.assign({},parsed.result||{},{name:parsed.name,uid:parsed.uid,examTitle:parsed.examTitle,score:parsed.score,totalScore:parsed.totalScore,submittedAt:parsed.submittedAt,details:parsed.details||(parsed.result&&parsed.result.details)}));
+      }catch(e){}
+    }
+  }
+  return out;
+}
+async function loadGraderData(){
+  state.grader.loading=true;
+  renderGraderWindow();
+  const records=loadArchiveRecords().map((r)=>normalizeGraderRecord(r,"local"));
+  if(githubConfigured()){
+    try{
+      const remote=await fetchGithubArchives();
+      remote.forEach((r)=>{
+        const rec=normalizeGraderRecord(r,"remote");
+        if(!records.some((item)=>item.key===rec.key||(item.uid&&rec.uid&&item.uid===rec.uid&&item.time===rec.time)))records.push(rec);
+      });
+      const roster=await loadRoster();
+      (roster.students||[]).forEach((student)=>{
+        if(student.submitted)return;
+        const key="roster:"+String(student.uid||"");
+        if(records.some((item)=>item.key===key||item.uid===student.uid))return;
+        records.push({key:key,id:"",name:student.name||"",uid:student.uid||"",examTitle:"",subject:"",time:0,score:null,totalScore:null,details:[],graded:false,submitted:false,source:"roster",raw:null});
+      });
+    }catch(e){showToast(t("graderLoadFail")+": "+(e&&e.message?e.message:""),"warn");}
+  }
+  records.sort((a,b)=>b.time-a.time);
+  state.grader.records=records;
+  if(!records.some((r)=>r.key===state.grader.selectedKey))state.grader.selectedKey=records[0]?records[0].key:"";
+  state.grader.loading=false;
+  renderGraderWindow();
+}
+async function loadGraderLogs(){
+  const logs=[];
+  const localText=memoryGet(logStorageKey());
+  if(localText)logs.push({name:t("logTitle"),time:"",text:localText});
+  if(githubConfigured()){
+    try{
+      const items=await githubListDir(githubBasePath()+"/logs");
+      for(const item of items.slice(0,100)){
+        if(item.type!=="file")continue;
+        try{
+          let text="";
+          if(item.download_url){const raw=await fetch(item.download_url);if(raw.ok)text=await raw.text();}
+          if(!text&&item.url){const res=await fetch(item.url,{headers:githubHeaders()});if(res.ok){const info=await res.json();text=b64DecodeUnicode(info.content||"");}}
+          if(text)logs.push({name:item.name,time:"",text:text});
+        }catch(e){}
+      }
+    }catch(e){}
+  }
+  state.grader.logs=logs;
+  if(state.grader.tab==="logs")renderGraderWindow();
+}
+async function updateRosterEntry(record,filePath){
+  const roster=await loadRoster();
+  let entry=roster.students.find((item)=>String(item.uid||"")===String(record.uid||""));
+  if(!entry){entry={name:record.name||"",uid:record.uid||"",submitted:false,file:filePath||"",submittedAt:"",score:null,totalScore:null};roster.students.push(entry);}
+  entry.name=record.name||entry.name||"";
+  entry.submitted=true;
+  entry.submittedAt=new Date(record.time||Date.now()).toISOString();
+  entry.file=filePath||entry.file||"";
+  entry.score=record.score;
+  entry.totalScore=record.totalScore;
+  entry.graded=record.graded===true;
+  roster.updatedAt=new Date().toISOString();
+  await githubPutFile(rosterPath(),JSON.stringify(roster,null,2),"update roster");
+}
+async function uploadArchiveToGithub(rec){
+  if(!rec)return;
+  if(!githubConfigured()){showToast(t("githubNotConfigured"),"warn");return;}
+  try{
+    showToast(t("archiveUploading"),"success");
+    const baseName=safeSegment(rec.name,"student")+"_"+safeSegment(rec.uid||"","uid")+"_"+(rec.time||Date.now());
+    const filePath=githubBasePath()+"/archives/"+baseName+".json";
+    const payload=Object.assign({},rec.raw||{},{id:rec.id||Date.now().toString(36),time:rec.time||Date.now(),name:rec.name,uid:rec.uid,examTitle:rec.examTitle,subject:rec.subject,score:rec.score,totalScore:rec.totalScore,graded:rec.graded,details:rec.details,uploadedAt:new Date().toISOString()});
+    await githubPutFile(filePath,JSON.stringify(payload,null,2),"upload archive "+baseName);
+    await updateRosterEntry(payload,filePath);
+    showToast(t("archiveUploaded"),"success");
+  }catch(e){showToast(t("archiveUploadFailed")+": "+(e&&e.message?e.message:""),"warn");}
+}
+async function uploadAllArchivesToGithub(){
+  if(!githubConfigured()){showToast(t("githubNotConfigured"),"warn");return;}
+  const local=loadArchiveRecords();
+  if(!local.length){showToast(t("archiveEmpty"),"warn");return;}
+  showToast(t("archiveUploading"),"success");
+  let ok=0;
+  for(const raw of local){
+    const rec=normalizeGraderRecord(raw,"local");
+    try{
+      const baseName=safeSegment(rec.name,"student")+"_"+safeSegment(rec.uid||"","uid")+"_"+(rec.time||Date.now());
+      const filePath=githubBasePath()+"/archives/"+baseName+".json";
+      const payload=Object.assign({},raw,{score:rec.score,totalScore:rec.totalScore,graded:rec.graded,details:rec.details,uploadedAt:new Date().toISOString()});
+      await githubPutFile(filePath,JSON.stringify(payload,null,2),"upload archive "+baseName);
+      await updateRosterEntry(payload,filePath);
+      ok++;
+    }catch(e){}
+  }
+  showToast(ok?t("archiveUploaded")+" ("+ok+")":t("archiveUploadFailed"),ok?"success":"warn");
 }
 function studentFileStem(user){
   const name=safeSegment(user&&user.name||"student","student");
@@ -3175,55 +3985,6 @@ async function updateRosterAndStudentFile(record){
   roster.updatedAt=new Date().toISOString();
   await githubPutFile(rosterPath(),JSON.stringify(roster,null,2),"update roster");
   return true;
-}
-function githubGraderHtml(){
-  return [
-    '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>答案批改器</title><style>',
-    ':root{--bg:#0b0b0d;--panel:#141417;--panel2:#1b1b20;--line:#2a2a31;--text:#f4f4f5;--muted:#8b8b95;--accent:#f4f4f5;--ok:#34d399;--bad:#f87171;--warn:#fbbf24}',
-    '*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 500px at 15% -10%,#23232b 0,transparent 60%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh}',
-    '.top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;max-width:1180px;margin:0 auto;padding:42px 24px 18px}.brand h1{margin:0 0 6px;font-size:26px;letter-spacing:-.02em}.brand p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.counter{border:1px solid var(--line);background:var(--panel);padding:8px 12px;border-radius:999px;font-size:12px;color:var(--muted);white-space:nowrap}',
-    'main{max-width:1180px;margin:0 auto;padding:0 24px 60px}.drop{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:160px;border:1px dashed #3a3a44;border-radius:18px;background:linear-gradient(180deg,#17171b,#121215);cursor:pointer;transition:.2s;margin-bottom:18px}.drop:hover,.drop.over{border-color:#777;background:#1b1b20}.drop b{font-size:15px}.drop span{font-size:12px;color:var(--muted)}.drop input{display:none}.pick{margin-top:6px;border:0;border-radius:10px;background:var(--accent);color:#111;padding:10px 16px;font-weight:700;cursor:pointer}',
-    '.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.stat span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.stat b{font-size:22px;letter-spacing:-.02em}',
-    '.student{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}.student-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#18181d,#141417)}.student-head h2{margin:0;font-size:16px}.student-head h2 em{font-style:normal;color:var(--muted);font-weight:500;font-size:12px;margin-left:8px}.student-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.pill{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);white-space:nowrap}',
-    '.questions{padding:6px 20px 12px}.q{padding:16px 0;border-top:1px solid #202026}.q:first-child{border-top:0}.q-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}.q-index{width:24px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:var(--panel2);border:1px solid var(--line);font-size:11px;color:var(--muted)}.q-type{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:3px 7px;border-radius:6px}.q-status{margin-left:auto;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}.q-status.ok{color:var(--ok);background:rgba(52,211,153,.1)}.q-status.bad{color:var(--bad);background:rgba(248,113,113,.1)}.q-status.pending{color:var(--warn);background:rgba(251,191,36,.1)}.q-title{font-size:14px;line-height:1.6;margin:2px 0 8px}.answer{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.6}.answer b{color:var(--text);font-weight:500;word-break:break-word}',
-    '.q.sub{background:rgba(251,191,36,.035);margin:0 -20px;padding:16px 20px;border-left:2px solid rgba(251,191,36,.5)}.grade{display:grid;grid-template-columns:110px 1fr;gap:8px;margin-top:10px}.grade input,.grade textarea{width:100%;background:#101013;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 10px;font:inherit;font-size:12px;outline:none}.grade textarea{min-height:54px;resize:vertical}.grade input:focus,.grade textarea:focus{border-color:#555}',
-    '.toolbar{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:16px}.export{border:0;border-radius:11px;background:var(--accent);color:#111;padding:11px 18px;font-weight:800;cursor:pointer}.export:disabled{opacity:.4;cursor:not-allowed}.status{font-size:12px;color:var(--muted)}.empty{padding:56px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}',
-    '@media(max-width:760px){.top{padding-top:26px;align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.grade{grid-template-columns:1fr}.student-head{align-items:flex-start;flex-direction:column}.questions{padding:4px 14px 10px}.q.sub{margin:0 -14px;padding:16px 14px}}',
-    '</style></head><body>',
-    '<div class="top"><div class="brand"><h1>答案批改器</h1><p>导入考生成绩 .js 文件，查看作答并录入主观题得分。</p></div><div class="counter" id="counter">0 份成绩</div></div>',
-    '<main><div class="drop" id="drop"><b>拖拽成绩文件到这里</b><span>支持多个 .js 文件，来自考试系统导出</span><button class="pick" id="pick" type="button">选择成绩文件</button><input id="file" type="file" accept=".js" multiple></div>',
-    '<div class="stats"><div class="stat"><span>考生</span><b id="statStudents">0</b></div><div class="stat"><span>客观题正确</span><b id="statCorrect">0</b></div><div class="stat"><span>客观题总数</span><b id="statObjective">0</b></div><div class="stat"><span>主观题</span><b id="statSubjective">0</b></div></div>',
-    '<div id="list"><div class="empty">还没有导入成绩文件</div></div><div class="toolbar"><span class="status" id="status"></span><button class="export" id="export" type="button">导出批改结果</button></div></main>',
-    '<script>',
-    'var results=[];',
-    'function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c];});}',
-    'function typeName(t){return {single:"单选题",multiple:"多选题",judge:"判断题",fill:"填空题",short:"自答题"}[t]||t;}',
-    'function answerText(v,t){if(t==="fill")return (Array.isArray(v)?v:[v]).map(function(x){return String(x==null?"":x);}).join(" / ");if(t==="judge")return Number(v)===0?"正确":"错误";if(t==="short")return String(v==null?"":v);if(Array.isArray(v))return v.map(function(i){return String.fromCharCode(65+Number(i));}).join(", ");return String.fromCharCode(65+Number(v));}',
-    'function render(){var list=document.getElementById("list");var students=results.length;var correct=0,objective=0,subjective=0;results.forEach(function(r){(r.details||[]).forEach(function(d){var sub=d.subjective||d.type==="short";if(sub)subjective++;else{objective++;if(d.isCorrect)correct++;}});});document.getElementById("statStudents").textContent=students;document.getElementById("statCorrect").textContent=correct;document.getElementById("statObjective").textContent=objective;document.getElementById("statSubjective").textContent=subjective;document.getElementById("counter").textContent=students+" 份成绩";document.getElementById("export").disabled=!students;if(!students){list.innerHTML=\'<div class="empty">还没有导入成绩文件</div>\';return;}list.innerHTML=results.map(function(r,ri){var rows=(r.details||[]).map(function(d,di){var sub=d.subjective||d.type==="short";var status=sub?\'<span class="q-status pending">待批改</span>\':\'<span class="q-status \'+(d.isCorrect?"ok":"bad")+\'">\'+(d.isCorrect?"正确":"错误")+\'</span>\';var grade=sub?\'<div class="grade"><input class="score" data-r="\'+ri+\'" data-d="\'+di+\'" placeholder="得分"><textarea class="comment" data-r="\'+ri+\'" data-d="\'+di+\'" placeholder="评语"></textarea></div>\':"";return \'<div class="q \'+(sub?"sub":"")+\'"><div class="q-head"><span class="q-index">\'+(di+1)+\'</span><span class="q-type">\'+esc(typeName(d.type))+\'</span>\'+status+\'</div><div class="q-title">\'+esc(d.title)+\'</div><div class="answer"><span>考生答案</span><b>\'+esc(answerText(d.userAnswer,d.type))+\'</b></div>\'+grade+\'</div>\';}).join("");return \'<div class="student"><div class="student-head"><div><h2>\'+esc(r.name||"未命名")+\'<em>\'+esc(r.uid||"")+\'</em></h2><p>\'+esc(r.examTitle||"")+\'</p></div><span class="pill">客观题 \'+((r.details||[]).filter(function(d){return !(d.subjective||d.type==="short");}).filter(function(d){return d.isCorrect;}).length)+\' / \'+((r.details||[]).filter(function(d){return !(d.subjective||d.type==="short");}).length)+\'</span></div><div class="questions">\'+rows+\'</div></div>\';}).join("");}',
-    'function readFiles(files){var arr=Array.prototype.slice.call(files||[]);if(!arr.length)return;var status=document.getElementById("status");status.textContent="正在读取 "+arr.length+" 个文件...";var pending=arr.length;arr.forEach(function(f){var reader=new FileReader();reader.onload=function(){try{var w={};new Function("window",reader.result)(w);if(w.STUDENT_RESULT)results.push(w.STUDENT_RESULT);}catch(err){}pending--;if(!pending){status.textContent="已导入 "+results.length+" 份成绩";render();}};reader.onerror=function(){pending--;if(!pending){status.textContent="部分文件读取失败";render();}};reader.readAsText(f);});}',
-    'document.getElementById("pick").onclick=function(e){e.stopPropagation();document.getElementById("file").click();};document.getElementById("file").onchange=function(e){readFiles(e.target.files);};var drop=document.getElementById("drop");drop.onclick=function(){document.getElementById("file").click();};drop.ondragover=function(e){e.preventDefault();drop.classList.add("over");};drop.ondragleave=function(){drop.classList.remove("over");};drop.ondrop=function(e){e.preventDefault();drop.classList.remove("over");readFiles(e.dataTransfer.files);};',
-    'document.getElementById("export").onclick=function(){var out=results.map(function(r,ri){return {name:r.name,uid:r.uid,examTitle:r.examTitle,items:(r.details||[]).map(function(d,di){var score=document.querySelector(\'.score[data-r="\'+ri+\'"][data-d="\'+di+\'"]\');var comment=document.querySelector(\'.comment[data-r="\'+ri+\'"][data-d="\'+di+\'"]\');return {title:d.title,type:d.type,userAnswer:d.userAnswer,score:score?score.value:"",comment:comment?comment.value:""};})};});var blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="grades.json";a.click();};',
-    '<\/script></body></html>'
-  ].join("");
-}
-function githubLogsHtml(){
-  const s=state.appData.settings;
-  const cfg=JSON.stringify({owner:s.githubOwner,repo:s.githubRepo,branch:s.githubBranch||"main",path:githubBasePath()});
-  return '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>考生日志</title><style>body{margin:0;font-family:system-ui,"Microsoft YaHei",sans-serif;background:#f5f5f7;color:#111}header{padding:18px 24px;background:#111;color:#fff}h1{margin:0;font-size:20px}main{max-width:1100px;margin:0 auto;padding:24px}.card{background:#fff;border:1px solid #e2e2e8;border-radius:10px;padding:16px;margin-bottom:14px}.row{display:flex;gap:8px;flex-wrap:wrap}input{padding:8px;min-width:220px}button{padding:8px 14px}.list{display:flex;flex-direction:column;gap:6px;margin-top:12px}.item{padding:10px;border:1px solid #eee;border-radius:8px;background:#fafafa}.muted{color:#777}</style></head><body><header><h1>考生日志</h1><div>从管理员 GitHub 仓库读取考生上传记录</div></header><main><div class="card"><div class="row"><input id="token" type="password" placeholder="私有仓库读取令牌（公开仓库可留空）"><button id="refresh">刷新</button></div><div id="status" class="muted"></div><div class="list" id="list"></div></div></main><script>var cfg='+cfg+';function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c];});}async function load(){var token=document.getElementById("token").value.trim();var headers={Accept:"application/vnd.github+json"};if(token)headers.Authorization="Bearer "+token;var base="https://api.github.com/repos/"+encodeURIComponent(cfg.owner)+"/"+encodeURIComponent(cfg.repo)+"/contents/"+cfg.path.split("/").map(encodeURIComponent).join("/")+"/results?ref="+encodeURIComponent(cfg.branch);var st=document.getElementById("status");var list=document.getElementById("list");st.textContent="读取中...";try{var res=await fetch(base,{headers:headers});if(!res.ok){st.textContent="读取失败：GitHub "+res.status;return;}var items=await res.json();if(!Array.isArray(items)||!items.length){st.textContent="暂无记录";list.innerHTML="";return;}st.textContent="共 "+items.length+" 条";list.innerHTML=items.map(function(it){return "<div class=\\"item\\"><a href=\\""+esc(it.html_url)+"\\" target=\\"_blank\\">"+esc(it.name)+"</a><div class=\\"muted\\">"+esc(it.size)+" B</div></div>";}).join("");}catch(e){st.textContent="读取失败："+e.message;}}var ghLogsToken="";document.getElementById("refresh").onclick=load;document.getElementById("token").value=ghLogsToken||"";document.getElementById("token").onchange=function(e){ghLogsToken=e.target.value;};load();<\/script></body></html>';
-}
-async function ensureGithubPages(){
-  if(!githubConfigured()){showToast(t("githubNotConfigured"),"warn");return;}
-  showToast(t("githubCreating"),"success");
-  try{
-    const base=githubBasePath();
-    await githubPutFile(base+"/grader.html",githubGraderHtml(),"create grader page");
-    await githubPutFile(base+"/logs.html",githubLogsHtml(),"create logs page");
-    showToast(t("githubPagesCreated"),"success");
-  }catch(e){
-    downloadHtml(githubGraderHtml(),"grader.html");
-    downloadHtml(githubLogsHtml(),"logs.html");
-    showToast(t("githubLocalFallback")+": "+e.message,"warn");
-  }
 }
 async function uploadStudentResultToGithub(){
   if(!githubConfigured()){showToast(t("githubNotConfigured"),"warn");return;}
@@ -3680,6 +4441,18 @@ function bindFullscreenEvents(){
   document.addEventListener("mozfullscreenchange",handler);
   document.addEventListener("MSFullscreenChange",handler);
 }
+function blockCheatKeys(){
+  document.addEventListener("keydown",(e)=>{
+    const k=e.key||"";
+    if(k==="F12"){e.preventDefault();e.stopPropagation();return false;}
+    if((e.ctrlKey||e.metaKey)&&e.shiftKey&&/^[ijc]$/i.test(k)){e.preventDefault();e.stopPropagation();return false;}
+    if((e.ctrlKey||e.metaKey)&&/^u$/i.test(k)){e.preventDefault();e.stopPropagation();return false;}
+  },true);
+  document.addEventListener("contextmenu",(e)=>{e.preventDefault();return false;},true);
+  document.addEventListener("dragstart",(e)=>{e.preventDefault();return false;},true);
+  document.addEventListener("selectstart",(e)=>{const tag=(e.target&&e.target.tagName)||"";if(tag!=="INPUT"&&tag!=="TEXTAREA")e.preventDefault();},true);
+}
+blockCheatKeys();
 function bindEvents(){
   bindFullscreenEvents();
   $("importBtnLabel").onclick=openImportChoice;
@@ -3703,7 +4476,7 @@ function bindEvents(){
     if(state.currentUser==="admin")return;
     passwordPrompt(()=>{state.currentUser="admin";updateRoleUI();applyLang();});
   };
-  $("fileInput").onchange=(e)=>{const f=e.target.files[0];if(f)importDataFromFile(f);e.target.value="";};
+  $("fileInput").onchange=(e)=>{const f=e.target.files[0];if(f){if(/\.zip$/i.test(f.name||""))importZipFile(f);else importDataFromFile(f);}e.target.value="";};
   $("btnNewData").onclick=()=>createNewData();
   $("btnClearData").onclick=()=>{$("dropdown").classList.remove("open");clearAllData();};
   $("btnAdminImport").onclick=()=>{
@@ -3726,7 +4499,7 @@ function bindEvents(){
   $("actQuestions").onclick=()=>openQuestionEditor();
   $("actUsers").onclick=()=>openUserEditor();
   $("actSettings").onclick=()=>openAdminSettings();
-  $("actExport").onclick=()=>exportData();
+  $("actExport").onclick=()=>openExportModal();
   $("btnStartQuiz").onclick=()=>{
     const win=checkExamTimeWindow();
     if(!win.ok&&win.reason==="ended"){showExpiredExamModal();return;}
@@ -3746,6 +4519,7 @@ function bindEvents(){
     if(state.quiz.currentIndex<state.quiz.questions.length-1){state.quiz.currentIndex++;updateQuizUI();}
   };
   $("btnSubmit").onclick=()=>submitQuiz(false);
+  $("btnQList").onclick=openQuestionPicker;
   $("btnExitQuiz").onclick=()=>{confirmDialog(t("exitQuiz"),t("exitQuizConfirm"),t("confirm"),t("cancel"),restartFlow);};
   $("btnCancelWaiting").onclick=()=>{hideWaitingOverlay();restartFlow();};
   $("btnEnterFullscreen").onclick=()=>{
@@ -3779,7 +4553,7 @@ function bindEvents(){
   $("actArchive").onclick=openArchive;
   $("actAI").onclick=openAIModal;
   $("actCloud").onclick=openCloudModal;
-  $("actGrade").onclick=()=>openGithubPage("grader.html");
+  $("actGrade").onclick=()=>openGraderWindow();
   $("btnCloudImport").onclick=openCloudModal;
   $("btnCloudUser").onclick=openCloudModal;
   $("btnLog").onclick=openLogModal;
@@ -3792,6 +4566,297 @@ applyLang();
 bindEvents();
 initCustomSelects();
 
+const ZIP_CRC_TABLE=(()=>{const table=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);table[n]=c>>>0;}return table;})();
+function zipCrc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=ZIP_CRC_TABLE[(c^bytes[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function bytesToBase64(bytes){let bin="";const step=0x8000;for(let i=0;i<bytes.length;i+=step){bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+step));}return btoa(bin);}
+function base64ToBytes(text){const bin=atob(text);const out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
+function mimeFromName(name){const ext=String(name||"").split(".").pop().toLowerCase();const map={png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",gif:"image/gif",webp:"image/webp",svg:"image/svg+xml",bmp:"image/bmp",mp3:"audio/mpeg",wav:"audio/wav",ogg:"audio/ogg",m4a:"audio/mp4",aac:"audio/aac",flac:"audio/flac",mp4:"video/mp4",webm:"video/webm",ogv:"video/ogg",mov:"video/quicktime",m4v:"video/mp4"};return map[ext]||"application/octet-stream";}
+function extFromMime(mime){const map={"image/png":"png","image/jpeg":"jpg","image/gif":"gif","image/webp":"webp","image/svg+xml":"svg","image/bmp":"bmp","audio/mpeg":"mp3","audio/wav":"wav","audio/ogg":"ogg","audio/mp4":"m4a","audio/aac":"aac","audio/flac":"flac","video/mp4":"mp4","video/webm":"webm","video/ogg":"ogv","video/quicktime":"mov"};return map[String(mime||"").toLowerCase()]||"bin";}
+function dataUrlParts(url){const m=/^data:([^;,]*)(;base64)?,([\s\S]*)$/.exec(String(url||""));if(!m)return null;return {mime:m[1]||"application/octet-stream",base64:!!m[2],body:m[3]};}
+const mediaBlobCache=new Map();
+function mediaSrc(value){
+  const raw=String(value||"");
+  if(!/^data:/i.test(raw))return raw;
+  if(mediaBlobCache.has(raw))return mediaBlobCache.get(raw);
+  try{
+    const parts=dataUrlParts(raw);
+    const bytes=dataUrlBytes(raw);
+    const url=URL.createObjectURL(new Blob([bytes],{type:(parts&&parts.mime)||"application/octet-stream"}));
+    mediaBlobCache.set(raw,url);
+    return url;
+  }catch(err){return raw;}
+}
+function dataUrlBytes(url){const parts=dataUrlParts(url);if(!parts)return null;if(parts.base64)return base64ToBytes(parts.body);return new TextEncoder().encode(decodeURIComponent(parts.body));}
+async function sha256Hex(bytes){if(window.crypto&&crypto.subtle){const digest=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(digest)).map((b)=>b.toString(16).padStart(2,"0")).join("");}return zipCrc32(bytes).toString(16).padStart(8,"0")+bytes.length.toString(16);}
+async function unzipEntries(buffer){
+  const u8=new Uint8Array(buffer);
+  const dv=new DataView(buffer);
+  let eocd=-1;
+  for(let i=u8.length-22;i>=0&&i>=u8.length-65558;i--){
+    if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}
+  }
+  if(eocd<0)throw new Error("ZIP");
+  const count=dv.getUint16(eocd+10,true);
+  let offset=dv.getUint32(eocd+16,true);
+  const out=[];
+  for(let n=0;n<count;n++){
+    if(dv.getUint32(offset,true)!==0x02014b50)break;
+    const method=dv.getUint16(offset+10,true);
+    const csize=dv.getUint32(offset+20,true);
+    const nameLen=dv.getUint16(offset+28,true);
+    const extraLen=dv.getUint16(offset+30,true);
+    const commentLen=dv.getUint16(offset+32,true);
+    const local=dv.getUint32(offset+42,true);
+    const name=new TextDecoder("utf-8").decode(u8.subarray(offset+46,offset+46+nameLen));
+    const lnameLen=dv.getUint16(local+26,true);
+    const lextraLen=dv.getUint16(local+28,true);
+    const start=local+30+lnameLen+lextraLen;
+    const raw=u8.slice(start,start+csize);
+    let data=raw;
+    if(method===8){
+      if(typeof DecompressionStream==="undefined")throw new Error("DecompressionStream");
+      const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      data=new Uint8Array(await new Response(stream).arrayBuffer());
+    }else if(method!==0){
+      throw new Error("compression");
+    }
+    out.push({name:name,data:data});
+    offset+=46+nameLen+extraLen+commentLen;
+  }
+  return out;
+}
+function zipBuild(entries){
+  const enc=new TextEncoder();
+  const locals=[];
+  const centrals=[];
+  let offset=0;
+  entries.forEach((entry)=>{
+    const name=enc.encode(entry.name);
+    const data=entry.data instanceof Uint8Array?entry.data:new Uint8Array(entry.data);
+    const crc=zipCrc32(data);
+    const lh=new Uint8Array(30+name.length);
+    const lv=new DataView(lh.buffer);
+    lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x0800,true);lv.setUint16(8,0,true);lv.setUint16(10,0,true);lv.setUint16(12,0,true);lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);lv.setUint16(26,name.length,true);lv.setUint16(28,0,true);
+    lh.set(name,30);
+    locals.push(lh,data);
+    const ch=new Uint8Array(46+name.length);
+    const cv=new DataView(ch.buffer);
+    cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x0800,true);cv.setUint16(10,0,true);cv.setUint16(12,0,true);cv.setUint16(14,0,true);cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);cv.setUint16(28,name.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,offset,true);
+    ch.set(name,46);
+    centrals.push(ch);
+    offset+=lh.length+data.length;
+  });
+  const centralSize=centrals.reduce((sum,c)=>sum+c.length,0);
+  const eocd=new Uint8Array(22);
+  const ev=new DataView(eocd.buffer);
+  ev.setUint32(0,0x06054b50,true);ev.setUint16(8,entries.length,true);ev.setUint16(10,entries.length,true);ev.setUint32(12,centralSize,true);ev.setUint32(16,offset,true);
+  return new Blob(locals.concat(centrals,[eocd]),{type:"application/zip"});
+}
+async function parseZipPackage(buffer,source,password){
+  let entries=await unzipEntries(buffer);
+  if(entries.length===1&&/\.zip$/i.test(entries[0].name)){const inner=entries[0].data;entries=await unzipEntries(inner.buffer.slice(inner.byteOffset,inner.byteOffset+inner.byteLength));}
+  const manifestEntry=entries.find((entry)=>entry.name==="manifest.json");
+  let manifest=null;
+  if(manifestEntry){try{manifest=JSON.parse(new TextDecoder().decode(manifestEntry.data));}catch(err){}}
+  if(manifest&&manifest.encrypted){
+    if(!password)throw Object.assign(new Error("password"),{needsPassword:true});
+    const key=await deriveAesKey(password);
+    const plain=[];
+    try{
+      for(const entry of entries){
+        if(entry.name==="manifest.json")continue;
+        plain.push({name:entry.name,data:await decryptBytes(key,entry.data)});
+      }
+    }catch(err){throw Object.assign(new Error("password"),{wrongPassword:true});}
+    const idx=plain.find((entry)=>entry.name==="index.json");
+    if(idx){
+      const mapping=JSON.parse(new TextDecoder().decode(idx.data));
+      plain.forEach((entry)=>{if(mapping[entry.name])entry.name=mapping[entry.name];});
+      entries=plain.filter((entry)=>entry.name!=="index.json");
+    }else entries=plain;
+  }
+  const decoder=new TextDecoder("utf-8");
+  const map=new Map();
+  entries.forEach((entry)=>map.set(entry.name.replace(/^\.?\//,""),entry.data));
+  const readJson=(name)=>{const data=map.get(name);if(!data)return null;try{return JSON.parse(decoder.decode(data));}catch(err){return null;}};
+  const dataJson=readJson("data.json")||{};
+  const customize=readJson("customize.json")||{};
+  const problem=readJson("problem.json");
+  const users=readJson("users.json")||dataJson.users||[];
+  const media=new Map();
+  entries.forEach((entry)=>{
+    if(!/^files\//i.test(entry.name))return;
+    const base=entry.name.replace(/^.*\//,"").toLowerCase();
+    media.set(base,entry.data);
+    media.set(base.replace(/\.[^.]+$/,""),entry.data);
+  });
+  const resolve=(ref)=>{
+    if(!ref)return "";
+    const value=String(ref).trim();
+    if(!value)return "";
+    if(/^(https?:|data:|blob:)/i.test(value))return value;
+    const base=value.replace(/^.*\//,"").toLowerCase();
+    const bytes=media.get(base)||media.get(base.replace(/\.[^.]+$/,""));
+    if(!bytes)return value;
+    return "data:"+mimeFromName(base)+";base64,"+bytesToBase64(bytes);
+  };
+  const rawQuestions=Array.isArray(problem)?problem:(problem&&Array.isArray(problem.questions)?problem.questions:[]);
+  const questions=rawQuestions.map((q)=>{
+    if(!q||typeof q!=="object")return q;
+    const copy=Object.assign({},q);
+    copy.image=resolve(q.image);
+    copy.audio=resolve(q.audio);
+    copy.video=resolve(q.video);
+    if(Array.isArray(q.optionImages))copy.optionImages=q.optionImages.map(resolve);
+    if(Array.isArray(q.optionAudios))copy.optionAudios=q.optionAudios.map(resolve);
+    return copy;
+  });
+  const settings=Object.assign({},(customize&&customize.settings)?customize.settings:customize,dataJson.settings||{});
+  return {admin:dataJson.admin||customize.admin||{name:"Administrator",password:"password"},settings:settings,questions:questions,users:users};
+}
+function promptZipPassword(callback){
+  openModal('<h2>'+t("importPasswordTitle")+'</h2><p class="modal-tip">'+t("importPasswordHint")+'</p><div class="form-group"><input id="zipPwd" type="password" placeholder="FES-XXXXXXXX"></div><div class="modal-actions"><button class="btn btn-secondary" id="zipPwdCancel">'+t("cancel")+'</button><button class="btn btn-primary" id="zipPwdOk">'+t("confirm")+'</button></div>',false);
+  $("zipPwd").value=state.exportPassword||"";
+  $("zipPwdOk").onclick=()=>{const value=$("zipPwd").value;closeModal();callback(value);};
+  $("zipPwdCancel").onclick=()=>closeModal();
+  setTimeout(()=>{const el=$("zipPwd");if(el)el.focus();},50);
+}
+async function importZipFile(file,password){
+  if(!file)return;
+  try{
+    const data=await parseZipPackage(await file.arrayBuffer(),file.name,password);
+    if(!isValidExamData(data)){showToast(t("importFail"),"warn");return;}
+    loadData(data);
+    state.remoteUrl="";
+    state.sessionKey="zip:"+(file.name||"package");
+    showToast(t("importSuccess"),"success");
+  }catch(err){
+    if(err&&err.needsPassword){promptZipPassword((value)=>importZipFile(file,value));return;}
+    if(err&&err.wrongPassword){showToast(t("passwordWrong"),"warn");promptZipPassword((value)=>importZipFile(file,value));return;}
+    showToast(t("importFail")+" "+(err&&err.message?err.message:""),"warn");
+  }
+}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function isLocalMedia(value){return /^data:/i.test(String(value||""));}
+function hasLocalMedia(){
+  return state.appData.questions.some((q)=>isLocalMedia(q.image)||isLocalMedia(q.audio)||isLocalMedia(q.video)||(q.optionImages||[]).some(isLocalMedia)||(q.optionAudios||[]).some(isLocalMedia)||(q.optionVideos||[]).some(isLocalMedia));
+}
+async function deriveAesKey(password){
+  const enc=new TextEncoder();
+  const base=await crypto.subtle.importKey("raw",enc.encode(String(password||"")),{name:"PBKDF2"},false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:enc.encode("Fuey-Exam-System"),iterations:120000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function encryptBytes(key,bytes){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,bytes);
+  const out=new Uint8Array(4+12+cipher.byteLength);
+  out.set([70,69,83,49],0);
+  out.set(iv,4);
+  out.set(new Uint8Array(cipher),16);
+  return out;
+}
+async function decryptBytes(key,bytes){
+  if(!bytes||bytes.length<17||bytes[0]!==70||bytes[1]!==69||bytes[2]!==83||bytes[3]!==49)return bytes;
+  const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.slice(4,16)},key,bytes.slice(16));
+  return new Uint8Array(plain);
+}
+async function packagePassword(){
+  const seed=[state.appData.admin.name||"",state.appData.admin.password||"",state.appData.settings.subject||"",state.appData.settings.examTitle||""].join("|");
+  if(!(window.crypto&&crypto.subtle))return "FES-"+zipCrc32(new TextEncoder().encode(seed)).toString(16).toUpperCase().padStart(8,"0").repeat(8);
+  const hash=await sha256Hex(new TextEncoder().encode(seed));
+  return "FES-"+hash.toUpperCase();
+}
+async function openExportModal(){
+  const local=hasLocalMedia();
+  const modeHtml='<div class="radio-row"><label class="radio-option"><input type="radio" name="exportMode" value="zip" checked><span>'+t("exportModeZip")+'</span></label><label class="radio-option"'+ (local?' style="opacity:.5"':'') +'><input type="radio" name="exportMode" value="data"'+ (local?' disabled':'') +'><span>'+t("exportModeData")+'</span></label></div>';
+  const encryptHtml='<label class="checkbox-row" id="exportEncryptRow"><input type="checkbox" id="exportEncrypt"><span>'+t("exportEncrypt")+'</span></label><div class="form-hint">'+t("exportPasswordHint")+'</div>';
+  openModal('<h2>'+t("exportModeTitle")+'</h2>'+modeHtml+encryptHtml+(local?'<p class="form-hint">'+t("exportLocalMediaHint")+'</p>':'')+'<div class="modal-actions"><button class="btn btn-secondary" id="exportCancel">'+t("cancel")+'</button><button class="btn btn-primary" id="exportDo">'+t("confirm")+'</button></div>',false);
+  const syncEncrypt=()=>{
+    const checked=document.querySelector('input[name="exportMode"]:checked');
+    const zip=!checked||checked.value==="zip";
+    $("exportEncryptRow").style.display=zip?"flex":"none";
+  };
+  document.querySelectorAll('input[name="exportMode"]').forEach((el)=>{el.onchange=syncEncrypt;});
+  syncEncrypt();
+  $("exportCancel").onclick=closeModal;
+  $("exportDo").onclick=async()=>{
+    const checked=document.querySelector('input[name="exportMode"]:checked');
+    const mode=local?"zip":(checked?checked.value:"zip");
+    const encrypt=mode==="zip"&&$("exportEncrypt").checked;
+    closeModal();
+    if(mode==="data")exportData();
+    else exportPackage(encrypt,encrypt?await packagePassword():"");
+  };
+}
+async function exportPackage(encrypt,password){
+  try{
+    const files=[];
+    const listing=[];
+    const used=new Set();
+    const pack=async(ref,folder)=>{
+      const value=String(ref||"").trim();
+      if(!/^data:/i.test(value))return value;
+      const bytes=dataUrlBytes(value);
+      if(!bytes)return value;
+      const parts=dataUrlParts(value);
+      const mime=parts&&parts.mime?parts.mime:"application/octet-stream";
+      const hash=await sha256Hex(bytes);
+      const path=folder+"/"+hash+"."+extFromMime(mime);
+      if(!used.has(path)){
+        used.add(path);
+        files.push({name:"files/"+path,data:bytes});
+        listing.push({path:"files/"+path,sha256:hash,mime:mime,size:bytes.length});
+      }
+      return path;
+    };
+    const questions=[];
+    for(const q of state.appData.questions){
+      const copy=Object.assign({},q);
+      delete copy._id;
+      copy.image=await pack(q.image,"images");
+      copy.audio=await pack(q.audio,"audios");
+      copy.video=await pack(q.video,"videos");
+      copy.optionImages=[];
+      if(Array.isArray(q.optionImages)){for(const item of q.optionImages)copy.optionImages.push(await pack(item,"images"));}
+      copy.optionAudios=[];
+      if(Array.isArray(q.optionAudios)){for(const item of q.optionAudios)copy.optionAudios.push(await pack(item,"audios"));}
+      copy.optionVideos=[];
+      if(Array.isArray(q.optionVideos)){for(const item of q.optionVideos)copy.optionVideos.push(await pack(item,"videos"));}
+      questions.push(copy);
+    }
+    const enc=new TextEncoder();
+    let entries=files.slice();
+    entries.push({name:"data.json",data:enc.encode(JSON.stringify({admin:state.appData.admin,files:listing},null,2))});
+    entries.push({name:"customize.json",data:enc.encode(JSON.stringify(state.appData.settings,null,2))});
+    entries.push({name:"problem.json",data:enc.encode(JSON.stringify(questions,null,2))});
+    entries.push({name:"users.json",data:enc.encode(JSON.stringify(state.appData.users.map(({_id,...rest})=>rest),null,2))});
+    entries.push({name:"tokens.json",data:enc.encode(JSON.stringify({githubToken:state.appData.settings.githubToken||""},null,2))});
+    let encrypted=false;
+    if(encrypt&&window.crypto&&crypto.subtle){
+      const key=await deriveAesKey(password||await packagePassword());
+      const mapping={};
+      const renamed=[];
+      for(const entry of entries){
+        const encName="f/"+await sha256Hex(new TextEncoder().encode((password||"")+"|"+entry.name))+".bin";
+        mapping[encName]=entry.name;
+        renamed.push({name:encName,data:entry.data});
+      }
+      renamed.push({name:"index.json",data:enc.encode(JSON.stringify(mapping))});
+      const sealed=[];
+      for(const entry of renamed){sealed.push({name:entry.name,data:await encryptBytes(key,entry.data)});}
+      entries=sealed;
+      encrypted=true;
+    }
+    entries.push({name:"manifest.json",data:enc.encode(JSON.stringify({version:2,encrypted:encrypted,createdAt:new Date().toISOString()},null,2))});
+    const stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15);
+    const subject=String(state.appData.settings.subject||"").replace(/[\\/:*?"<>|]/g,"").trim();
+    let packageBlob=zipBuild(entries);
+    if(encrypted){const innerBytes=new Uint8Array(await packageBlob.arrayBuffer());packageBlob=zipBuild([{name:"package.zip",data:innerBytes}]);}
+    downloadBlob(packageBlob,"Fuey-Exam-System-"+stamp+(subject?"-"+subject:"")+".zip");
+    markClean();
+    showToast(t("exportSuccess"),"success");
+  }catch(err){showToast(t("exportFail")+" "+(err&&err.message?err.message:""),"warn");}
+}
 </script>
 </body>
 </html>

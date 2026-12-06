@@ -329,6 +329,11 @@ body.dark .q-type.essay{background:#052e16;color:#4ade80}
 .q-image-wrap img,.q-image-wrap svg{max-width:100%;height:auto;border-radius:8px;display:block}
 .q-audio{margin:6px 0 10px}
 .q-audio audio{width:100%;height:38px;border-radius:8px}
+.q-video{margin:8px 0}
+.q-video video{width:100%;max-height:360px;border-radius:8px;background:#000}
+.option .q-audio,.q-opt .q-audio{flex:0 0 100%;margin-top:4px}
+.option .q-video,.q-opt .q-video{flex:0 0 100%;margin-top:4px}
+.option .q-video video,.q-opt .q-video video{width:100%;max-height:220px;border-radius:8px;background:#000}
 .fill-blank-no{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:22px;padding:0 7px;margin:0 3px;border-radius:6px;background:var(--surface-3);border:1px solid var(--border-2);font-size:11px;font-weight:700;color:var(--muted);vertical-align:middle}
 .q-opt.picked{border-color:var(--accent)}
 </style>
@@ -343,6 +348,7 @@ body.dark .q-type.essay{background:#052e16;color:#4ade80}
       <span id="appTitle">考试数据查看器</span>
     </div>
     <div class="actions">
+      <button class="btn btn-icon" id="langBtn" title="语言">EN</button>
       <button class="btn btn-icon" id="themeBtn" title="主题">
         <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
       </button>
@@ -389,13 +395,27 @@ body.dark .q-type.essay{background:#052e16;color:#4ade80}
 <div class="toast" id="toast"></div>
 <script>
 const I18N = {
-  zh: {
+  en: {
+    appTitle: 'Exam Data Viewer', importTitle: 'Load a data file', importDesc: 'Drop or select an .js or .json file exported from the exam system.', browseText: 'Select File', importHint: 'Supports .js and .json', reimportText: 'Re-import', downloadText: 'Download', copyAllText: 'Copy All',
+    tabOverview: 'Overview', tabQuestions: 'Questions', tabUsers: 'Candidates', tabDetails: 'Details', tabQuiz: 'Quiz', tabRaw: 'Raw',
+    sectionAdmin: 'Administrator', sectionExam: 'Exam Info', sectionStudent: 'Candidate', sectionAudio: 'Audio Test', sectionScore: 'Score',
+    fieldName: 'Name', fieldPassword: 'Password', fieldSubject: 'Subject', fieldTitle: 'Title', fieldSubtitle: 'Subtitle', fieldDuration: 'Duration', fieldTotalScore: 'Total Score', fieldStartTime: 'Start Time', fieldQuestionCount: 'Question Limit', fieldQuota: 'Type Quota', fieldUidLength: 'UID Length', fieldAudioTest: 'Audio Test Text', fieldOrder: 'Type Order', fieldUid: 'UID', fieldVerifyCode: 'Verify Code', fieldGender: 'Gender', fieldScore: 'Score', fieldCorrect: 'Correct', fieldAccuracy: 'Accuracy', fieldUserAnswer: 'Answer', fieldCorrectAnswer: 'Correct', fieldAudioText: 'Listening Text', fieldFeatures: 'Features', featGuest: 'Guest Access', featDisableCustom: 'Custom Settings Disabled', featRequireAll: 'Require All', featShowAnswer: 'Show Answers', featRandomQuestions: 'Random Questions', featRandomOptions: 'Random Options', featEnableAudio: 'Audio Exam', featStudentExport: 'Candidate Export', blankNo: 'Blank ', subjectiveNotGraded: 'Not auto-graded', noCorrectAnswer: 'No correct answer', enabled: 'On', disabled: 'Off',
+    typeSingle: 'Single', typeMultiple: 'Multiple', typeJudge: 'Judge', typeFill: 'Fill', typeReading: 'Reading', typeShort: 'Short Answer', typeEssay: 'Essay',
+    status: 'Status', completed: 'Completed', notCompleted: 'Not completed', inProgress: 'In progress', graded: 'Graded', notGraded: 'Not graded', gradeScore: 'Grade Score', comment: 'Comment', languageTitle: 'Language', themeTitle: 'Theme', copyLine: 'Copy line', filterAll: 'All', searchPlaceholder: 'Search…', emptyValue: '—', noResults: 'No matches', notAnswered: 'Not answered', correct: 'Correct', wrong: 'Wrong', unanswered: 'Unanswered',
+    minutes: 'min', unlimited: 'Unlimited', genderMale: 'Male', genderFemale: 'Female', genderOther: 'Other', noVerify: 'None', lines: 'lines', bytes: 'B',
+    copied: 'Copied', copyFailed: 'Copy failed', importFailed: 'Failed to load file', invalidFile: 'Invalid file format', emptyFile: 'File is empty',
+    exam: 'EXAM', student: 'RESULT', holdToShow: 'Hold to reveal',
+    audioTitle: 'Audio Test', audioDesc: 'Listen to the audio to verify playback.', audioPlay: 'Play', audioStop: 'Stop', audioNotSupported: 'Speech not supported in this browser', audioTextPlay: 'Play Listening Text', audioTextStop: 'Stop',
+    quizTitle: 'Practice Mode', quizDesc: 'Answer questions and reveal the answers to check yourself.', quizReveal: 'Reveal', quizRevealAll: 'Reveal All', quizHideAll: 'Hide All', quizReset: 'Reset', quizAnswered: 'Answered', quizChecked: 'Checked', quizCorrect: 'Correct', quizYourAnswer: 'Your answer', quizSummary: 'Quiz Complete', quizScoreLabel: 'Score', quizSubjectivePlaceholder: 'Type your answer here...',
+    rightDisabled: 'Right-click disabled', devDisabled: 'DevTools disabled', srcDisabled: 'View source disabled'
+  },
+zh: {
     appTitle: '考试数据查看器', importTitle: '加载数据文件', importDesc: '拖入或选择一个从考试系统导出的 .js 或 .json 文件。', browseText: '选择文件', importHint: '支持 .js 与 .json', reimportText: '重新导入', downloadText: '下载', copyAllText: '复制全部',
     tabOverview: '概览', tabQuestions: '题目', tabUsers: '考生', tabDetails: '详情', tabQuiz: '小测', tabRaw: '原始数据',
     sectionAdmin: '管理员', sectionExam: '考试信息', sectionStudent: '考生', sectionAudio: '音频试听', sectionScore: '成绩',
     fieldName: '名称', fieldPassword: '密码', fieldSubject: '科目', fieldTitle: '主标题', fieldSubtitle: '副标题', fieldDuration: '时长', fieldTotalScore: '总分', fieldStartTime: '开始时间', fieldQuestionCount: '题目上限', fieldQuota: '题型配额', fieldUidLength: 'UID 长度', fieldAudioTest: '音频测试内容', fieldOrder: '题型顺序', fieldUid: 'UID', fieldVerifyCode: '验证码', fieldGender: '性别', fieldScore: '得分', fieldCorrect: '答对', fieldAccuracy: '正确率', fieldUserAnswer: '考生答案', fieldCorrectAnswer: '正确答案', fieldAudioText: '听力文本', fieldFeatures: '功能', featGuest: '允许体验操作', featDisableCustom: '禁用自定义设置', featRequireAll: '要求完成答题', featShowAnswer: '显示答案', featRandomQuestions: '题目随机', featRandomOptions: '选项随机', featEnableAudio: '音频考试', featStudentExport: '考生可导出', blankNo: '空', subjectiveNotGraded: '不自动评分', noCorrectAnswer: '无标准答案', enabled: '开启', disabled: '关闭',
     typeSingle: '单选题', typeMultiple: '多选题', typeJudge: '判断题', typeFill: '填空题', typeReading: '阅读题', typeShort: '自答题', typeEssay: '作文题',
-    filterAll: '全部', searchPlaceholder: '搜索…', emptyValue: '—', noResults: '无匹配结果', notAnswered: '未作答', correct: '正确', wrong: '错误', unanswered: '未作答',
+    status: '状态', completed: '已完成', notCompleted: '未完成', inProgress: '正在完成', graded: '已批改', notGraded: '未批改', gradeScore: '批改得分', comment: '评语', languageTitle: '语言', themeTitle: '主题', copyLine: '复制此行', filterAll: '全部', searchPlaceholder: '搜索…', emptyValue: '—', noResults: '无匹配结果', notAnswered: '未作答', correct: '正确', wrong: '错误', unanswered: '未作答',
     minutes: '分钟', unlimited: '不限', genderMale: '男', genderFemale: '女', genderOther: '其他', noVerify: '无', lines: '行', bytes: 'B',
     copied: '已复制', copyFailed: '复制失败', importFailed: '文件加载失败', invalidFile: '无效的文件格式', emptyFile: '文件内容为空',
     exam: '试卷', student: '成绩', holdToShow: '按住显示密码',
@@ -412,7 +432,7 @@ const state = {
   toastTimer: null, lastWarn: 0
 };
 const $ = id => document.getElementById(id);
-const t = key => I18N.zh[key] || key;
+const t = key => (I18N[state.lang] || I18N.en)[key] || key;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const TYPE_LIST = ['single', 'multiple', 'judge', 'fill', 'short'];
 const SUBJECTIVE_TYPES = ['short'];
@@ -663,7 +683,12 @@ function renderOverview() {
     else html += kvRow(t('fieldScore'), rate + '%');
     html += kvRow(t('fieldCorrect'), correct + ' / ' + total);
     html += kvRow(t('fieldAccuracy'), rate + '%');
+    const subjectiveItems = details.filter(x => isSubjectiveType(x.type) || x.subjective);
+    const gradedSubjective = subjectiveItems.filter(x => x.graded === true || x.gradeScore != null).length;
+    const completed = d.graded === true || (details.length > 0 && gradedSubjective === subjectiveItems.length);
     if (subjectiveCount > 0) html += kvRow(t('subjectiveNotGraded'), String(subjectiveCount));
+    html += kvRow(t('status'), completed ? t('completed') : t('notCompleted'));
+    if (subjectiveCount > 0) html += kvRow(t('graded'), gradedSubjective + ' / ' + subjectiveCount);
     html += '</div></div>';
     html += '<div class="section"><div class="section-title"><div class="section-title-text">' + t('sectionStudent') + '</div></div><div class="kv-list">' +
       kvRow(t('fieldName'), d.name || '') +
@@ -709,13 +734,14 @@ function renderQuestionItem(q, index) {
     const imageHtml = questionImageHtml(q.image);
     if (imageHtml) html += imageHtml;
   }
-  if (q.audio) html += '<div class="q-audio"><audio controls preload="metadata" src="' + esc(q.audio) + '"></audio></div>';
+  if (q.audio) html += '<div class="q-audio"><audio controls controlslist="nodownload" disablepictureinpicture preload="metadata" src="' + esc(q.audio) + '"></audio></div>';
+  if (q.video) html += '<div class="q-video"><video controls controlslist="nodownload" disablepictureinpicture preload="metadata" src="' + esc(q.video) + '"></video></div>';
   if (q.audioText && String(q.audioText).trim()) html += '<div class="q-audio-text"><span>' + esc(t('fieldAudioText')) + ': ' + esc(q.audioText) + '</span><button class="q-audio-play" data-text="' + esc(q.audioText) + '">' + esc(t('audioTextPlay')) + '</button></div>';
   if (Array.isArray(q.options) && q.options.length) {
     html += '<div class="q-options">';
     q.options.forEach((opt, i) => {
       const isC = type === 'multiple' ? (Array.isArray(q.correct) && q.correct.indexOf(i) >= 0) : (Number(q.correct) === i);
-      html += '<div class="q-opt' + (isC ? ' correct' : '') + '"><span class="q-opt-letter">' + String.fromCharCode(65 + i) + '</span>' + optionContentHtml(opt, (q.optionImages || [])[i] || '') + '</div>';
+      html += '<div class="q-opt' + (isC ? ' correct' : '') + '"><span class="q-opt-letter">' + String.fromCharCode(65 + i) + '</span>' + optionContentHtml(opt, (q.optionImages || [])[i] || '') + (((q.optionVideos || [])[i]) ? '<div class="q-video"><video controls controlslist="nodownload" disablepictureinpicture preload="none" src="' + esc((q.optionVideos || [])[i]) + '"></video></div>' : '') + (((q.optionAudios || [])[i]) ? '<div class="q-audio"><audio controls preload="none" src="' + esc((q.optionAudios || [])[i]) + '"></audio></div>' : '') + '</div>';
     });
     html += '</div>';
   }
@@ -758,8 +784,9 @@ function renderDetailItem(item, index) {
   const subjective = isSubjectiveType(type) || item.subjective;
   const answered = hasAnswer(item.userAnswer, type);
   const ok = !subjective && !!item.isCorrect;
+  const graded = item.graded === true || item.gradeScore != null;
   let html = '<div class="q-item">';
-  html += '<div class="q-head"><span class="q-num">Q' + (index + 1) + '</span><span class="q-type ' + type + '">' + esc(typeLabel(type)) + '</span><span class="q-badge ' + (subjective ? 'neutral' : (ok ? 'ok' : 'no')) + '">' + esc(subjective ? t('subjectiveNotGraded') : (ok ? t('correct') : (answered ? t('wrong') : t('notAnswered')))) + '</span></div>';
+  html += '<div class="q-head"><span class="q-num">Q' + (index + 1) + '</span><span class="q-type ' + type + '">' + esc(typeLabel(type)) + '</span><span class="q-badge ' + (subjective ? (graded ? 'ok' : 'neutral') : (ok ? 'ok' : 'no')) + '">' + esc(subjective ? (graded ? t('graded') : t('notGraded')) : (ok ? t('correct') : (answered ? t('wrong') : t('notAnswered')))) + '</span></div>';
   html += renderTitleHtml(item.title, type);
   if (Array.isArray(item.options) && item.options.length && type !== 'judge') {
     const correctArr = !subjective && item.correct != null ? (Array.isArray(item.correct) ? item.correct : [item.correct]).map(Number) : [];
@@ -767,7 +794,7 @@ function renderDetailItem(item, index) {
     html += '<div class="q-options">';
     item.options.forEach((opt, i) => {
       const cls = 'q-opt' + (correctArr.indexOf(i) >= 0 ? ' correct' : '') + (userArr.indexOf(i) >= 0 ? ' picked' : '');
-      html += '<div class="' + cls + '"><span class="q-opt-letter">' + String.fromCharCode(65 + i) + '</span>' + optionContentHtml(opt, (item.optionImages || [])[i] || '') + '</div>';
+      html += '<div class="' + cls + '"><span class="q-opt-letter">' + String.fromCharCode(65 + i) + '</span>' + optionContentHtml(opt, (item.optionImages || [])[i] || '') + (((item.optionVideos || [])[i]) ? '<div class="q-video"><video controls controlslist="nodownload" disablepictureinpicture preload="none" src="' + esc((item.optionVideos || [])[i]) + '"></video></div>' : '') + (((item.optionAudios || [])[i]) ? '<div class="q-audio"><audio controls preload="none" src="' + esc((item.optionAudios || [])[i]) + '"></audio></div>' : '') + '</div>';
     });
     html += '</div>';
   }
@@ -776,6 +803,12 @@ function renderDetailItem(item, index) {
   else html += '<span class="q-meta-item">' + esc(t('fieldUserAnswer')) + ': <b style="color:var(--subtle)">' + esc(t('notAnswered')) + '</b></span>';
   if (!subjective && item.correct != null) html += '<span class="q-meta-item">' + esc(t('fieldCorrectAnswer')) + ': <b>' + esc(correctText(item.correct, type)) + '</b><button class="q-meta-copy" data-copy="' + esc(correctText(item.correct, type)) + '">' + iconCopy() + '</button></span>';
   html += '</div>';
+  if (subjective && graded) {
+    html += '<div class="q-meta">';
+    html += '<span class="q-meta-item">' + esc(t('gradeScore')) + ': <b>' + esc(item.gradeScore == null ? t('emptyValue') : item.gradeScore) + '</b></span>';
+    if (item.comment) html += '<span class="q-meta-item">' + esc(t('comment')) + ': <b>' + esc(item.comment) + '</b></span>';
+    html += '</div>';
+  }
   if (item.explanation && String(item.explanation).trim()) html += '<div class="q-explanation">' + esc(item.explanation) + '</div>';
   html += '</div>';
   return html;
@@ -834,7 +867,8 @@ function renderQuizItem(q, index) {
     const imageHtml = questionImageHtml(q.image);
     if (imageHtml) html += imageHtml;
   }
-  if (q.audio) html += '<div class="q-audio"><audio controls preload="metadata" src="' + esc(q.audio) + '"></audio></div>';
+  if (q.audio) html += '<div class="q-audio"><audio controls controlslist="nodownload" disablepictureinpicture preload="metadata" src="' + esc(q.audio) + '"></audio></div>';
+  if (q.video) html += '<div class="q-video"><video controls controlslist="nodownload" disablepictureinpicture preload="metadata" src="' + esc(q.video) + '"></video></div>';
   if (q.audioText && String(q.audioText).trim()) html += '<div class="q-audio-text"><span>' + esc(t('fieldAudioText')) + ': ' + esc(q.audioText) + '</span><button class="q-audio-play" data-text="' + esc(q.audioText) + '">' + esc(t('audioTextPlay')) + '</button></div>';
   if (subjective) {
     const val = typeof userAns === 'string' ? userAns : '';
@@ -858,7 +892,7 @@ function renderQuizItem(q, index) {
         else if (selected) optCls += ' wrong';
         optCls += ' disabled';
       }
-      html += '<div class="' + optCls + '" data-qi="' + index + '" data-opt="' + i + '"><span class="q-opt-letter">' + String.fromCharCode(65 + i) + '</span>' + optionContentHtml(opt, (q.optionImages || [])[i] || '') + '</div>';
+      html += '<div class="' + optCls + '" data-qi="' + index + '" data-opt="' + i + '"><span class="q-opt-letter">' + String.fromCharCode(65 + i) + '</span>' + optionContentHtml(opt, (q.optionImages || [])[i] || '') + (((q.optionVideos || [])[i]) ? '<div class="q-video"><video controls controlslist="nodownload" disablepictureinpicture preload="none" src="' + esc((q.optionVideos || [])[i]) + '"></video></div>' : '') + (((q.optionAudios || [])[i]) ? '<div class="q-audio"><audio controls preload="none" src="' + esc((q.optionAudios || [])[i]) + '"></audio></div>' : '') + '</div>';
     });
     html += '</div>';
   }
@@ -895,7 +929,7 @@ function renderRaw() {
   html += '<div class="raw-actions"><button class="btn" id="downloadBtn">' + iconDownload() + esc(t('downloadText')) + '</button><button class="btn" id="copyAllBtn">' + iconCopy() + esc(t('copyAllText')) + '</button></div></div>';
   html += '<div class="raw-code">';
   lines.forEach((line, i) => {
-    html += '<div class="code-line"><span class="code-line-num" data-line="' + (i + 1) + '" title="复制此行">' + (i + 1) + '</span><span class="code-line-content">' + esc(line) + '</span></div>';
+    html += '<div class="code-line"><span class="code-line-num" data-line="' + (i + 1) + '" title="' + esc(t('copyLine')) + '">' + (i + 1) + '</span><span class="code-line-content">' + esc(line) + '</span></div>';
   });
   html += '</div></div>';
   return html;
@@ -1124,6 +1158,9 @@ function applyLang() {
   document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
   document.title = t('appTitle');
   $('appTitle').textContent = t('appTitle');
+  $('langBtn').textContent = state.lang === 'zh' ? 'EN' : '中';
+  $('langBtn').title = t('languageTitle');
+  $('themeBtn').title = t('themeTitle');
   $('importTitle').textContent = t('importTitle');
   $('importDesc').textContent = t('importDesc');
   $('browseText').textContent = t('browseText');
@@ -1200,6 +1237,7 @@ $('reimportBtn').addEventListener('click', () => {
   $('viewerView').style.display = 'none';
   $('importView').style.display = 'flex';
 });
+$('langBtn').addEventListener('click', () => { state.lang = state.lang === 'zh' ? 'en' : 'zh'; applyLang(); });
 $('themeBtn').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); });
 document.addEventListener('contextmenu', (e) => { e.preventDefault(); warnThrottled(t('rightDisabled')); });
 document.addEventListener('keydown', (e) => {
