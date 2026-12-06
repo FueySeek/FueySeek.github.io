@@ -33,7 +33,12 @@ A local-first, static, mobile-friendly lightweight browser app.
 - 多用户配置，每个用户独立保存外观、搜索、Ai、语音和聊天记录
 - 用户安全密码锁，关闭密码锁需要再次验证
 - 导入/导出完整数据，图片、字体、插件按源文件目录保存
-- 内置插件：全屏、摄像头防遮挡、Ai 工作台、开发者工作台
+- 内置插件：全屏、摄像头防遮挡、Ai 工作台、开发者工作台、工作卡片
+- 工作卡片：主页卡片堆叠、下滑切换、流程勾选、背景图片、数字/钟表时间、闹钟、恢复默认、活动卡片彩色光晕
+- 工作卡片桌面操作：悬停安全三角区保留上一张/快速切换/下一张，支持滚轮切换，拖动卡片按网格调整位置且不改变主页布局
+- 主页悬浮窗 API：插件可注册只在主页显示的卡片和小组件
+- GitHub 市场：GitHub Searcher 与自定义下载内容两个栏目，下载记录同步到浏览器下载页，点击市场空白处会关闭主界面菜单
+- 断网小游戏跟随所有明暗主题和强调色同步
 - 插件 Dock 堆叠，ZIP 外部插件导入后自动启用
 - 断网小恐龙游戏
 
@@ -54,8 +59,9 @@ python -m http.server 8080
 index.html              入口
 update.js               本地版本信息
 css/                    主题、组件、页面、移动端样式
+js/i18n-features.js     工作卡片与无痕模式的多语言文案
 js/core.js              工具、翻译、存储、图标、弹窗、选择器
-js/browser.js           标签、导航、网页容器、主题应用
+js/browser.js           标签、导航、网页容器、主题应用、主页悬浮窗
 js/pages.js             主页、设置、关于、GitHub 市场、插件、字体证书、游戏页
 js/ai-drawer.js         Ai 抽屉、思考内容、翻译、浏览器操作
 js/main.js              启动、协议、新手引导、更新检查
@@ -72,6 +78,10 @@ assets/                 静态资源
 
 - 普通模式使用 `localStorage`。
 - 无痕模式使用内存存储，刷新或关闭窗口后清除，不写入普通 `localStorage`。
+- 无痕模式打开时先清理无痕会话数据，关闭时再次清理内存和 `sessionStorage`。
+- 无痕模式自动接受用户协议并跳过新手引导；每次打开都会弹窗说明无痕模式的作用、可能损失的数据和无法规避的追踪。
+- 工作卡片、步骤完成状态、闹钟、背景图片和桌面位置保存在当前用户配置中，随用户配置和完整数据一起导出。
+- GitHub 市场与自定义下载完成的文件会写入浏览器的下载记录。
 - 每个用户独立保存外观、搜索、Ai、语音、聊天记录和聊天历史。
 - 切换用户会保存当前用户数据并加载目标用户数据。
 - 导出前必须勾选用户配置；设置了密码的用户配置需要先验证密码。
@@ -187,7 +197,7 @@ my-plugin.zip
 | `version` | 建议 | string | 版本；缺省为 `1.0` |
 | `settings` | 可选 | object | 初始设置，供插件的设置面板读取 |
 
-内置插件 id：`fullscreen`、`camera-safe`、`ai-work`、`devtools`。
+内置插件 id：`fullscreen`、`camera-safe`、`ai-work`、`devtools`、`work-cards`。
 
 ### 最小外部插件
 
@@ -448,6 +458,68 @@ Core.settingsStore.subscribe(function (state) {})
 | `Browser.openTabsSheet()` | 手机标签面板 |
 | `Browser.openBookmarkDialog()` | 添加书签 |
 
+### 主页悬浮窗 API / Home widget API
+
+`FueyHome` 用于把卡片、时钟、待办、小组件等元素挂到主页。注册后的元素只在 `/home` 显示，离开主页自动隐藏，返回主页自动恢复；不会随标签页切换重复创建。
+
+| API | 说明 |
+|---|---|
+| `FueyHome.add(id, element, options)` | 注册主页悬浮窗，返回元素；`options.order` 控制顺序，`options.className` 追加类名 |
+| `FueyHome.mount(id, element, options)` | `add` 的别名 |
+| `FueyHome.remove(id)` | 移除悬浮窗并解绑 |
+| `FueyHome.unmount(id)` | `remove` 的别名 |
+| `FueyHome.has(id)` | 判断是否已注册 |
+| `FueyHome.isHome()` | 当前是否在主页 |
+| `FueyHome.refresh()` | 手动同步显示状态 |
+| `FueyHome.onChange(fn)` | 监听主页显示状态变化，返回取消监听函数 |
+
+宿主层铺满视口但自身不拦截点击，只有注册的元素接收指针事件。元素使用绝对定位，相对整个窗口放置：
+
+```js
+(function () {
+  'use strict';
+  var widget = null;
+
+  function activate() {
+    if (widget) return;
+    widget = document.createElement('div');
+    widget.className = 'my-home-widget';
+    widget.innerHTML = '<strong>小组件</strong><span>只在主页显示</span>';
+    FueyHome.add('com.example.widget', widget, {
+      order: 30,
+      className: 'is-ready'
+    });
+  }
+
+  function deactivate() {
+    FueyHome.remove('com.example.widget');
+    widget = null;
+  }
+
+  FueyPlugins.register('com.example.widget', {
+    activate: activate,
+    deactivate: deactivate
+  });
+})();
+```
+
+```css
+.my-home-widget {
+  position: absolute;
+  right: 20px;
+  bottom: 120px;
+  width: 220px;
+  padding: 14px;
+  color: var(--text);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+}
+```
+
+主页悬浮窗和 `FueyDock` 相互独立：`FueyDock` 用于左下角常驻按钮，`FueyHome` 用于只在主页出现的卡片和小组件。插件停用、插件删除或页面刷新时必须调用 `FueyHome.remove(id)`，并清理自己的定时器、订阅和事件监听。
+
 ### App
 
 | API | 说明 |
@@ -474,6 +546,8 @@ Core.settingsStore.subscribe(function (state) {})
 | `FueyDock.add(el, options)` | 把控件加入左下角 Dock；支持 `id`、`order` |
 | `FueyDock.addButton(options)` | 创建标准 Dock 按钮，支持 `label`、`icon`、`onClick`、`order` |
 | `FueyDock.remove(el)` | 从 Dock 移除控件 |
+| `FueyHome.add(id, el, options)` | 注册只在主页显示的悬浮窗，详见「主页悬浮窗 API」 |
+| `FueyHome.remove(id)` | 移除主页悬浮窗 |
 
 插件导入成功后会自动启用；需要悬浮按钮时应把按钮加入 `FueyDock`，避免多个插件占用同一位置。
 
@@ -509,7 +583,7 @@ FueyDock.addButton({
 ## 版本
 
 ```text
-v26.12.03.0
+v26.12.6.0
 ```
 
 ## 许可证

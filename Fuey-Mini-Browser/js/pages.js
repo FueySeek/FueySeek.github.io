@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
     'use strict';
     window.App=window.App||{};
     var C=window.Core;
@@ -611,14 +611,14 @@
     el.innerHTML='<div class="page-inner">'+backBar('help')+
     '<section class="about-hero">'+
     '<div class="about-logo">Fuey Mini Browser</div>'+
-    '<div class="about-version">'+C.VERSION+' · 2026-12-04</div>'+
+    '<div class="about-version">'+C.VERSION+' · 2026-12-06</div>'+
     '</section>'+
     '<section class="settings-group"><h3 class="settings-group-title">'+T('help')+'</h3><div class="settings-list">'+
     '<div class="setting-row"><div><div class="setting-label">'+T('userAgreement')+'</div><div class="setting-hint">Fuey Mini Browser</div></div><div class="setting-control"><button class="btn" type="button" data-agreement>'+T('show')+'</button></div></div>'+
     '<div class="setting-row"><div><div class="setting-label">'+T('aboutUs')+'</div><div class="setting-hint">Fuey Mini Browser · '+T('aboutTagline')+'</div></div><div class="setting-control"><button class="btn" type="button" data-about>'+T('show')+'</button></div></div>'+
     '<div class="setting-row"><div><div class="setting-label">'+T('website')+'</div><div class="setting-hint">https://fueyseek.github.io</div></div><div class="setting-control"><button class="btn" type="button" data-site>'+T('openSite')+'</button></div></div>'+
     '<div class="setting-row"><div><div class="setting-label">'+T('fontLicenses')+'</div><div class="setting-hint">'+T('fontLicenseHint')+'</div></div><div class="setting-control"><button class="btn" type="button" data-licenses>'+T('show')+'</button></div></div>'+
-    '<div class="setting-row"><div><div class="setting-label">'+T('checkUpdate')+'</div><div class="setting-hint">v26.12.03.0</div></div><div class="setting-control"><button class="btn" type="button" data-update>'+T('checkUpdate')+'</button></div></div>'+
+    '<div class="setting-row"><div><div class="setting-label">'+T('checkUpdate')+'</div><div class="setting-hint">v26.12.6.0</div></div><div class="setting-control"><button class="btn" type="button" data-update>'+T('checkUpdate')+'</button></div></div>'+
     '</div></section>'+
     '<section class="settings-group"><h3 class="settings-group-title">'+T('aboutUs')+'</h3>'+
     '<p class="about-text">'+T('aboutDescription')+'</p>'+
@@ -685,6 +685,7 @@
     }
     function openPluginSettings(id){
     var def=C.BUILTIN_PLUGINS.find(function(x){return x.id===id});
+    if(id==='work-cards'&&window.FueyWorkCards&&window.FueyWorkCards.openSettings){window.FueyWorkCards.openSettings();return}
     var body=document.createElement('div');
     if(id==='camera-safe'){
     body.innerHTML='<div class="modal-field"><span class="modal-field-label">'+T('cameraTitle')+'</span><div class="plugin-range-row"><input class="camera-range" type="range" min="0" max="80" step="2" value="'+(C.settingsStore.get().cameraOffset||24)+'" data-camera-offset><span data-camera-value>'+(C.settingsStore.get().cameraOffset||24)+' px</span></div><div class="setting-hint">'+T('cameraHint')+'</div></div>';
@@ -1639,7 +1640,7 @@
     var el=document.createElement('div');
     el.className='page github-searcher-page';
     el.innerHTML='<div class="page-inner">'+
-    '<iframe class="github-searcher-frame" data-github-frame src="./tools/github-searcher/index.html?v=26.12.03.6'+(C.githubStore.get().query?'&q='+encodeURIComponent(C.githubStore.get().query):'')+'" title="GitHub Searcher"></iframe>'+
+    '<iframe class="github-searcher-frame" data-github-frame src="./tools/github-searcher/index.html?v=26.12.6.0'+(C.githubStore.get().query?'&q='+encodeURIComponent(C.githubStore.get().query):'')+'" title="GitHub Searcher"></iframe>'+
     '</div>';
     var frame=el.querySelector('[data-github-frame]');
     function marketPayload(){
@@ -1663,12 +1664,33 @@
     };
     }
     function sync(){try{if(frame&&frame.contentWindow)frame.contentWindow.postMessage(marketPayload(),'*')}catch(e){}}
-    frame.addEventListener('load',function(){setTimeout(sync,120)});
-    window.addEventListener('message',function(e){if(e&&e.data&&e.data.type==='fuey-market-ready')sync()});
+    function closeParentMenus(){
+    if(B.closeMenus)B.closeMenus();
+    else C.closeAllSelects();
+    try{frame.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}))}catch(e){}
+    }
+    frame.addEventListener('load',function(){
+    setTimeout(sync,120);
+    try{frame.contentDocument.addEventListener('pointerdown',closeParentMenus,true)}catch(e){}
+    });
+    function onMessage(e){
+    if(!e||!e.data||!frame||e.source!==frame.contentWindow)return;
+    if(e.data.type==='fuey-market-ready'){sync();return}
+    if(e.data.type==='fuey-market-close-menus'){if(B.closeMenus)B.closeMenus();else C.closeAllSelects();return}
+    if(e.data.type==='fuey-market-download'){
+    var name=String(e.data.name||'').trim();
+    if(!name)return;
+    C.downloadsStore.set(function(s){
+    var item={id:C.uid(),name:name,url:String(e.data.url||''),size:Number(e.data.size)||0,ts:Number(e.data.ts)||Date.now()};
+    return{items:[item].concat(s.items||[]).slice(0,300)};
+    });
+    }
+    }
+    window.addEventListener('message',onMessage);
     var unsub=C.settingsStore.subscribe(function(){setTimeout(sync,60)});
     container.append(el);
     setTimeout(sync,400);
-    return{destroy:function(){unsub()}};
+    return{destroy:function(){unsub();window.removeEventListener('message',onMessage)}};
     }
     
     function renderFontLicenses(container){
@@ -1727,7 +1749,7 @@
     var el=document.createElement('div');
     el.className='page game-page';
     if(B.prepareGameStorage)B.prepareGameStorage();
-    el.innerHTML='<iframe class="game-frame" src="./tools/game/embed.html" title="Fuey Dino"></iframe>';
+    el.innerHTML='<iframe class="game-frame" src="./tools/game/embed.html?v=26.12.6.0" title="Fuey Dino"></iframe>';
     container.append(el);
     var frame=el.querySelector('.game-frame');
     frame.addEventListener('load',function(){setTimeout(function(){try{frame.contentWindow.focus()}catch(e){}if(Browser.syncGameFrames)Browser.syncGameFrames()},250)});

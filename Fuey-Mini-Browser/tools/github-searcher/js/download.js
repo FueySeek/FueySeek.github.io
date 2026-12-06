@@ -187,6 +187,19 @@ async function downloadWithProgress(url, onProgress, idleTimeout) {
     }
 }
 
+function notifyParentDownload(filename, url, size) {
+    if (!filename) return;
+    try {
+        window.parent.postMessage({
+            type: "fuey-market-download",
+            name: filename,
+            url: url || "",
+            size: size || 0,
+            ts: Date.now()
+        }, "*");
+    } catch (e) {}
+}
+
 function saveBlob(blob, filename) {
     if (!blob || !filename) return;
     try {
@@ -198,6 +211,7 @@ function saveBlob(blob, filename) {
         a.style.display = "none";
         document.body.appendChild(a);
         try { a.click(); } catch (e) {}
+        notifyParentDownload(filename, state.lastDownloadUrl || "", blob.size);
         setTimeout(() => {
             if (a.parentNode) a.parentNode.removeChild(a);
             try { URL.revokeObjectURL(url); } catch (e) {}
@@ -214,6 +228,7 @@ function fallbackDownload(url, filename) {
     a.style.display = "none";
     document.body.appendChild(a);
     try { a.click(); } catch (e) {}
+    notifyParentDownload(filename, url, 0);
     setTimeout(() => { if (a.parentNode) a.parentNode.removeChild(a); }, 500);
 }
 

@@ -492,10 +492,33 @@ Ai 之答與外來之文或有不確不全，要事請自核；第三方之頁�
     place();
     }
         window.App.restartOnboarding=function(){showOnboarding()};
+        function showIncognitoNotice(){
+    var body=document.createElement('div');
+    body.className='incognito-notice';
+    body.innerHTML='<p class="incognito-notice-intro">'+C.escapeHtml(C.t('incognitoNoticeIntro'))+'</p>'+
+    '<div class="incognito-notice-section"><h4>'+C.escapeHtml(C.t('incognitoNoticeWhatTitle'))+'</h4><p>'+C.escapeHtml(C.t('incognitoNoticeWhat'))+'</p></div>'+
+    '<div class="incognito-notice-section is-risk"><h4>'+C.escapeHtml(C.t('incognitoNoticeRiskTitle'))+'</h4><p>'+C.escapeHtml(C.t('incognitoNoticeRisk'))+'</p></div>'+
+    '<div class="incognito-notice-section is-can"><h4>'+C.escapeHtml(C.t('incognitoNoticeCanTitle'))+'</h4><p>'+C.escapeHtml(C.t('incognitoNoticeCan'))+'</p></div>';
+    C.openModal({title:C.t('incognitoNoticeTitle'),body:body,confirmText:C.t('incognitoNoticeStart'),cancelText:C.t('incognitoNoticeExit'),onCancel:leaveIncognito,onConfirm:function(){return true}});
+    }
+    function leaveIncognito(){
+    if(window.opener&&!window.opener.closed){try{window.close();return}catch(e){}}
+    location.href=location.pathname;
+    }
+    function clearIncognitoSession(){
+    if(!C.isIncognito)return;
+    if(C.clearIncognitoSession)C.clearIncognitoSession();
+    }
+    window.addEventListener('pagehide',clearIncognitoSession);
+    window.addEventListener('beforeunload',clearIncognitoSession);
         function start(){
     C.ensureUsers();
     C.applyUserConfig(C.getActiveUser());
     B.init();
+    if(C.isIncognito){
+    setFlag('fuey.agreed','1');
+    setFlag('fuey.onboarded','1');
+    }
     setTimeout(function(){
     C.pluginsStore.get().items.filter(function(p){return p.enabled}).forEach(function(p){
     try{
@@ -510,6 +533,11 @@ Ai 之答與外來之文或有不確不全，要事請自核；第三方之頁�
     }catch(e){}
     });
     },450);
+    if(C.isIncognito){
+    showIncognitoNotice();
+    setTimeout(function(){C.checkUpdate(true)},1500);
+    return;
+    }
     showAgreement();
     if(getFlag('fuey.agreed')==='1'&&getFlag('fuey.onboarded')!=='1'){
     showOnboarding();

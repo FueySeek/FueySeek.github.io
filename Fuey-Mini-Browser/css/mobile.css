@@ -823,6 +823,9 @@ html[data-icon-glow="true"] .home-logo-img,html[data-icon-glow="true"] .theme-pr
 .icon-color-add span svg{width:14px;height:14px}
 
 .settings-subtitle{margin:14px 0 6px;font-size:calc(12px * var(--font-scale));font-weight:600;color:var(--text-dim)}
+.fuey-home-layer{position:fixed;inset:0;z-index:50;pointer-events:none;display:none}
+.fuey-home-layer.is-visible{display:block}
+.fuey-home-layer>[data-home-widget]{pointer-events:auto}
 .fuey-floating-dock{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:1500;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 [data-left-hand="true"] .fuey-floating-dock{left:auto;right:18px;align-items:flex-end}
 .fuey-floating-dock .ai-work-fab-wrap{position:static;left:auto;bottom:auto}

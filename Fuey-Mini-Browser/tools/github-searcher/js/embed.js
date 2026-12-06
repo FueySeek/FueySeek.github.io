@@ -117,6 +117,9 @@
         window.addEventListener('message', function (e) {
             if (e && e.data && e.data.type === 'fuey-market-sync') syncFromParent(e.data);
         });
+        document.addEventListener('pointerdown', function () {
+            try { window.parent.postMessage({ type: 'fuey-market-close-menus' }, '*'); } catch (e) {}
+        }, true);
         setInterval(renderRate, 1000);
         setTimeout(function () { refreshRate(true); }, 900);
         setInterval(function () { refreshRate(false); }, 30000);

@@ -279,6 +279,7 @@
     Object.keys(EXTRA_MARKET).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_MARKET[code])});
     var EXTRA_TAB={'zh-CN':{preciseTabCreate:'精确的标签页创建',preciseTabCreateHint:'开启后，点击加号可新建标签页或标签组'},'zh-TW':{preciseTabCreate:'精確的標籤頁建立',preciseTabCreateHint:'開啟後，點擊加號可新增標籤頁或標籤組'},'en-US':{preciseTabCreate:'Precise tab creation',preciseTabCreateHint:'Show new tab and tab group choices when clicking the plus button'},'ja-JP':{preciseTabCreate:'正確なタブ作成',preciseTabCreateHint:'プラスを押すと新しいタブまたはタブグループを選択できます'},'ko-KR':{preciseTabCreate:'정확한 탭 생성',preciseTabCreateHint:'더하기를 누르면 새 탭 또는 탭 그룹을 선택할 수 있습니다'},'fr-FR':{preciseTabCreate:'Création précise d’onglets',preciseTabCreateHint:'Affiche le choix nouvel onglet ou groupe en cliquant sur +'},'de-DE':{preciseTabCreate:'Genaue Tab-Erstellung',preciseTabCreateHint:'Beim Klicken auf + zwischen neuem Tab und Tab-Gruppe wählen'},'es-ES':{preciseTabCreate:'Creación precisa de pestañas',preciseTabCreateHint:'Al pulsar +, elige entre nueva pestaña o grupo de pestañas'},'ru-RU':{preciseTabCreate:'Точное создание вкладок',preciseTabCreateHint:'При нажатии + выберите новую вкладку или группу вкладок'},'pt-BR':{preciseTabCreate:'Criação precisa de abas',preciseTabCreateHint:'Ao clicar em +, escolha nova aba ou grupo de abas'},'it-IT':{preciseTabCreate:'Creazione precisa delle schede',preciseTabCreateHint:'Cliccando + scegli tra nuova scheda o gruppo di schede'},'ar-SA':{preciseTabCreate:'إنشاء دقيق للتبويبات',preciseTabCreateHint:'عند النقر على + اختر تبويبًا جديدًا أو مجموعة تبويبات'},'lzh':{preciseTabCreate:'精造頁',preciseTabCreateHint:'啟後按加，可擇新頁或頁組'}};
     Object.keys(EXTRA_TAB).forEach(function(code){D[code]=Object.assign({},D[code],EXTRA_TAB[code])});
+    if(window.FUEY_FEATURE_I18N)Object.keys(window.FUEY_FEATURE_I18N).forEach(function(code){D[code]=Object.assign({},D[code]||{},window.FUEY_FEATURE_I18N[code])});
         C.LANGS=[{code:'system',name:'System'},{code:'zh-CN',name:'简体中文'},{code:'zh-TW',name:'繁體中文'},{code:'lzh',name:'文言文'},{code:'en-US',name:'English'},{code:'ja-JP',name:'日本語'},{code:'ko-KR',name:'한국어'},{code:'fr-FR',name:'Français'},{code:'de-DE',name:'Deutsch'},{code:'es-ES',name:'Español'},{code:'ru-RU',name:'Русский'},{code:'pt-BR',name:'Português'},{code:'it-IT',name:'Italiano'},{code:'ar-SA',name:'العربية'}];
     
     C.resolveLang=function(lang){
@@ -564,8 +565,14 @@
     })();
     var STORAGE=INC?memoryStorage:localStorage;
     var PREFIX='fuey.v26.12.03.0.';
-    C.VERSION='v26.12.03.0';
+    C.VERSION='v26.12.6.0';
     C.isIncognito=INC;
+    if(INC){try{sessionStorage.clear()}catch(e){}memoryStorage.clear()}
+    C.clearIncognitoSession=function(){
+    if(!INC)return;
+    try{memoryStorage.clear()}catch(e){}
+    try{sessionStorage.clear()}catch(e){}
+    };
     
     function readStore(name,fb){try{var raw=STORAGE.getItem(PREFIX+name);if(raw===null)return fb;var p=JSON.parse(raw);return p&&typeof p==='object'?p:fb}catch(e){return fb}}
     function writeStore(name,val){try{STORAGE.setItem(PREFIX+name,JSON.stringify(val));return true}catch(e){return false}}
@@ -683,7 +690,8 @@
     {id:'fullscreen',nameKey:'pluginFullscreen',descKey:'pluginFullscreenDesc'},
     {id:'camera-safe',nameKey:'pluginCamera',descKey:'pluginCameraDesc'},
     {id:'ai-work',nameKey:'pluginAiWork',descKey:'pluginAiWorkDesc'},
-    {id:'devtools',nameKey:'pluginDevtools',descKey:'pluginDevtoolsDesc'}
+    {id:'devtools',nameKey:'pluginDevtools',descKey:'pluginDevtoolsDesc'},
+    {id:'work-cards',nameKey:'pluginWorkCards',descKey:'pluginWorkCardsDesc'}
     ];
     C.bookmarksStore=createStore('bookmarks',{items:[],groups:[{id:'default',name:'默认收藏夹'}]});
     C.shortcutsStore=createStore('shortcuts',{items:[]});
@@ -831,12 +839,13 @@
     overlay.querySelector('[data-confirm]').textContent=options.confirmText||C.t('confirm');
     overlay.querySelector('.modal-body').append(options.body);
     var closed=false;
-    function close(){if(closed)return;closed=true;document.removeEventListener('keydown',onKey);overlay.classList.add('is-out');setTimeout(function(){overlay.remove()},160)}
+    function close(cancelled){if(closed)return;closed=true;document.removeEventListener('keydown',onKey);overlay.classList.add('is-out');setTimeout(function(){overlay.remove()},160);if(cancelled&&typeof options.onCancel==='function')options.onCancel()}
     function confirm(){var result=options.onConfirm?options.onConfirm():true;if(result!==false)close()}
     function onKey(e){if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();confirm()}}
     overlay.addEventListener('click',function(e){
     if(e.target===overlay)close();
-    if(e.target.closest('[data-close]')||e.target.closest('[data-cancel]'))close();
+    if(e.target.closest('[data-close]'))close();
+    if(e.target.closest('[data-cancel]'))close(true);
     if(e.target.closest('[data-confirm]'))confirm();
     });
     document.addEventListener('keydown',onKey);

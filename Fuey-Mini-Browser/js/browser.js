@@ -460,11 +460,81 @@
     if(tab){toolbarRefs.back.disabled=tab.index<=0;toolbarRefs.forward.disabled=tab.index>=tab.history.length-1}
     }
     
+    var homeWidgets={};
+    var homeWidgetHost=null;
+    var homeWidgetSeq=0;
+    var homeVisible=false;
+    var homeListeners=new Set();
+    function isHomeRoute(){
+    var entry=currentEntry();
+    return !!(entry&&entry.kind==='page'&&entry.route==='/home');
+    }
+    function ensureHomeHost(){
+    if(homeWidgetHost&&homeWidgetHost.parentNode)return homeWidgetHost;
+    if(!document.body)return null;
+    homeWidgetHost=document.createElement('div');
+    homeWidgetHost.className='fuey-home-layer';
+    document.body.append(homeWidgetHost);
+    return homeWidgetHost;
+    }
+    function syncHomeWidgets(){
+    var visible=isHomeRoute();
+    if(!homeWidgetHost&&Object.keys(homeWidgets).length)ensureHomeHost();
+    if(homeWidgetHost){
+    homeWidgetHost.classList.toggle('is-visible',visible);
+    if(visible){
+    Object.keys(homeWidgets).sort(function(a,b){
+    var x=homeWidgets[a],y=homeWidgets[b];
+    return(x.order-y.order)||(x.seq-y.seq);
+    }).forEach(function(id){
+    var node=homeWidgets[id].node;
+    if(node&&node.parentNode!==homeWidgetHost)homeWidgetHost.append(node);
+    });
+    }
+    }
+    if(visible!==homeVisible){
+    homeVisible=visible;
+    homeListeners.forEach(function(fn){try{fn(visible)}catch(e){}});
+    }
+    }
+    window.FueyHome={
+    add:function(id,node,options){
+    if(!id||!node)return null;
+    if(typeof node==='function')node=node();
+    if(!node||node.nodeType!==1)return null;
+    options=options||{};
+    var old=homeWidgets[id];
+    if(old&&old.node!==node&&old.node.parentNode)old.node.remove();
+    if(options.className)String(options.className).split(/\s+/).filter(Boolean).forEach(function(name){node.classList.add(name)});
+    node.dataset.homeWidget=id;
+    homeWidgets[id]={node:node,order:Number(options.order)||0,seq:old?old.seq:homeWidgetSeq++};
+    syncHomeWidgets();
+    return node;
+    },
+    remove:function(id){
+    var item=homeWidgets[id];
+    if(!item)return;
+    delete homeWidgets[id];
+    if(item.node&&item.node.parentNode)item.node.remove();
+    syncHomeWidgets();
+    },
+    has:function(id){return !!homeWidgets[id]},
+    isHome:isHomeRoute,
+    refresh:syncHomeWidgets,
+    onChange:function(fn){
+    if(typeof fn!=='function')return function(){};
+    homeListeners.add(fn);
+    return function(){homeListeners.delete(fn)};
+    }
+    };
+    window.FueyHome.mount=window.FueyHome.add;
+    window.FueyHome.unmount=window.FueyHome.remove;
+
     var lastKey=null;
     function renderViewport(entry,force){
     var viewport=document.querySelector('#viewport');
     if(!viewport)return;
-    if(!entry){viewport.innerHTML='';return}
+    if(!entry){viewport.innerHTML='';syncHomeWidgets();return}
     var key=entry.kind==='page'?'p:'+entry.route:'w:'+entry.url;
     if(!force&&key===lastKey)return;
     lastKey=key;
@@ -487,6 +557,7 @@
     renderTabs();
     });
     }
+    syncHomeWidgets();
     }
     
     function withBase(html,url){
@@ -790,7 +861,7 @@
     prepareGameStorage();
     var overlay=document.createElement('div');
     overlay.className='game-overlay';
-    overlay.innerHTML='<div class="game-overlay-card"><div class="game-overlay-head"><span>'+C.t('offlineGame')+'</span><button class="game-overlay-close" type="button" aria-label="'+C.t('close')+'" title="'+C.t('close')+'">'+C.ICONS.x+'</button></div><iframe class="game-overlay-frame" src="./tools/game/embed.html" title="Dino"></iframe></div>';
+    overlay.innerHTML='<div class="game-overlay-card"><div class="game-overlay-head"><span>'+C.t('offlineGame')+'</span><button class="game-overlay-close" type="button" aria-label="'+C.t('close')+'" title="'+C.t('close')+'">'+C.ICONS.x+'</button></div><iframe class="game-overlay-frame" src="./tools/game/embed.html?v=26.12.6.0" title="Dino"></iframe></div>';
     document.body.append(overlay);
     var frame=overlay.querySelector('.game-overlay-frame');
     function close(){overlay.remove()}
@@ -843,6 +914,13 @@
     }
     
     var mainMenuEl=null,bookmarksMenuEl=null,zoomMenuEl=null;
+    B.closeMenus=function(){
+    if(mainMenuEl)mainMenuEl.hidden=true;
+    if(bookmarksMenuEl)bookmarksMenuEl.hidden=true;
+    if(zoomMenuEl)zoomMenuEl.hidden=true;
+    closeTabsSheet();
+    C.closeAllSelects();
+    };
     
     var MENU_MAIN=[
     {key:'newTab',act:'new-tab',icon:'plus',sc:'Ctrl+T'},
@@ -1151,7 +1229,9 @@
     B.prepareGameStorage=prepareGameStorage;
     function syncGameFrames(){
     var cs=getComputedStyle(document.documentElement);
-    var dark=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var darkTheme=document.documentElement.dataset.homeDark==='true';
+    if(!darkTheme)darkTheme=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var dark=darkTheme;
     var appLang=C.resolveLang(C.settingsStore.get().language);
     var gameLang=gameLangCode();
     prepareGameStorage();

@@ -1,4 +1,4 @@
-const CACHE_NAME = "fuey-site-cache-v1";
+const CACHE_NAME = "fuey-site-cache-v2";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {

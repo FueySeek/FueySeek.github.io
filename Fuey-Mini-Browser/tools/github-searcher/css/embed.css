@@ -1,15 +1,23 @@
 body.embed { background: var(--bg); }
+body.embed, body.embed * { -webkit-user-select: none; user-select: none; }
+body.embed input,
+body.embed textarea,
+body.embed [contenteditable="true"],
+body.embed .md-content,
+body.embed .md-content *,
+body.embed .release-body,
+body.embed .release-body *,
+body.embed .asset-hash-row code { -webkit-user-select: text; user-select: text; }
 body.embed .card { width: 100%; max-width: none; height: 100vh; max-height: none; padding: 16px 18px 10px; border: 0; border-radius: 0; box-shadow: none; background: var(--nav-bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
 body.embed .settings-btn,
-body.embed .main-tabs,
 body.embed #tabApp,
-body.embed #tabCustom,
 body.embed .settings-panel,
 body.embed .footer,
 body.embed .site-footer { display: none !important; }
+body.embed .main-tab[data-tab="app"] { display: none !important; }
 body.embed .logo { font-size: 24px; margin-bottom: 12px; }
 body.embed .tab-panel-wrap { overflow: visible; flex: 1; min-height: 0; }
-body.embed #tabMarket { display: flex !important; }
+body.embed .main-tabs { margin-bottom: 12px; }
 body.embed .market-body { padding-bottom: 8px; }
 body.embed .market-rate-strip { display: flex; }
 .market-rate-strip { display: none; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; padding: 7px 11px; border-radius: 9px; background: rgba(0,0,0,.04); font-size: 11px; color: var(--text-sec); }
