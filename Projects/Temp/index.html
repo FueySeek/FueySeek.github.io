@@ -29,6 +29,16 @@
   color-scheme: dark;
 }
 
+* {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
+}
+
+a,
+button,
+[role="button"] {
+  touch-action: manipulation;
+}
+
 html[data-theme="light"] {
   --bg: #f4f1ea;
   --panel: #fffdf8;
@@ -1178,21 +1188,6 @@ html[data-theme="light"] #themeToggle .icon-moon {
     gap: 7px;
     flex-wrap: wrap;
   }
-
-  html,
-body {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button,
-a,
-input,
-select,
-textarea,
-label,
-[role="button"] {
-  -webkit-tap-highlight-color: transparent;
-}
 
   </style>
 </head>
