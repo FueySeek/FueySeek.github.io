@@ -1,0 +1,4204 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>节目管理</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23a5342c'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-size='36' fill='%23f7eedc'%3E春%3C/text%3E%3C/svg%3E">
+  <style>
+:root {
+  --bg: #141413;
+  --panel: #1d1d1b;
+  --ink: #ece7db;
+  --muted: #9d9689;
+  --line: #34312b;
+  --accent: #9ab7c8;
+  --accent-soft: #26323a;
+  --accent-ink: #0f1518;
+  --ok: #7fd3ac;
+  --ok-bg: #1f3a2e;
+  --warn: #e6b76f;
+  --warn-bg: #3b2f1a;
+  --bad: #f08b82;
+  --bad-bg: #3c2320;
+  --tab-bg: #22211e;
+  --input-bg: #171715;
+  --overlay: rgba(0, 0, 0, 0.68);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --modal-shadow: 0 14px 44px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #f4f1ea;
+  --panel: #fffdf8;
+  --ink: #2c2a26;
+  --muted: #7b7468;
+  --line: #e4ddd0;
+  --accent: #3d5a6c;
+  --accent-soft: #e8eef1;
+  --accent-ink: #ffffff;
+  --ok: #2e7d5b;
+  --ok-bg: #e6f2ec;
+  --warn: #9a6a1f;
+  --warn-bg: #f7efdf;
+  --bad: #a53a32;
+  --bad-bg: #f8e7e4;
+  --tab-bg: #e9e3d7;
+  --input-bg: #fffdf8;
+  --overlay: rgba(20, 16, 12, 0.42);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --modal-shadow: 0 14px 44px rgba(36, 27, 18, 0.2);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg);
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--line) var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  line-height: 1.65;
+  font-size: 14px;
+  outline: none;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+  transition: background-color 9999s ease-out 0s;
+  box-shadow: 0 0 0 1000px var(--input-bg) inset;
+}
+
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+header {
+  padding: 28px 20px 18px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.header-tools,
+.auth-actions,
+.session-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.session-badge {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 28px;
+}
+
+.auth-gate {
+  min-height: calc(100vh - 230px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px 60px;
+}
+
+.auth-gate-card {
+  width: min(520px, 100%);
+  padding: 38px 34px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--modal-shadow);
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+
+.auth-gate-card h2 {
+  margin: 0 0 12px;
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.auth-gate-card p {
+  margin: 0 auto;
+  max-width: 410px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.auth-gate-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn-large {
+  padding: 10px 28px;
+  font-size: 14px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.stat .num {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.stat .label {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.admin-panel {
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.panel-head,
+.warning-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.panel-head h2,
+.warning-head h2 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.panel-note {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.panel-empty {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.review-list,
+.directory-list {
+  display: grid;
+  gap: 10px;
+}
+
+.review-item,
+.directory-item {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--input-bg);
+}
+
+.review-item h3,
+.directory-item h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.review-meta,
+.directory-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.review-text,
+.directory-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.review-approve {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.review-reject {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0 12px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--tab-bg);
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.tabs button {
+  border: 0;
+  background: transparent;
+  padding: 7px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.tabs button.active {
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+input[type="search"],
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--ink);
+  font-size: 13px;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+input[type="search"] {
+  width: 250px;
+  max-width: 60vw;
+}
+
+input[type="search"]:focus,
+input[type="text"]:focus,
+input[type="password"]:focus,
+select:focus,
+textarea:focus,
+.dropdown-trigger:focus {
+  border-color: var(--accent);
+}
+
+input[readonly] {
+  color: var(--muted);
+  cursor: default;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%239d9689' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 8px;
+  cursor: pointer;
+}
+
+select option {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+  min-width: 140px;
+  vertical-align: middle;
+}
+
+.dropdown-trigger {
+  width: 100%;
+  min-height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.dropdown-trigger:hover,
+.dropdown.open .dropdown-trigger {
+  border-color: var(--accent);
+}
+
+.dropdown-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown-caret {
+  width: 7px;
+  height: 7px;
+  border-right: 1.8px solid var(--muted);
+  border-bottom: 1.8px solid var(--muted);
+  transform: rotate(45deg) translateY(-2px);
+  flex: none;
+  transition: transform 0.18s ease;
+}
+
+.dropdown.open .dropdown-caret {
+  transform: rotate(225deg) translate(-1px, -1px);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  min-width: 100%;
+  max-height: 240px;
+  overflow: auto;
+  padding: 5px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--modal-shadow);
+}
+
+.dropdown-option {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dropdown-option:hover,
+.dropdown-option:focus-visible {
+  background: var(--accent-soft);
+  outline: none;
+}
+
+.dropdown-option.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.native-select-hidden {
+  display: none !important;
+}
+
+.form-field .dropdown {
+  width: 100%;
+}
+
+.head-right .dropdown {
+  min-width: 96px;
+}
+
+.filters .dropdown {
+  min-width: 136px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn.ghost {
+  background: transparent;
+}
+
+.btn.ghost:hover {
+  background: var(--accent-soft);
+}
+
+.icon-btn {
+  padding: 7px 9px;
+  line-height: 0;
+}
+
+.icon-btn svg {
+  display: block;
+}
+
+#themeToggle .icon-moon {
+  display: none;
+}
+
+html[data-theme="light"] #themeToggle .icon-sun {
+  display: none;
+}
+
+html[data-theme="light"] #themeToggle .icon-moon {
+  display: block;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.hint.ok {
+  color: var(--ok);
+}
+
+.hint.bad {
+  color: var(--bad);
+}
+
+.cards {
+  display: grid;
+  gap: 14px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.no {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.card-head h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.head-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.pill.ok {
+  color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.pill.warn {
+  color: var(--warn);
+  background: var(--warn-bg);
+}
+
+.pill.bad {
+  color: var(--bad);
+  background: var(--bad-bg);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px 18px;
+  margin: 0;
+}
+
+.fields div {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fields dt {
+  color: var(--muted);
+  font-size: 12px;
+  flex: 0 0 68px;
+}
+
+.fields dd {
+  margin: 0;
+  font-size: 13px;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.reason {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.submission-content {
+  margin: 10px 0 0;
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.review-opinion {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--input-bg);
+  display: grid;
+  gap: 8px;
+}
+
+.review-opinion label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.review-opinion textarea {
+  width: 100%;
+  min-height: 62px;
+  resize: vertical;
+}
+
+.review-opinion-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.warning-panel {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--bad);
+  border-radius: 12px;
+  background: var(--bad-bg);
+}
+
+.warning-list {
+  display: grid;
+  gap: 8px;
+}
+
+.warning-item {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 12px;
+  background: var(--panel);
+  display: grid;
+  gap: 4px;
+}
+
+.warning-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.warning-title {
+  font-size: 13px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.warning-excerpt {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.warning-empty {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 0;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 20;
+}
+
+.modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: var(--modal-shadow);
+}
+
+.modal.small {
+  max-width: 370px;
+}
+
+.modal.rules-modal {
+  max-width: 660px;
+}
+
+.modal h2 {
+  margin: 0 0 14px;
+  font-size: 17px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 11px;
+}
+
+.form-field {
+  display: grid;
+  gap: 4px;
+}
+
+.form-field label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+}
+
+.form-field textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.input-with-action {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.input-with-action input {
+  flex: 1;
+  min-width: 0;
+}
+
+.input-with-action .btn {
+  white-space: nowrap;
+}
+
+.performer-list {
+  display: grid;
+  gap: 8px;
+}
+
+.performer-row {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--input-bg);
+}
+
+.performer-line,
+.music-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.performer-line input,
+.music-line input {
+  flex: 1;
+  min-width: 0;
+}
+
+.performer-add {
+  color: var(--accent);
+  font-size: 18px;
+  line-height: 1;
+  padding: 8px 12px;
+}
+
+.performer-remove {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  padding: 8px 11px;
+}
+
+.performer-status:empty {
+  display: none;
+}
+
+.music-add-btn {
+  justify-self: start;
+}
+
+.confirm-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+  cursor: pointer;
+}
+
+.confirm-check input {
+  margin: 4px 0 0;
+  accent-color: var(--accent);
+  flex: none;
+}
+
+.rules-tabs {
+  margin-bottom: 14px;
+  width: fit-content;
+}
+
+.rules-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: -6px 0 13px;
+}
+
+.rules-panel {
+  display: grid;
+  gap: 13px;
+}
+
+.rules-panel h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.rules-panel p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.register-panel {
+  display: block;
+}
+
+.auth-switch {
+  margin: 14px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.link-btn {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+  padding: 0 2px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.28s ease, opacity 0.28s ease, visibility 0.28s ease;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 9px 16px;
+  border-radius: 14px;
+  font-size: 12px;
+  line-height: 1.65;
+  text-align: center;
+  box-shadow: var(--modal-shadow);
+  z-index: 100;
+  max-width: 82vw;
+}
+
+.toast.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.toast.error {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.toast.warn {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.toast.success {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 0 20px 30px;
+}
+
+@media (max-width: 620px) {
+  h1 {
+    font-size: 18px;
+  }
+
+  .header-tools {
+    width: 100%;
+  }
+
+  .auth-gate-card {
+    padding: 28px 20px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .head-right {
+    margin-left: 0;
+  }
+
+  .filters {
+    width: 100%;
+  }
+
+  .filters .dropdown {
+    flex: 1;
+  }
+
+  input[type="search"] {
+    width: 100%;
+    max-width: none;
+    flex: 1 1 200px;
+  }
+
+  .modal {
+    padding: 18px;
+  }
+
+  .input-with-action {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+  .org-view-switcher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .org-view-switcher .dropdown {
+    min-width: 180px;
+  }
+
+  .question-list,
+  .account-list {
+    display: grid;
+    gap: 9px;
+  }
+
+  .question-item,
+  .account-item {
+    display: grid;
+    gap: 8px;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--input-bg);
+  }
+
+  .question-item .performer-line input {
+    flex: 1;
+  }
+
+  .reg-question-answer.invalid-answer {
+    border-color: var(--bad);
+  }
+
+  .account-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .account-title strong {
+    font-size: 13px;
+  }
+
+  .account-password-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .account-password-row input {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .account-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <div>
+        <h1>节目管理</h1>
+        <p class="subtitle">节目报名 · 投稿审核 · 组织协作 · 内容安全</p>
+      </div>
+      <div class="header-tools">
+        <button id="orgDirectoryBtn" class="btn ghost" type="button">组织列表</button>
+        <button id="rulesBtn" class="btn ghost" type="button">查看规则</button>
+        <button id="themeToggle" class="btn ghost icon-btn" type="button" aria-label="切换主题" title="切换主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+        </button>
+        <div id="authActions" class="auth-actions">
+          <button id="headerLoginBtn" class="btn primary" type="button">登录</button>
+          <button id="headerRegisterBtn" class="btn" type="button">注册</button>
+        </div>
+        <div id="sessionActions" class="session-actions" hidden>
+          <span id="sessionBadge" class="session-badge"></span>
+          <button id="accountManageBtn" class="btn" type="button" hidden>账户管理</button>
+          <button id="orgSettingsBtn" class="btn" type="button" hidden>组织设置</button>
+          <button id="siteSettingsBtn" class="btn" type="button" hidden>网站设置</button>
+          <button id="repoSettingsBtn" class="btn" type="button" hidden>仓库配置</button>
+          <button id="logoutBtn" class="btn ghost" type="button">退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="authGate" class="auth-gate">
+    <div class="auth-gate-card">
+      <span class="eyebrow">节目报名 · 投稿审核</span>
+      <h2>登录后查看名单</h2>
+      <p>请使用网站管理员、组织管理员或已通过审核的成员账号登录。登录状态只保存在当前页面中，不会写入 Cookie。</p>
+      <div class="auth-gate-actions">
+        <button id="gateLoginBtn" class="btn primary btn-large" type="button">登录</button>
+        <button id="gateRegisterBtn" class="btn btn-large" type="button">注册</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="appMain" hidden>
+    <section class="summary" id="summary"></section>
+
+    <section id="orgReviewPanel" class="admin-panel" hidden>
+      <div class="panel-head">
+        <h2>组织注册审核</h2>
+        <span id="orgPendingCount" class="pill warn">0</span>
+      </div>
+      <p class="panel-note">审核通过后会把组织加入网站列表，组织管理员登录后配置自己的独立数据仓库。</p>
+      <div id="orgPendingList" class="review-list"></div>
+      <p id="orgPendingEmpty" class="panel-empty">暂无待审核的组织注册申请</p>
+    </section>
+
+    <section id="memberReviewPanel" class="admin-panel" hidden>
+      <div class="panel-head">
+        <h2>个人注册审核</h2>
+        <span id="memberPendingCount" class="pill warn">0</span>
+      </div>
+      <p class="panel-note">个人注册需要由所属组织的管理员审核，通过后才能使用账号登录。</p>
+      <div id="memberPendingList" class="review-list"></div>
+      <p id="memberPendingEmpty" class="panel-empty">暂无待审核的个人注册申请</p>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" role="tablist">
+        <button id="tab-programs" class="active" data-tab="programs" role="tab" type="button">节目报名</button>
+        <button id="tab-submissions" data-tab="submissions" role="tab" type="button">投稿</button>
+      </div>
+      <div class="filters">
+        <input id="search" type="search" placeholder="搜索编号 / 姓名 / 标题 / 内容">
+        <select id="status" aria-label="状态筛选"></select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <div id="orgViewSwitcher" class="org-view-switcher" hidden>
+        <label for="orgViewSelect">查看组织</label>
+        <select id="orgViewSelect"></select>
+      </div>
+      <button id="addBtn" class="btn" type="button">添加报名</button>
+      <button id="downloadBtn" class="btn" type="button" hidden>下载数据</button>
+      <button id="uploadBtn" class="btn" type="button" hidden>上传至仓库</button>
+    </div>
+
+    <section id="warningPanel" class="warning-panel" hidden>
+      <div class="warning-head">
+        <h2>违规警告</h2>
+        <span id="warningCount" class="pill bad">0</span>
+      </div>
+      <div id="warningList" class="warning-list"></div>
+      <p id="warningEmpty" class="warning-empty">暂无违规警告</p>
+    </section>
+
+    <div class="cards" id="cards"></div>
+    <p class="empty" id="empty" hidden>没有匹配的内容</p>
+  </main>
+
+  <footer id="footer" class="footer"></footer>
+
+  <div class="modal-backdrop" id="loginModal" hidden>
+    <div class="modal small">
+      <h2>登录</h2>
+      <p class="rules-note">登录状态仅保留在当前页面，不保存 Cookie。</p>
+      <form id="loginForm" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="loginOrganization">选择组织</label>
+            <select id="loginOrganization"></select>
+          </div>
+          <div class="form-field">
+            <label for="loginUsername">用户名称</label>
+            <input id="loginUsername" type="text" autocomplete="username">
+          </div>
+          <div class="form-field">
+            <label for="loginPassword">密码</label>
+            <input id="loginPassword" type="password" autocomplete="current-password">
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="loginCancel" class="btn" type="button">取消</button>
+          <button id="loginSubmitBtn" class="btn primary" type="submit">登录</button>
+        </div>
+      </form>
+      <p class="auth-switch">还没有账号？<button id="loginToRegister" class="link-btn" type="button">去注册</button></p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="registerModal" hidden>
+    <div class="modal rules-modal">
+      <h2>注册</h2>
+      <div class="tabs rules-tabs register-tabs" role="tablist">
+        <button id="registerPersonalTab" class="active" data-register-tab="personal" role="tab" type="button">注册个人</button>
+        <button id="registerOrganizationTab" data-register-tab="organization" role="tab" type="button">注册组织</button>
+      </div>
+
+      <div id="personalRegisterPanel" class="register-panel">
+        <p class="rules-note">填写真实资料并选择所属组织。提交后会进入该组织的审核队列，由组织管理员审核。</p>
+        <form id="personalRegisterForm" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="regUserName">用户名称</label>
+              <input id="regUserName" type="text" autocomplete="off">
+            </div>
+            <div class="form-field">
+              <label for="regMemberNo">在组织内的编号</label>
+              <input id="regMemberNo" type="text" autocomplete="off" placeholder="例如：005">
+            </div>
+            <div class="form-field">
+              <label for="regPassword">密码</label>
+              <input id="regPassword" type="password" autocomplete="new-password">
+            </div>
+            <div class="form-field">
+              <label for="regPasswordConfirm">再次输入密码</label>
+              <input id="regPasswordConfirm" type="password" autocomplete="new-password">
+              <div id="regPasswordHint" class="hint"></div>
+            </div>
+            <div class="form-field">
+              <label for="regOrgName">组织名称</label>
+              <div class="input-with-action">
+                <input id="regOrgName" type="text" autocomplete="off" placeholder="输入组织名称">
+                <button id="regOrgLookupBtn" class="btn" type="button">添加组织</button>
+              </div>
+              <div id="regOrgStatus" class="hint" aria-live="polite"></div>
+            </div>
+            <div class="form-field" id="regQuestionsField" hidden>
+              <label>注册问答</label>
+              <div id="regQuestionsList" class="question-list"></div>
+              <div class="hint">请回答组织设置的注册问题，答案不区分大小写。</div>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn register-cancel" type="button">取消</button>
+            <button class="btn primary" type="submit">提交个人注册</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="organizationRegisterPanel" class="register-panel" hidden>
+        <p class="rules-note">注册组织后需要等待网站管理员审核。审核通过前不会出现在组织列表中，通过后由组织管理员登录配置自己的独立数据仓库。</p>
+        <form id="organizationRegisterForm" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="regOrgRegisterName">组织名称</label>
+              <input id="regOrgRegisterName" type="text" autocomplete="off">
+            </div>
+            <div class="form-field">
+              <label for="regOrgPurpose">组织用途</label>
+              <textarea id="regOrgPurpose" placeholder="说明组织主要负责的活动、审核范围和使用目的"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="regOrgAdminName">管理员名称</label>
+              <input id="regOrgAdminName" type="text" autocomplete="off">
+            </div>
+            <div class="form-field">
+              <label for="regOrgAdminPassword">管理员密码</label>
+              <input id="regOrgAdminPassword" type="password" autocomplete="new-password">
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn register-cancel" type="button">取消</button>
+            <button class="btn primary" type="submit">提交组织注册</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="rulesModal" hidden>
+    <div class="modal rules-modal">
+      <h2>用户协议与规则</h2>
+      <div class="tabs rules-tabs" role="tablist">
+        <button id="agreementTab" class="active" data-rule-tab="agreement" role="tab" type="button">用户协议</button>
+        <button id="rulesTab" data-rule-tab="rules" role="tab" type="button">规则</button>
+      </div>
+      <div id="agreementPanel" class="rules-panel"></div>
+      <div id="rulesPanel" class="rules-panel" hidden></div>
+      <div class="modal-actions">
+        <button id="rulesClose" class="btn" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="orgDirectoryModal" hidden>
+    <div class="modal rules-modal">
+      <h2>组织列表</h2>
+      <p class="rules-note">这里列出已通过审核的组织。配置仓库成功的组织会同时展示文件管理链接。</p>
+      <div id="orgDirectoryList" class="directory-list"></div>
+      <p id="orgDirectoryEmpty" class="panel-empty">暂无已通过审核的组织</p>
+      <div class="modal-actions">
+        <button id="orgDirectoryClose" class="btn" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="addModal" hidden>
+    <div class="modal">
+      <h2 id="addModalTitle">添加报名</h2>
+      <form id="addForm" novalidate>
+        <div class="form-grid">
+          <div class="form-field" data-program-field>
+            <label for="addTitle">节目名</label>
+            <input id="addTitle" type="text" autocomplete="off">
+          </div>
+          <div class="form-field" data-submission-field hidden>
+            <label for="addTopic">投稿主题</label>
+            <input id="addTopic" type="text" autocomplete="off">
+          </div>
+          <div class="form-field" data-submission-field hidden>
+            <label for="addCategory">类别</label>
+            <input id="addCategory" type="text" placeholder="如：设计、字体、UI" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label for="addContent">内容</label>
+            <textarea id="addContent" placeholder="请详细填写内容"></textarea>
+          </div>
+          <div class="form-field" data-program-field>
+            <label for="addTransition">过场方式（可留空）</label>
+            <input id="addTransition" type="text">
+          </div>
+          <div class="form-field">
+            <label>表演者 / 用户 <span class="hint bad">*</span></label>
+            <div id="performerList" class="performer-list"></div>
+            <div class="hint">点击姓名后的加号可以添加多位表演者或用户，每位成员都必须已经通过注册审核。</div>
+          </div>
+          <div class="form-field" data-program-field>
+            <label>音乐（可添加多首）</label>
+            <div id="musicList" class="performer-list"></div>
+            <button id="addMusicBtn" class="btn music-add-btn" type="button">＋ 添加音乐</button>
+          </div>
+          <div class="form-field" data-program-field>
+            <label for="addRemark">备注（可留空）</label>
+            <textarea id="addRemark"></textarea>
+          </div>
+          <label class="confirm-check" for="originalConfirm">
+            <input id="originalConfirm" type="checkbox">
+            <span>我确认以上节目或投稿内容、音乐及表演形式由本人亲自创作，或已经取得全体参与者及权利人的合法授权。</span>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button id="addCancel" class="btn" type="button">取消</button>
+          <button id="addSubmitBtn" class="btn primary" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="repoModal" hidden>
+    <div class="modal">
+      <h2>组织仓库配置</h2>
+      <p class="rules-note">为当前组织配置独立的数据仓库。仓库名由该组织所有审核文字组成的 MD5 前 16 位生成，验证成功后会出现在组织列表的“文件管理”链接中。</p>
+      <form id="repoForm" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="repoOwner">GitHub 用户名或组织名</label>
+            <input id="repoOwner" type="text" autocomplete="off" placeholder="例如：FueySeek">
+          </div>
+          <div class="form-field">
+            <label for="repoName">仓库名称（自动生成）</label>
+            <input id="repoName" type="text" readonly>
+          </div>
+          <div class="form-field">
+            <label for="repoToken">GitHub Token</label>
+            <input id="repoToken" type="password" autocomplete="off" placeholder="需要对该仓库拥有读写权限">
+          </div>
+          <p id="repoHashHint" class="hint"></p>
+        </div>
+        <div class="modal-actions">
+          <button id="repoCancel" class="btn" type="button">取消</button>
+          <button id="repoSubmitBtn" class="btn primary" type="submit">验证并保存仓库</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="accountModal" hidden>
+    <div class="modal rules-modal">
+      <h2>账户管理</h2>
+      <p class="rules-note">组织管理员可以修改本组织管理员、预览账户和成员的密码，也可以删除成员。网站管理员切换查看组织后同样可以管理该组织用户。</p>
+      <div id="accountList" class="account-list"></div>
+      <p id="accountEmpty" class="panel-empty" hidden>暂无可管理的账户</p>
+      <div class="modal-actions">
+        <button id="accountClose" class="btn" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="orgSettingsModal" hidden>
+    <div class="modal rules-modal">
+      <h2>组织设置</h2>
+      <form id="orgSettingsForm" novalidate>
+        <div class="form-grid">
+          <p class="rules-note">设置注册编号规则、默认密码格式和注册问答。通过审核的新成员默认密码为“默认密码前缀 + 注册编号”。</p>
+          <div class="form-field">
+            <label for="defaultPasswordPrefix">默认密码前缀</label>
+            <input id="defaultPasswordPrefix" type="text" autocomplete="off" placeholder="例如：27902">
+          </div>
+          <div class="form-field">
+            <label for="maxMemberNumber">注册编号上限</label>
+            <input id="maxMemberNumber" type="number" min="1" max="9999" autocomplete="off">
+            <div class="hint">Fuey92 默认使用前缀 27902，编号上限为 40。</div>
+          </div>
+          <div class="form-field">
+            <label>注册问答</label>
+            <div id="registrationQuestionList" class="question-list"></div>
+            <button id="addRegistrationQuestionBtn" class="btn music-add-btn" type="button">＋ 添加问题</button>
+            <div class="hint">个人注册时必须回答这些问题，答案不区分大小写。</div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="orgSettingsCancel" class="btn" type="button">取消</button>
+          <button id="orgSettingsSubmitBtn" class="btn primary" type="submit">保存组织设置</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="siteSettingsModal" hidden>
+    <div class="modal rules-modal">
+      <h2>网站设置</h2>
+      <p class="rules-note">网站管理员可以删除组织，也可以切换查看组织后管理并删除该组织中的用户。删除组织会移除组织配置和该组织仓库中的数据，请谨慎操作。</p>
+      <div id="siteSettingsList" class="directory-list"></div>
+      <p id="siteSettingsEmpty" class="panel-empty" hidden>暂无组织</p>
+      <div class="modal-actions">
+        <button id="siteSettingsClose" class="btn" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data/website_administrator.js"></script>
+  <script src="js/data/organizational_list.js"></script>
+  <script src="js/data/default_organization.js"></script>
+  <script src="js/data/rules.js"></script>
+  <script>
+(function (global) {
+  function add32(a, b) {
+    return (a + b) >>> 0;
+  }
+
+  function cmn(q, a, b, x, s, t) {
+    a = add32(add32(a, q), add32(x, t));
+    return add32((a << s) | (a >>> (32 - s)), b);
+  }
+
+  function ff(a, b, c, d, x, s, t) {
+    return cmn((b & c) | (~b & d), a, b, x, s, t);
+  }
+
+  function gg(a, b, c, d, x, s, t) {
+    return cmn((b & d) | (c & ~d), a, b, x, s, t);
+  }
+
+  function hh(a, b, c, d, x, s, t) {
+    return cmn(b ^ c ^ d, a, b, x, s, t);
+  }
+
+  function ii(a, b, c, d, x, s, t) {
+    return cmn(c ^ (b | ~d), a, b, x, s, t);
+  }
+
+  function md5(value) {
+    var bytes = new TextEncoder().encode(String(value));
+    var length = bytes.length;
+    var size = length + 1;
+    while (size % 64 !== 0) size++;
+    var words = new Uint32Array(size / 4);
+    for (var i = 0; i < length; i++) {
+      words[i >> 2] |= bytes[i] << ((i % 4) * 8);
+    }
+    words[length >> 2] |= 0x80 << ((length % 4) * 8);
+    words[words.length - 2] = (length * 8) >>> 0;
+    words[words.length - 1] = Math.floor((length * 8) / 0x100000000) >>> 0;
+    var a0 = 0x67452301;
+    var b0 = 0xefcdab89;
+    var c0 = 0x98badcfe;
+    var d0 = 0x10325476;
+    for (var offset = 0; offset < words.length; offset += 16) {
+      var a = a0;
+      var b = b0;
+      var c = c0;
+      var d = d0;
+      var x = words.subarray(offset, offset + 16);
+      a = ff(a, b, c, d, x[0], 7, 0xd76aa478);
+      d = ff(d, a, b, c, x[1], 12, 0xe8c7b756);
+      c = ff(c, d, a, b, x[2], 17, 0x242070db);
+      b = ff(b, c, d, a, x[3], 22, 0xc1bdceee);
+      a = ff(a, b, c, d, x[4], 7, 0xf57c0faf);
+      d = ff(d, a, b, c, x[5], 12, 0x4787c62a);
+      c = ff(c, d, a, b, x[6], 17, 0xa8304613);
+      b = ff(b, c, d, a, x[7], 22, 0xfd469501);
+      a = ff(a, b, c, d, x[8], 7, 0x698098d8);
+      d = ff(d, a, b, c, x[9], 12, 0x8b44f7af);
+      c = ff(c, d, a, b, x[10], 17, 0xffff5bb1);
+      b = ff(b, c, d, a, x[11], 22, 0x895cd7be);
+      a = ff(a, b, c, d, x[12], 7, 0x6b901122);
+      d = ff(d, a, b, c, x[13], 12, 0xfd987193);
+      c = ff(c, d, a, b, x[14], 17, 0xa679438e);
+      b = ff(b, c, d, a, x[15], 22, 0x49b40821);
+      a = gg(a, b, c, d, x[1], 5, 0xf61e2562);
+      d = gg(d, a, b, c, x[6], 9, 0xc040b340);
+      c = gg(c, d, a, b, x[11], 14, 0x265e5a51);
+      b = gg(b, c, d, a, x[0], 20, 0xe9b6c7aa);
+      a = gg(a, b, c, d, x[5], 5, 0xd62f105d);
+      d = gg(d, a, b, c, x[10], 9, 0x02441453);
+      c = gg(c, d, a, b, x[15], 14, 0xd8a1e681);
+      b = gg(b, c, d, a, x[4], 20, 0xe7d3fbc8);
+      a = gg(a, b, c, d, x[9], 5, 0x21e1cde6);
+      d = gg(d, a, b, c, x[14], 9, 0xc33707d6);
+      c = gg(c, d, a, b, x[3], 14, 0xf4d50d87);
+      b = gg(b, c, d, a, x[8], 20, 0x455a14ed);
+      a = gg(a, b, c, d, x[13], 5, 0xa9e3e905);
+      d = gg(d, a, b, c, x[2], 9, 0xfcefa3f8);
+      c = gg(c, d, a, b, x[7], 14, 0x676f02d9);
+      b = gg(b, c, d, a, x[12], 20, 0x8d2a4c8a);
+      a = hh(a, b, c, d, x[5], 4, 0xfffa3942);
+      d = hh(d, a, b, c, x[8], 11, 0x8771f681);
+      c = hh(c, d, a, b, x[11], 16, 0x6d9d6122);
+      b = hh(b, c, d, a, x[14], 23, 0xfde5380c);
+      a = hh(a, b, c, d, x[1], 4, 0xa4beea44);
+      d = hh(d, a, b, c, x[4], 11, 0x4bdecfa9);
+      c = hh(c, d, a, b, x[7], 16, 0xf6bb4b60);
+      b = hh(b, c, d, a, x[10], 23, 0xbebfbc70);
+      a = hh(a, b, c, d, x[13], 4, 0x289b7ec6);
+      d = hh(d, a, b, c, x[0], 11, 0xeaa127fa);
+      c = hh(c, d, a, b, x[3], 16, 0xd4ef3085);
+      b = hh(b, c, d, a, x[6], 23, 0x04881d05);
+      a = hh(a, b, c, d, x[9], 4, 0xd9d4d039);
+      d = hh(d, a, b, c, x[12], 11, 0xe6db99e5);
+      c = hh(c, d, a, b, x[15], 16, 0x1fa27cf8);
+      b = hh(b, c, d, a, x[2], 23, 0xc4ac5665);
+      a = ii(a, b, c, d, x[0], 6, 0xf4292244);
+      d = ii(d, a, b, c, x[7], 10, 0x432aff97);
+      c = ii(c, d, a, b, x[14], 15, 0xab9423a7);
+      b = ii(b, c, d, a, x[5], 21, 0xfc93a039);
+      a = ii(a, b, c, d, x[12], 6, 0x655b59c3);
+      d = ii(d, a, b, c, x[3], 10, 0x8f0ccc92);
+      c = ii(c, d, a, b, x[10], 15, 0xffeff47d);
+      b = ii(b, c, d, a, x[1], 21, 0x85845dd1);
+      a = ii(a, b, c, d, x[8], 6, 0x6fa87e4f);
+      d = ii(d, a, b, c, x[15], 10, 0xfe2ce6e0);
+      c = ii(c, d, a, b, x[6], 15, 0xa3014314);
+      b = ii(b, c, d, a, x[13], 21, 0x4e0811a1);
+      a = ii(a, b, c, d, x[4], 6, 0xf7537e82);
+      d = ii(d, a, b, c, x[11], 10, 0xbd3af235);
+      c = ii(c, d, a, b, x[2], 15, 0x2ad7d2bb);
+      b = ii(b, c, d, a, x[9], 21, 0xeb86d391);
+      a0 = add32(a0, a);
+      b0 = add32(b0, b);
+      c0 = add32(c0, c);
+      d0 = add32(d0, d);
+    }
+    function wordHex(word) {
+      var result = "";
+      for (var index = 0; index < 4; index++) {
+        result += ((word >>> (index * 8)) & 0xff).toString(16).padStart(2, "0");
+      }
+      return result;
+    }
+    return wordHex(a0) + wordHex(b0) + wordHex(c0) + wordHex(d0);
+  }
+
+  global.MD5 = md5;
+})(window);
+
+  </script>
+  <script>
+(function () {
+  var openDropdown = null;
+
+  function enhanceSelect(select) {
+    if (select._customDropdown) return select._customDropdown.wrap;
+    var wrap = document.createElement("div");
+    wrap.className = "dropdown";
+    if (select.parentNode) select.parentNode.insertBefore(wrap, select);
+    select.classList.add("native-select-hidden");
+    select.tabIndex = -1;
+    select.setAttribute("aria-hidden", "true");
+    wrap.appendChild(select);
+    var trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "dropdown-trigger";
+    trigger.setAttribute("aria-haspopup", "listbox");
+    trigger.setAttribute("aria-expanded", "false");
+    var label = document.createElement("span");
+    label.className = "dropdown-value";
+    var caret = document.createElement("span");
+    caret.className = "dropdown-caret";
+    trigger.appendChild(label);
+    trigger.appendChild(caret);
+    var menu = document.createElement("div");
+    menu.className = "dropdown-menu";
+    menu.setAttribute("role", "listbox");
+    menu.hidden = true;
+    wrap.appendChild(trigger);
+    wrap.appendChild(menu);
+
+    function close() {
+      menu.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+      wrap.classList.remove("open");
+      if (openDropdown === api) openDropdown = null;
+    }
+
+    function open() {
+      if (trigger.disabled) return;
+      if (openDropdown && openDropdown !== api) openDropdown.close();
+      menu.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      wrap.classList.add("open");
+      openDropdown = api;
+    }
+
+    function sync() {
+      trigger.disabled = select.disabled;
+      menu.textContent = "";
+      Array.prototype.forEach.call(select.options, function (option) {
+        var item = document.createElement("button");
+        item.type = "button";
+        item.className = "dropdown-option";
+        item.setAttribute("role", "option");
+        item.setAttribute("data-value", option.value);
+        item.textContent = option.textContent;
+        var selected = option.value === select.value;
+        item.setAttribute("aria-selected", selected ? "true" : "false");
+        if (selected) item.classList.add("active");
+        if (option.disabled) item.disabled = true;
+        item.addEventListener("click", function (event) {
+          event.stopPropagation();
+          select.value = option.value;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+          sync();
+          close();
+          trigger.focus();
+        });
+        menu.appendChild(item);
+      });
+      var current = select.options[select.selectedIndex];
+      label.textContent = current ? current.textContent : "";
+    }
+
+    var api = { wrap: wrap, trigger: trigger, menu: menu, sync: sync, close: close };
+    trigger.addEventListener("click", function (event) {
+      event.stopPropagation();
+      if (menu.hidden) open(); else close();
+    });
+    trigger.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (menu.hidden) open();
+        var options = Array.prototype.slice.call(menu.querySelectorAll(".dropdown-option:not(:disabled)"));
+        if (!options.length) return;
+        var current = menu.querySelector(".dropdown-option.active");
+        var index = current ? options.indexOf(current) : -1;
+        if (event.key === "ArrowDown") index = (index + 1) % options.length;
+        if (event.key === "ArrowUp") index = (index - 1 + options.length) % options.length;
+        options[index].focus();
+      }
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        close();
+      }
+    });
+    menu.addEventListener("keydown", function (event) {
+      var options = Array.prototype.slice.call(menu.querySelectorAll(".dropdown-option:not(:disabled)"));
+      if (!options.length) return;
+      var index = options.indexOf(document.activeElement);
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        options[(index + 1) % options.length].focus();
+      }
+      if (event.key === "ArrowUp") {
+        event.preventDefault();
+        options[(index - 1 + options.length) % options.length].focus();
+      }
+      if (event.key === "Home") {
+        event.preventDefault();
+        options[0].focus();
+      }
+      if (event.key === "End") {
+        event.preventDefault();
+        options[options.length - 1].focus();
+      }
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        close();
+        trigger.focus();
+      }
+    });
+    document.addEventListener("click", function (event) {
+      if (!wrap.contains(event.target)) close();
+    });
+    wrap._dropdown = api;
+    select._customDropdown = api;
+    new MutationObserver(sync).observe(select, { childList: true, subtree: true, attributes: true, attributeFilter: ["selected", "disabled", "label"] });
+    sync();
+    return wrap;
+  }
+
+  window.enhanceSelect = enhanceSelect;
+  window.enhanceAllSelects = function (root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll("select"), enhanceSelect);
+  };
+})();
+
+  </script>
+  <script>
+(function () {
+  function blocked() {
+    document.dispatchEvent(new CustomEvent("studio-security-blocked"));
+  }
+
+  document.addEventListener("contextmenu", function (event) {
+    event.preventDefault();
+    blocked();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    var key = String(event.key || "").toLowerCase();
+    var modifier = event.ctrlKey || event.metaKey;
+    var devtools = key === "f12"
+      || (modifier && event.shiftKey && ["i", "j", "c", "k"].indexOf(key) !== -1)
+      || (modifier && key === "u")
+      || (event.metaKey && event.altKey && ["i", "j", "c"].indexOf(key) !== -1);
+    if (devtools) {
+      event.preventDefault();
+      event.stopPropagation();
+      blocked();
+    }
+  }, true);
+})();
+
+  </script>
+  <script>
+(function (global) {
+  function headers(token, json) {
+    var result = {
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    };
+    if (token) result["Authorization"] = "Bearer " + token;
+    if (json) result["Content-Type"] = "application/json";
+    return result;
+  }
+
+  function encodePath(path) {
+    return String(path).split("/").map(encodeURIComponent).join("/");
+  }
+
+  async function errorMessage(res) {
+    var text = await res.text();
+    var message = text;
+    try {
+      var detail = JSON.parse(text);
+      if (detail && detail.message) message = detail.message;
+    } catch (err) { }
+    return String(message || text || res.statusText).slice(0, 180);
+  }
+
+  async function readGithubFile(repo, token, path, ref) {
+    var url = "https://api.github.com/repos/" + repo + "/contents/" + encodePath(path) + "?t=" + Date.now();
+    if (ref) url += "&ref=" + encodeURIComponent(ref);
+    var res = await fetch(url, { headers: headers(token), cache: "no-store" });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error("读取组织仓库失败：" + res.status + " " + await errorMessage(res));
+    var info = await res.json();
+    if (!info || !info.content) throw new Error("组织仓库中的数据为空");
+    var binary = atob(String(info.content).replace(/\s/g, ""));
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return { text: new TextDecoder().decode(bytes), sha: info.sha };
+  }
+
+  async function rawGithubFile(repo, token, branch, path) {
+    var url = "https://raw.githubusercontent.com/" + repo + "/" + encodeURIComponent(branch || "main") + "/" + encodePath(path) + "?t=" + Date.now();
+    var requestHeaders = {};
+    if (token) requestHeaders["Authorization"] = "Bearer " + token;
+    var res = await fetch(url, { headers: requestHeaders, cache: "no-store" });
+    if (!res.ok) throw new Error("读取组织仓库失败：" + res.status);
+    return res.text();
+  }
+
+  async function writeGithubFile(repo, token, path, content, message) {
+    if (!token) throw new Error("缺少 GitHub Token");
+    var url = "https://api.github.com/repos/" + repo + "/contents/" + encodePath(path);
+    var bytes = new TextEncoder().encode(content);
+    var binary = "";
+    for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    var b64 = btoa(binary);
+    var requestHeaders = headers(token, true);
+    for (var attempt = 0; attempt < 3; attempt++) {
+      var getRes = await fetch(url + "?t=" + Date.now(), { headers: headers(token), cache: "no-store" });
+      var sha = null;
+      if (getRes.ok) {
+        var info = await getRes.json();
+        if (info && info.sha) sha = info.sha;
+      } else if (getRes.status !== 404) {
+        throw new Error("读取组织仓库失败：" + getRes.status + " " + await errorMessage(getRes));
+      }
+      var body = { message: message, content: b64 };
+      if (sha) body.sha = sha;
+      var putRes = await fetch(url, { method: "PUT", headers: requestHeaders, body: JSON.stringify(body) });
+      if (putRes.ok) return true;
+      var detail = await errorMessage(putRes);
+      var conflict = putRes.status === 409 || (putRes.status === 422 && /sha|conflict/i.test(detail));
+      if (conflict && attempt < 2) {
+        await new Promise(function (resolve) { setTimeout(resolve, 150 * (attempt + 1)); });
+        continue;
+      }
+      throw new Error("写入组织仓库失败：" + putRes.status + " " + detail);
+    }
+    throw new Error("写入失败：仓库内容发生冲突，请重试");
+  }
+
+  async function deleteGithubFile(repo, token, path, message) {
+    if (!token) throw new Error("缺少 GitHub Token");
+    var url = "https://api.github.com/repos/" + repo + "/contents/" + encodePath(path);
+    var res = await fetch(url, { headers: headers(token), cache: "no-store" });
+    if (res.status === 404) return false;
+    if (!res.ok) throw new Error("读取组织仓库失败：" + res.status + " " + await errorMessage(res));
+    var info = await res.json();
+    var del = await fetch(url, {
+      method: "DELETE",
+      headers: headers(token, true),
+      body: JSON.stringify({ message: message, sha: info.sha })
+    });
+    if (!del.ok) throw new Error("清理旧数据失败：" + del.status + " " + await errorMessage(del));
+    return true;
+  }
+
+  async function repoInfo(repo, token) {
+    var res = await fetch("https://api.github.com/repos/" + repo, { headers: headers(token), cache: "no-store" });
+    if (res.status === 404) throw new Error("仓库不存在或当前令牌无权访问");
+    if (res.status === 401 || res.status === 403) throw new Error("GitHub Token 无效或没有仓库权限");
+    if (!res.ok) throw new Error("检查仓库失败：" + res.status + " " + await errorMessage(res));
+    return res.json();
+  }
+
+  global.StudioGitHub = {
+    readFile: readGithubFile,
+    rawFile: rawGithubFile,
+    writeFile: writeGithubFile,
+    deleteFile: deleteGithubFile,
+    repoInfo: repoInfo,
+    encodePath: encodePath
+  };
+})(window);
+
+  </script>
+  <script>
+(function () {
+  var SITE_REPO = "FueySeek/Activity-management-d41d8cd9";
+  var SITE_TOKEN = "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";
+  var SITE_BRANCH = "main";
+  var THEME_STORAGE_KEY = "studio-theme";
+  var VIOLATION_MESSAGE = "这个名字不是我们认为合规或安全的，请重新提审，这个现象已被记录";
+  var REGISTRY_PATH = "js/data/organizational_list.js";
+  var ADMIN_PATH = "js/data/website_administrator.js";
+  var ORG_DIRECTORY = "js/data/organization/";
+  var G = window.StudioGitHub;
+
+  var registry = normalizeRegistry(window.ORGANIZATIONAL_LIST || {});
+  var builtinOrganizations = JSON.parse(JSON.stringify(registry.organizations.filter(function (org) { return org.builtin; })));
+  var websiteAdmin = Object.assign({}, window.WEBSITE_ADMINISTRATOR || {});
+  var orgFiles = {};
+  (window.DEFAULT_ORGANIZATIONS || []).forEach(function (org) {
+    normalizeOrg(org);
+    orgFiles[org.name] = org;
+  });
+  var session = null;
+  var currentOrg = null;
+  var state = { tab: "programs", status: "" };
+  var addMode = "program";
+  var uploadQueue = Promise.resolve();
+  var registryRevision = 0;
+  var registrationOrg = null;
+  var toastTimer = null;
+
+  var cardsEl = document.getElementById("cards");
+  var emptyEl = document.getElementById("empty");
+  var searchEl = document.getElementById("search");
+  var statusEl = document.getElementById("status");
+  var summaryEl = document.getElementById("summary");
+  var addModal = document.getElementById("addModal");
+  var addModalTitleEl = document.getElementById("addModalTitle");
+  var performerListEl = document.getElementById("performerList");
+  var musicListEl = document.getElementById("musicList");
+  var warningPanelEl = document.getElementById("warningPanel");
+  var warningListEl = document.getElementById("warningList");
+  var warningCountEl = document.getElementById("warningCount");
+  var warningEmptyEl = document.getElementById("warningEmpty");
+  var uploadBtnEl = document.getElementById("uploadBtn");
+  var downloadBtnEl = document.getElementById("downloadBtn");
+  var toastEl = document.getElementById("toast");
+  var authGateEl = document.getElementById("authGate");
+  var appMainEl = document.getElementById("appMain");
+  var authActionsEl = document.getElementById("authActions");
+  var sessionActionsEl = document.getElementById("sessionActions");
+  var sessionBadgeEl = document.getElementById("sessionBadge");
+  var repoSettingsBtnEl = document.getElementById("repoSettingsBtn");
+  var accountManageBtnEl = document.getElementById("accountManageBtn");
+  var orgSettingsBtnEl = document.getElementById("orgSettingsBtn");
+  var siteSettingsBtnEl = document.getElementById("siteSettingsBtn");
+  var orgViewSwitcherEl = document.getElementById("orgViewSwitcher");
+  var orgViewSelectEl = document.getElementById("orgViewSelect");
+  var loginOrgSelectEl = document.getElementById("loginOrganization");
+  var loginModal = document.getElementById("loginModal");
+  var registerModal = document.getElementById("registerModal");
+  var rulesModal = document.getElementById("rulesModal");
+  var orgDirectoryModal = document.getElementById("orgDirectoryModal");
+  var repoModal = document.getElementById("repoModal");
+  var accountModal = document.getElementById("accountModal");
+  var accountListEl = document.getElementById("accountList");
+  var accountEmptyEl = document.getElementById("accountEmpty");
+  var orgSettingsModal = document.getElementById("orgSettingsModal");
+  var siteSettingsModal = document.getElementById("siteSettingsModal");
+  var siteSettingsListEl = document.getElementById("siteSettingsList");
+  var siteSettingsEmptyEl = document.getElementById("siteSettingsEmpty");
+  var orgReviewPanelEl = document.getElementById("orgReviewPanel");
+  var memberReviewPanelEl = document.getElementById("memberReviewPanel");
+
+  function h(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined && text !== null && text !== "") el.textContent = text;
+    return el;
+  }
+
+  function fmtTime(value) {
+    if (!value) return "—";
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return String(value);
+    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate())
+      + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+
+  function notify(message, type, duration) {
+    var kind = type || "success";
+    toastEl.textContent = message;
+    toastEl.className = "toast show " + kind;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.className = "toast " + kind;
+    }, duration || 2800);
+  }
+
+  function normalizeStatus(status) {
+    if (status === "过审" || status === "通过" || status === "接收") return "过审";
+    if (status === "待审" || status === "待补充") return "待审";
+    if (status === "未过审" || status === "驳回" || status === "拒收") return "未过审";
+    return "待审";
+  }
+
+  function statusClass(status) {
+    var s = normalizeStatus(status);
+    if (s === "过审") return "ok";
+    if (s === "待审") return "warn";
+    return "bad";
+  }
+
+  function countStatus(list, status) {
+    return list.filter(function (item) { return normalizeStatus(item.status) === status; }).length;
+  }
+
+  function formatFieldValue(value) {
+    if (Array.isArray(value)) return value.length ? value.join("、") : "—";
+    if (value === null || value === undefined || value === "") return "—";
+    return String(value);
+  }
+
+  function fieldRow(label, value) {
+    var row = h("div");
+    row.appendChild(h("dt", "", label));
+    row.appendChild(h("dd", "", formatFieldValue(value)));
+    return row;
+  }
+
+  function normalizeRegistry(raw) {
+    var result = raw && typeof raw === "object" ? raw : {};
+    if (!Array.isArray(result.organizations)) result.organizations = [];
+    if (!Array.isArray(result.pendingOrganizations)) result.pendingOrganizations = [];
+    if (!Array.isArray(result.history)) result.history = [];
+    result.organizations.forEach(function (org) {
+      if (!org.file) org.file = ORG_DIRECTORY + org.name + ".js";
+      if (!Array.isArray(org.history)) org.history = [];
+      if (org.repoVerified) {
+        delete org.adminPassword;
+        delete org.adminName;
+        delete org.purpose;
+        delete org.reviewNote;
+        delete org.reviewText;
+      }
+    });
+    return result;
+  }
+
+  function normalizeOrg(org) {
+    if (!Array.isArray(org.members)) org.members = [];
+    if (!Array.isArray(org.pendingMembers)) org.pendingMembers = [];
+    if (!Array.isArray(org.memberHistory)) org.memberHistory = [];
+    if (!Array.isArray(org.programs)) org.programs = [];
+    if (!Array.isArray(org.submissions)) org.submissions = [];
+    if (!Array.isArray(org.warnings)) org.warnings = [];
+    if (!org.previewAccount || typeof org.previewAccount !== "object") {
+      org.previewAccount = { name: org.name, password: "password", role: "preview" };
+    } else {
+      org.previewAccount.name = org.name;
+      if (!org.previewAccount.password) org.previewAccount.password = "password";
+      org.previewAccount.role = "preview";
+    }
+    if (!org.passwordRule || typeof org.passwordRule !== "object") {
+      org.passwordRule = { prefix: org.name === "Fuey92" ? "27902" : "", maxNumber: 40 };
+    } else {
+      org.passwordRule.prefix = String(org.passwordRule.prefix || "");
+      org.passwordRule.maxNumber = Number(org.passwordRule.maxNumber) || 40;
+    }
+    if (!Array.isArray(org.registrationQuestions)) org.registrationQuestions = [];
+    return org;
+  }
+
+  function parseAssigned(text, globalName) {
+    var value = String(text || "").trim();
+    var pattern = new RegExp("^(?:window\\.)?" + globalName + "\\s*=\\s*");
+    value = value.replace(pattern, "");
+    if (value.slice(-1) === ";") value = value.slice(0, -1);
+    return JSON.parse(value);
+  }
+
+  function parseOrgDocument(text) {
+    var sandbox = { ORGANIZATION_DATA: {} };
+    var fn = new Function("window", String(text) + "\nreturn window.ORGANIZATION_DATA;");
+    return fn(sandbox) || {};
+  }
+
+  function orgPath(name) {
+    return ORG_DIRECTORY + name + ".js";
+  }
+
+  function findOrganization(name) {
+    var clean = String(name || "").trim();
+    return registry.organizations.find(function (org) { return org.name === clean && org.status === "已通过"; }) || null;
+  }
+
+  function findMember(name) {
+    if (!currentOrg) return null;
+    return (currentOrg.members || []).find(function (member) {
+      return member.name === name && member.status === "已通过";
+    }) || null;
+  }
+
+  function applyOrgMeta(org, entry) {
+    normalizeOrg(org);
+    org.status = "已通过";
+    org.file = orgPath(org.name);
+    org.adminName = entry.adminName || org.adminName;
+    org.adminPassword = entry.adminPassword || org.adminPassword;
+    org.repoVerified = Boolean(entry.repoVerified);
+    org.githubOwner = entry.githubOwner || "";
+    org.repoName = entry.repoName || "";
+    org.githubToken = entry.githubToken || "";
+    org.managementLink = entry.managementLink || "";
+    org.purpose = entry.purpose || org.purpose;
+    return org;
+  }
+
+  function targetForOrg(org) {
+    if (org.repoVerified && org.githubOwner && org.repoName && org.githubToken) {
+      return { repo: org.githubOwner + "/" + org.repoName, token: org.githubToken, branch: SITE_BRANCH };
+    }
+    return null;
+  }
+
+  function parseOrgText(rawText, entry) {
+    var parsed = parseOrgDocument(rawText);
+    if (!parsed[entry.name]) throw new Error("组织仓库中的数据格式不正确");
+    return applyOrgMeta(parsed[entry.name], entry);
+  }
+
+  async function fetchOwnOrgSource(entry) {
+    var target = targetForOrg(entry);
+    if (!target) throw new Error("该组织尚未配置自己的数据仓库");
+    var rawText = null;
+    try {
+      rawText = await G.rawFile(target.repo, target.token, target.branch, orgPath(entry.name));
+    } catch (err) { }
+    if (!rawText) {
+      try {
+        var apiFile = await G.readFile(target.repo, target.token, orgPath(entry.name));
+        if (apiFile) rawText = apiFile.text;
+      } catch (err) { }
+    }
+    if (!rawText) throw new Error("未找到该组织仓库中的组织数据");
+    return parseOrgText(rawText, entry);
+  }
+
+  async function fetchLegacyOrgSource(entry) {
+    var rawText = null;
+    try { rawText = await G.rawFile(SITE_REPO, SITE_TOKEN, SITE_BRANCH, orgPath(entry.name)); } catch (err) { }
+    if (!rawText) {
+      try {
+        var siteFile = await G.readFile(SITE_REPO, SITE_TOKEN, orgPath(entry.name));
+        if (siteFile) rawText = siteFile.text;
+      } catch (err) { }
+    }
+    if (!rawText) throw new Error("没有可读取的组织数据");
+    return parseOrgText(rawText, entry);
+  }
+
+  async function ensureOrgLoaded(name, force) {
+    var entry = findOrganization(name);
+    if (!entry) throw new Error("组织列表中不存在该组织");
+    var cached = orgFiles[name];
+    if (entry.repoVerified) {
+      try {
+        var ownUpdated = await fetchOwnOrgSource(entry);
+        orgFiles[name] = ownUpdated;
+        return ownUpdated;
+      } catch (err) {
+        if (cached) return applyOrgMeta(cached, entry);
+        throw err;
+      }
+    }
+    try {
+      var legacy = await fetchLegacyOrgSource(entry);
+      orgFiles[name] = legacy;
+      return legacy;
+    } catch (err) {
+      if (cached) return applyOrgMeta(cached, entry);
+      throw new Error("该组织尚未配置自己的数据仓库");
+    }
+  }
+
+  function createEmptyOrg(entry) {
+    return normalizeOrg({
+      name: entry.name,
+      purpose: entry.purpose || "",
+      adminName: entry.adminName || "",
+      adminPassword: entry.adminPassword || "",
+      status: "已通过",
+      file: orgPath(entry.name),
+      createdAt: entry.createdAt || new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      reviewNote: entry.reviewNote || "",
+      repoVerified: false,
+      githubOwner: "",
+      repoName: "",
+      githubToken: "",
+      managementLink: "",
+      reviewText: "",
+      members: [],
+      pendingMembers: [],
+      memberHistory: [],
+      programs: [],
+      submissions: [],
+      warnings: [],
+      previewAccount: { name: entry.name, password: "password", role: "preview" },
+      passwordRule: { prefix: entry.name === "Fuey92" ? "27902" : "", maxNumber: 40 },
+      registrationQuestions: []
+    });
+  }
+
+  function buildOrgSource(org) {
+    return "window.ORGANIZATION_DATA = window.ORGANIZATION_DATA || {};\nwindow.ORGANIZATION_DATA[" + JSON.stringify(org.name) + "] = " + JSON.stringify(org, null, 2) + ";\n";
+  }
+
+  function buildRegistrySource() {
+    return "window.ORGANIZATIONAL_LIST = " + JSON.stringify(registry, null, 2) + ";\n";
+  }
+
+  async function persistOrg(org) {
+    normalizeOrg(org);
+    var target = targetForOrg(org);
+    if (!target) throw new Error("请先为该组织配置独立的数据仓库");
+    org.updatedAt = new Date().toISOString();
+    orgFiles[org.name] = org;
+    window.ORGANIZATION_DATA = orgFiles;
+    await G.writeFile(target.repo, target.token, orgPath(org.name), buildOrgSource(org), "更新组织数据");
+  }
+
+  async function pushCurrentOrg() {
+    if (!currentOrg) throw new Error("当前没有可保存的组织");
+    await persistOrg(currentOrg);
+  }
+
+  async function pushRegistry() {
+    registryRevision++;
+    registry.updatedAt = new Date().toISOString();
+    registry.formatVersion = 2;
+    window.ORGANIZATIONAL_LIST = registry;
+    await G.writeFile(SITE_REPO, SITE_TOKEN, REGISTRY_PATH, buildRegistrySource(), "更新组织列表");
+  }
+
+  function enqueueUpload(task) {
+    var run = uploadQueue.catch(function () { }).then(task);
+    uploadQueue = run;
+    return run;
+  }
+
+  function queueUpload() {
+    return enqueueUpload(pushAll);
+  }
+
+  async function pushAll() {
+    if (!currentOrg) throw new Error("当前没有可保存的组织");
+    await pushCurrentOrg();
+  }
+
+  function reviewOpinion(item) {
+    if (Object.prototype.hasOwnProperty.call(item, "reviewComment")) return String(item.reviewComment || "");
+    return String(item.reason || "");
+  }
+
+  function musicText(item) {
+    if (Array.isArray(item.musicList) && item.musicList.length) return item.musicList.join("、");
+    return item.music ? String(item.music) : "";
+  }
+
+  function reviewTextsOf(org) {
+    var parts = [org.reviewNote || ""];
+    (registry.history || []).forEach(function (entry) {
+      if (entry.organization === org.name && entry.note) parts.push(entry.note);
+    });
+    (org.members || []).forEach(function (member) {
+      if (member.reviewNote) parts.push(member.reviewNote);
+    });
+    (org.pendingMembers || []).forEach(function (member) {
+      if (member.reviewNote) parts.push(member.reviewNote);
+    });
+    (org.memberHistory || []).forEach(function (entry) {
+      if (entry.note) parts.push(entry.note);
+    });
+    (org.programs || []).forEach(function (item) {
+      var text = reviewOpinion(item);
+      if (text) parts.push(text);
+    });
+    (org.submissions || []).forEach(function (item) {
+      var text = reviewOpinion(item);
+      if (text) parts.push(text);
+    });
+    return parts.filter(function (part) { return String(part || "").trim() !== ""; }).join("\n");
+  }
+
+  function expectedRepoName(org) {
+    return "Fuey-Registration-" + window.MD5(reviewTextsOf(org)).slice(0, 16);
+  }
+
+  function canManageCurrentOrg() {
+    if (!session || !currentOrg) return false;
+    if (session.role === "websiteAdmin") return true;
+    return session.role === "orgAdmin" && currentOrg.adminName === session.name;
+  }
+
+  function canEditCurrentOrg() {
+    return canManageCurrentOrg() && Boolean(currentOrg && currentOrg.repoVerified);
+  }
+
+  function currentList() {
+    if (!currentOrg) return [];
+    return state.tab === "programs" ? (currentOrg.programs || []) : (currentOrg.submissions || []);
+  }
+
+  function renderSummary() {
+    var programs = (currentOrg && currentOrg.programs) || [];
+    var submissions = (currentOrg && currentOrg.submissions) || [];
+    var stats = [
+      ["报名总数", programs.length],
+      ["报名过审", countStatus(programs, "过审")],
+      ["报名待审", countStatus(programs, "待审")],
+      ["报名未过审", countStatus(programs, "未过审")],
+      ["投稿总数", submissions.length],
+      ["投稿过审", countStatus(submissions, "过审")],
+      ["投稿未过审", countStatus(submissions, "未过审")]
+    ];
+    summaryEl.textContent = "";
+    stats.forEach(function (pair) {
+      var box = h("div", "stat");
+      box.appendChild(h("div", "num", pair[1]));
+      box.appendChild(h("div", "label", pair[0]));
+      summaryEl.appendChild(box);
+    });
+  }
+
+  function refreshStatusOptions() {
+    var list = currentList();
+    var statuses = [];
+    list.forEach(function (item) {
+      var s = normalizeStatus(item.status);
+      if (statuses.indexOf(s) === -1) statuses.push(s);
+    });
+    statusEl.textContent = "";
+    var all = h("option", "", "全部状态");
+    all.value = "";
+    statusEl.appendChild(all);
+    statuses.forEach(function (s) {
+      var option = h("option", "", s);
+      option.value = s;
+      statusEl.appendChild(option);
+    });
+    if (statuses.indexOf(state.status) === -1) state.status = "";
+    statusEl.value = state.status;
+  }
+
+  function buildReviewSelect(item) {
+    var select = h("select", "review-select");
+    ["未过审", "过审", "待审"].forEach(function (s) {
+      var option = h("option", "", s);
+      option.value = s;
+      if (normalizeStatus(item.status) === s) option.selected = true;
+      select.appendChild(option);
+    });
+    select.addEventListener("change", function () {
+      item.status = select.value;
+      if (currentOrg) {
+        currentOrg.updatedAt = new Date().toISOString();
+        window.ORGANIZATION_DATA = orgFiles;
+      }
+      renderSummary();
+      refreshStatusOptions();
+      render();
+      queueUpload().then(function () {
+        notify("状态已改为：" + select.value + "，已上传至仓库");
+      }).catch(function (err) {
+        notify("状态已改为：" + select.value + "，但上传失败：" + (err && err.message ? err.message : err), "error");
+      });
+    });
+    return enhanceSelect(select);
+  }
+
+  function buildReviewOpinion(item) {
+    var box = h("div", "review-opinion");
+    var areaId = "reviewOpinion-" + String(item.no || "item") + "-" + Math.random().toString(36).slice(2, 7);
+    var label = h("label", "", "审核意见");
+    label.htmlFor = areaId;
+    var area = document.createElement("textarea");
+    area.id = areaId;
+    area.maxLength = 500;
+    area.rows = 2;
+    area.placeholder = "填写审核意见，保存后所有人可见";
+    area.value = reviewOpinion(item);
+    var actions = h("div", "review-opinion-actions");
+    var saveBtn = h("button", "btn primary", "保存审核意见");
+    saveBtn.type = "button";
+    saveBtn.addEventListener("click", function () {
+      if (!canEditCurrentOrg()) {
+        notify("只有管理员可以填写审核意见", "error");
+        return;
+      }
+      var text = area.value.trim();
+      if (text.length > 500) {
+        notify("审核意见不能超过 500 字", "error");
+        return;
+      }
+      if (Object.prototype.hasOwnProperty.call(item, "reviewComment") && String(item.reviewComment || "") === text) {
+        notify("审核意见没有变化", "warn");
+        return;
+      }
+      item.reviewComment = text;
+      if (currentOrg) currentOrg.updatedAt = new Date().toISOString();
+      render();
+      queueUpload().then(function () {
+        notify("审核意见已保存并上传至仓库");
+      }).catch(function (err) {
+        notify("审核意见已保存，但上传失败：" + (err && err.message ? err.message : err), "error");
+      });
+    });
+    actions.appendChild(saveBtn);
+    box.appendChild(label);
+    box.appendChild(area);
+    box.appendChild(actions);
+    return box;
+  }
+
+  function programCard(item) {
+    var card = h("article", "card");
+    var head = h("div", "card-head");
+    head.appendChild(h("span", "no", item.no || ""));
+    head.appendChild(h("h3", "", item.title || "未命名节目"));
+    var right = h("div", "head-right");
+    right.appendChild(h("span", "pill " + statusClass(item.status), normalizeStatus(item.status)));
+    if (canEditCurrentOrg()) right.appendChild(buildReviewSelect(item));
+    head.appendChild(right);
+    card.appendChild(head);
+    var fields = h("dl", "fields");
+    fields.appendChild(fieldRow("报名人", item.applicant));
+    fields.appendChild(fieldRow("姓名", item.name));
+    fields.appendChild(fieldRow("内容", item.content));
+    fields.appendChild(fieldRow("过场方式", item.transition));
+    fields.appendChild(fieldRow("音乐", musicText(item)));
+    fields.appendChild(fieldRow("原创确认", item.originalConfirmed ? "已确认本人亲自创作" : "—"));
+    fields.appendChild(fieldRow("备注", item.remark));
+    fields.appendChild(fieldRow("提交时间", fmtTime(item.submittedAt)));
+    card.appendChild(fields);
+    var opinion = reviewOpinion(item);
+    if (opinion && !canEditCurrentOrg()) card.appendChild(h("p", "reason", "审核意见：" + opinion));
+    if (canEditCurrentOrg()) card.appendChild(buildReviewOpinion(item));
+    return card;
+  }
+
+  function submissionCard(item) {
+    var card = h("article", "card");
+    var head = h("div", "card-head");
+    head.appendChild(h("span", "no", item.no || ""));
+    head.appendChild(h("h3", "", item.topic || "未命名投稿"));
+    var right = h("div", "head-right");
+    right.appendChild(h("span", "pill " + statusClass(item.status), normalizeStatus(item.status)));
+    if (canEditCurrentOrg()) right.appendChild(buildReviewSelect(item));
+    head.appendChild(right);
+    card.appendChild(head);
+    var fields = h("dl", "fields");
+    fields.appendChild(fieldRow("投稿人", item.applicant));
+    fields.appendChild(fieldRow("类别", item.category));
+    fields.appendChild(fieldRow("原创确认", item.originalConfirmed ? "已确认本人亲自创作" : "—"));
+    fields.appendChild(fieldRow("提交时间", fmtTime(item.submittedAt)));
+    card.appendChild(fields);
+    if (item.content) card.appendChild(h("p", "submission-content", item.content));
+    var opinion = reviewOpinion(item);
+    if (opinion && !canEditCurrentOrg()) card.appendChild(h("p", "reason", "审核意见：" + opinion));
+    if (canEditCurrentOrg()) card.appendChild(buildReviewOpinion(item));
+    return card;
+  }
+
+  function render() {
+    if (!currentOrg) {
+      cardsEl.textContent = "";
+      emptyEl.hidden = false;
+      emptyEl.textContent = "当前账号暂无所属组织";
+      return;
+    }
+    var keyword = searchEl.value.trim().toLowerCase();
+    var list = currentList().filter(function (item) {
+      if (state.status && normalizeStatus(item.status) !== state.status) return false;
+      if (!keyword) return true;
+      return JSON.stringify(item).toLowerCase().indexOf(keyword) !== -1;
+    });
+    cardsEl.textContent = "";
+    list.forEach(function (item) {
+      cardsEl.appendChild(state.tab === "programs" ? programCard(item) : submissionCard(item));
+    });
+    emptyEl.hidden = list.length > 0;
+    if (list.length === 0) emptyEl.textContent = "没有匹配的内容";
+  }
+
+  function switchTab(tab) {
+    state.tab = tab;
+    state.status = "";
+    document.getElementById("tab-programs").classList.toggle("active", tab === "programs");
+    document.getElementById("tab-submissions").classList.toggle("active", tab === "submissions");
+    document.getElementById("addBtn").textContent = tab === "programs" ? "添加报名" : "添加投稿";
+    refreshStatusOptions();
+    render();
+  }
+
+  function visibleWarnings() {
+    if (!session || !currentOrg || !canManageCurrentOrg()) return [];
+    return currentOrg.warnings || [];
+  }
+
+  function renderWarnings() {
+    var list = visibleWarnings();
+    warningCountEl.textContent = list.length;
+    warningListEl.textContent = "";
+    list.forEach(function (warning) {
+      var item = h("div", "warning-item");
+      var meta = h("div", "warning-meta");
+      meta.appendChild(h("span", "pill bad", warning.category || "违规内容"));
+      meta.appendChild(h("span", "", "提交人：" + (warning.applicant || "未填写")));
+      meta.appendChild(h("span", "", fmtTime(warning.createdAt)));
+      item.appendChild(meta);
+      item.appendChild(h("div", "warning-title", (warning.title || "未填写") + " · " + (warning.field || "内容")));
+      item.appendChild(h("p", "warning-excerpt", "命中词：" + (warning.word || "—") + "\n" + (warning.excerpt || "")));
+      warningListEl.appendChild(item);
+    });
+    warningEmptyEl.hidden = list.length > 0;
+  }
+
+  function renderDirectory() {
+    var listEl = document.getElementById("orgDirectoryList");
+    var empty = document.getElementById("orgDirectoryEmpty");
+    var organizations = registry.organizations.filter(function (org) { return org.status === "已通过"; });
+    listEl.textContent = "";
+    organizations.forEach(function (org) {
+      var item = h("div", "directory-item");
+      item.appendChild(h("h3", "", org.name));
+      item.appendChild(h("p", "directory-text", org.purpose || "暂无组织用途说明"));
+      var meta = h("div", "directory-meta");
+      meta.appendChild(h("span", "", "管理员：" + (org.adminName || "未填写")));
+      meta.appendChild(h("span", "", org.repoVerified ? "独立仓库已连接" : "等待管理员配置独立仓库"));
+      item.appendChild(meta);
+      var actions = h("div", "item-actions");
+      if (org.repoVerified && org.managementLink) {
+        var link = h("a", "btn primary", "文件管理");
+        link.href = org.managementLink;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        actions.appendChild(link);
+      } else {
+        actions.appendChild(h("span", "hint", "尚未配置组织仓库，暂未生成文件管理链接"));
+      }
+      item.appendChild(actions);
+      listEl.appendChild(item);
+    });
+    empty.hidden = organizations.length > 0;
+  }
+
+  function renderOrgReviewPanel() {
+    var listEl = document.getElementById("orgPendingList");
+    var empty = document.getElementById("orgPendingEmpty");
+    var countEl = document.getElementById("orgPendingCount");
+    var pending = session && session.role === "websiteAdmin" ? registry.pendingOrganizations : [];
+    countEl.textContent = pending.length;
+    listEl.textContent = "";
+    pending.forEach(function (app) {
+      var item = h("div", "review-item");
+      item.appendChild(h("h3", "", app.name || "未填写组织名称"));
+      var meta = h("div", "review-meta");
+      meta.appendChild(h("span", "", "管理员：" + (app.adminName || "未填写")));
+      meta.appendChild(h("span", "", "提交时间：" + fmtTime(app.createdAt)));
+      item.appendChild(meta);
+      item.appendChild(h("p", "review-text", "组织用途：" + (app.purpose || "未填写")));
+      var actions = h("div", "item-actions");
+      var approve = h("button", "btn review-approve", "通过并创建组织");
+      approve.type = "button";
+      approve.addEventListener("click", function () { reviewOrganization(app.id, true); });
+      var reject = h("button", "btn review-reject", "拒绝");
+      reject.type = "button";
+      reject.addEventListener("click", function () { reviewOrganization(app.id, false); });
+      actions.appendChild(approve);
+      actions.appendChild(reject);
+      item.appendChild(actions);
+      listEl.appendChild(item);
+    });
+    empty.hidden = pending.length > 0;
+  }
+
+  function renderMemberReviewPanel() {
+    var listEl = document.getElementById("memberPendingList");
+    var empty = document.getElementById("memberPendingEmpty");
+    var countEl = document.getElementById("memberPendingCount");
+    var pending = currentOrg && canEditCurrentOrg() ? (currentOrg.pendingMembers || []) : [];
+    countEl.textContent = pending.length;
+    listEl.textContent = "";
+    pending.forEach(function (app) {
+      var item = h("div", "review-item");
+      item.appendChild(h("h3", "", (app.name || "未填写") + " · 编号 " + (app.memberNo || "未填写")));
+      var meta = h("div", "review-meta");
+      meta.appendChild(h("span", "", "所属组织：" + (currentOrg ? currentOrg.name : "")));
+      meta.appendChild(h("span", "", "提交时间：" + fmtTime(app.createdAt)));
+      item.appendChild(meta);
+      var actions = h("div", "item-actions");
+      var approve = h("button", "btn review-approve", "通过注册");
+      approve.type = "button";
+      approve.addEventListener("click", function () { reviewMember(app.id, true); });
+      var reject = h("button", "btn review-reject", "拒绝");
+      reject.type = "button";
+      reject.addEventListener("click", function () { reviewMember(app.id, false); });
+      actions.appendChild(approve);
+      actions.appendChild(reject);
+      item.appendChild(actions);
+      listEl.appendChild(item);
+    });
+    empty.hidden = pending.length > 0;
+  }
+
+  function refreshSessionUI() {
+    var logged = Boolean(session);
+    authGateEl.hidden = logged;
+    appMainEl.hidden = !logged;
+    authActionsEl.hidden = logged;
+    sessionActionsEl.hidden = !logged;
+    if (logged) {
+      sessionBadgeEl.textContent = session.label + " · " + session.name;
+      document.getElementById("orgDirectoryBtn").hidden = false;
+    } else {
+      sessionBadgeEl.textContent = "";
+    }
+    var manage = canManageCurrentOrg();
+    var editable = canEditCurrentOrg();
+    var configured = Boolean(currentOrg && currentOrg.repoVerified);
+    var websiteAdminMode = logged && session.role === "websiteAdmin";
+    uploadBtnEl.hidden = !editable;
+    downloadBtnEl.hidden = !manage;
+    repoSettingsBtnEl.hidden = !manage;
+    accountManageBtnEl.hidden = !(manage && configured);
+    orgSettingsBtnEl.hidden = !(manage && configured);
+    siteSettingsBtnEl.hidden = !websiteAdminMode;
+    orgViewSwitcherEl.hidden = !websiteAdminMode;
+    document.getElementById("addBtn").hidden = !logged || session.role === "preview";
+    warningPanelEl.hidden = !editable;
+    memberReviewPanelEl.hidden = !editable;
+    orgReviewPanelEl.hidden = !websiteAdminMode;
+    if (websiteAdminMode) fillOrgViewOptions();
+    else orgViewSelectEl.textContent = "";
+    renderSummary();
+    refreshStatusOptions();
+    render();
+    renderWarnings();
+    renderOrgReviewPanel();
+    renderMemberReviewPanel();
+    renderDirectory();
+  }
+
+  function fillOrgViewOptions() {
+    var selected = currentOrg ? currentOrg.name : "";
+    orgViewSelectEl.textContent = "";
+    registry.organizations.filter(function (org) { return org.status === "已通过"; }).forEach(function (org) {
+      var option = h("option", "", org.name);
+      option.value = org.name;
+      orgViewSelectEl.appendChild(option);
+    });
+    if (selected && Array.prototype.some.call(orgViewSelectEl.options, function (option) { return option.value === selected; })) {
+      orgViewSelectEl.value = selected;
+    }
+  }
+
+  function fillLoginOrganizations() {
+    var previous = loginOrgSelectEl.value;
+    loginOrgSelectEl.textContent = "";
+    registry.organizations.filter(function (org) { return org.status === "已通过"; }).forEach(function (org) {
+      var option = h("option", "", org.name);
+      option.value = org.name;
+      loginOrgSelectEl.appendChild(option);
+    });
+    var names = Array.prototype.map.call(loginOrgSelectEl.options, function (option) { return option.value; });
+    if (previous && names.indexOf(previous) !== -1) loginOrgSelectEl.value = previous;
+    else if (currentOrg && names.indexOf(currentOrg.name) !== -1) loginOrgSelectEl.value = currentOrg.name;
+    else if (names.length) loginOrgSelectEl.value = names[0];
+  }
+
+  async function switchViewingOrganization(name) {
+    if (!session || session.role !== "websiteAdmin") return;
+    var entry = findOrganization(name);
+    if (!entry) {
+      notify("组织列表中不存在该组织", "error");
+      return;
+    }
+    var org = null;
+    try { org = await ensureOrgLoaded(name); }
+    catch (err) { org = createEmptyOrg(entry); }
+    currentOrg = normalizeOrg(org);
+    state = { tab: "programs", status: "" };
+    searchEl.value = "";
+    refreshSessionUI();
+    notify("正在查看组织：" + name, "success", 2000);
+  }
+
+  function parseRules() {
+    return window.CONTENT_RULES || { agreement: [], rules: [], bannedWords: [] };
+  }
+
+  function normalizeRuleText(value) {
+    var text = String(value || "");
+    return typeof text.normalize === "function" ? text.normalize("NFKC").toLowerCase() : text.toLowerCase();
+  }
+
+  function findBannedWord(fields) {
+    var entries = parseRules().bannedWords || [];
+    for (var i = 0; i < fields.length; i++) {
+      var raw = String(fields[i].value || "");
+      if (!raw.trim()) continue;
+      var lower = normalizeRuleText(raw);
+      var compact = lower.replace(/[\s\p{P}\p{S}]+/gu, "");
+      var english = " " + lower.replace(/[^a-z]+/g, " ").trim() + " ";
+      for (var j = 0; j < entries.length; j++) {
+        var word = normalizeRuleText(entries[j].word);
+        if (!word) continue;
+        var hit = /^[a-z]+$/.test(word)
+          ? english.indexOf(" " + word + " ") !== -1
+          : compact.indexOf(word.replace(/[\s\p{P}\p{S}]+/gu, "")) !== -1;
+        if (hit) {
+          return { field: fields[i].label, value: raw, word: entries[j].word, category: entries[j].category || "违规内容" };
+        }
+      }
+    }
+    return null;
+  }
+
+  function recordViolation(hit, rawNames) {
+    var names = rawNames.map(function (name) { return String(name || "").trim(); }).filter(Boolean);
+    var record = {
+      id: "W-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+      createdAt: new Date().toISOString(),
+      orgName: currentOrg ? currentOrg.name : "未归属组织",
+      submittedBy: session ? session.name : "未登录",
+      applicant: names.length ? names.join("、") : "未填写",
+      title: hit.title || "未填写",
+      field: hit.field,
+      category: hit.category,
+      word: hit.word,
+      excerpt: String(hit.value || "").slice(0, 200)
+    };
+    if (!currentOrg) return record;
+    normalizeOrg(currentOrg);
+    currentOrg.warnings.unshift(record);
+    currentOrg.updatedAt = record.createdAt;
+    renderWarnings();
+    return record;
+  }
+
+  function clearPerformerStatus(row) {
+    var status = row.querySelector(".performer-status");
+    status.textContent = "";
+    status.className = "hint performer-status";
+  }
+
+  function setPerformerStatus(row, text, kind) {
+    var status = row.querySelector(".performer-status");
+    status.textContent = text;
+    status.className = "hint performer-status" + (kind ? " " + kind : "");
+  }
+
+  function createPerformerRow() {
+    var row = h("div", "performer-row");
+    var line = h("div", "performer-line");
+    var nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.className = "performer-name";
+    nameInput.placeholder = "输入表演者姓名";
+    nameInput.autocomplete = "off";
+    nameInput.setAttribute("aria-label", "表演者姓名");
+    var addBtn = h("button", "btn performer-add", "+");
+    addBtn.type = "button";
+    addBtn.title = "添加表演者";
+    addBtn.setAttribute("aria-label", "添加表演者");
+    var removeBtn = h("button", "btn performer-remove", "×");
+    removeBtn.type = "button";
+    removeBtn.title = "移除表演者";
+    removeBtn.setAttribute("aria-label", "移除表演者");
+    var status = h("div", "hint performer-status");
+    status.setAttribute("aria-live", "polite");
+    addBtn.addEventListener("click", function () {
+      var next = createPerformerRow();
+      row.parentNode.insertBefore(next, row.nextSibling);
+      next.querySelector(".performer-name").focus();
+    });
+    removeBtn.addEventListener("click", function () {
+      if (performerListEl.children.length === 1) {
+        nameInput.value = "";
+        clearPerformerStatus(row);
+        nameInput.focus();
+        return;
+      }
+      row.remove();
+    });
+    nameInput.addEventListener("input", function () { clearPerformerStatus(row); });
+    line.appendChild(nameInput);
+    line.appendChild(addBtn);
+    line.appendChild(removeBtn);
+    row.appendChild(line);
+    row.appendChild(status);
+    return row;
+  }
+
+  function resetPerformerRows() {
+    performerListEl.textContent = "";
+    performerListEl.appendChild(createPerformerRow());
+  }
+
+  function collectPerformerEntries() {
+    return Array.prototype.map.call(performerListEl.querySelectorAll(".performer-row"), function (row) {
+      return { row: row, name: row.querySelector(".performer-name").value.trim() };
+    });
+  }
+
+  function validatePerformerEntries(entries) {
+    var names = [];
+    var seen = {};
+    var firstError = "";
+    entries.forEach(function (entry) {
+      if (!entry.name) {
+        setPerformerStatus(entry.row, "请输入用户名", "bad");
+        if (!firstError) firstError = "请填写完整的表演者姓名";
+        return;
+      }
+      if (seen[entry.name]) {
+        setPerformerStatus(entry.row, "重复填写了同一个用户", "bad");
+        if (!firstError) firstError = "表演者不能重复填写：" + entry.name;
+        return;
+      }
+      seen[entry.name] = true;
+      if (findMember(entry.name)) {
+        setPerformerStatus(entry.row, "已存在用户", "ok");
+        names.push(entry.name);
+        return;
+      }
+      setPerformerStatus(entry.row, "尚未添加这个用户", "bad");
+      if (!firstError) firstError = "尚未添加这个用户：" + entry.name + "，请先完成个人注册并等待审核";
+    });
+    return { ok: !firstError, names: names, message: firstError };
+  }
+
+  function createMusicRow(value) {
+    var row = h("div", "music-row");
+    var line = h("div", "music-line");
+    var input = document.createElement("input");
+    input.type = "text";
+    input.className = "music-input";
+    input.placeholder = "输入歌曲名称、伴奏或版本";
+    input.autocomplete = "off";
+    input.value = value || "";
+    input.setAttribute("aria-label", "音乐名称");
+    var remove = h("button", "btn performer-remove", "×");
+    remove.type = "button";
+    remove.title = "移除这首音乐";
+    remove.setAttribute("aria-label", "移除音乐");
+    remove.addEventListener("click", function () {
+      if (musicListEl.children.length === 1) {
+        input.value = "";
+        input.focus();
+        return;
+      }
+      row.remove();
+    });
+    line.appendChild(input);
+    line.appendChild(remove);
+    row.appendChild(line);
+    return row;
+  }
+
+  function resetMusicRows() {
+    musicListEl.textContent = "";
+    musicListEl.appendChild(createMusicRow(""));
+  }
+
+  function collectMusic() {
+    return Array.prototype.map.call(musicListEl.querySelectorAll(".music-input"), function (input) {
+      return input.value.trim();
+    }).filter(Boolean);
+  }
+
+  function setAddMode(mode) {
+    addMode = mode === "submission" ? "submission" : "program";
+    addModalTitleEl.textContent = addMode === "program" ? "添加报名" : "添加投稿";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-program-field]"), function (field) {
+      field.hidden = addMode !== "program";
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-submission-field]"), function (field) {
+      field.hidden = addMode !== "submission";
+    });
+  }
+
+  function openAddModal() {
+    if (!session || !currentOrg) {
+      notify("请先登录后再添加内容", "error");
+      return;
+    }
+    if (session.role === "preview") {
+      notify("预览账户只能查看，不能添加或修改内容", "error");
+      return;
+    }
+    if (!currentOrg.repoVerified) {
+      notify("当前组织尚未配置独立的数据仓库，请先由组织管理员完成仓库配置", "error", 4200);
+      return;
+    }
+    setAddMode(state.tab === "submissions" ? "submission" : "program");
+    document.getElementById("addForm").reset();
+    resetPerformerRows();
+    resetMusicRows();
+    addModal.hidden = false;
+    var focusEl = document.getElementById(addMode === "program" ? "addTitle" : "addTopic");
+    setTimeout(function () { focusEl.focus(); }, 0);
+  }
+
+  async function openLoginModal() {
+    registerModal.hidden = true;
+    fillLoginOrganizations();
+    loginModal.hidden = false;
+    document.getElementById("loginPassword").value = "";
+    setTimeout(function () { document.getElementById("loginUsername").focus(); }, 0);
+  }
+
+  function setRegisterTab(tab) {
+    var personal = tab !== "organization";
+    document.getElementById("registerPersonalTab").classList.toggle("active", personal);
+    document.getElementById("registerOrganizationTab").classList.toggle("active", !personal);
+    document.getElementById("personalRegisterPanel").hidden = !personal;
+    document.getElementById("organizationRegisterPanel").hidden = personal;
+  }
+
+  function openRegisterModal(tab) {
+    loginModal.hidden = true;
+    registerModal.hidden = false;
+    setRegisterTab(tab || "personal");
+    setTimeout(function () {
+      var focusEl = document.getElementById(tab === "organization" ? "regOrgRegisterName" : "regUserName");
+      focusEl.focus();
+    }, 0);
+  }
+
+  async function authenticate(username, password, selectedOrgName) {
+    var name = String(username || "").trim();
+    if (!name || !password) throw new Error("请输入用户名称和密码");
+    var approved = registry.organizations.filter(function (org) { return org.status === "已通过"; });
+    if (websiteAdmin && websiteAdmin.name === name && websiteAdmin.password === password) {
+      var preferred = approved.find(function (org) { return org.name === selectedOrgName; })
+        || approved.find(function (org) { return org.builtin; })
+        || approved[0] || {};
+      var orgName = preferred.name;
+      var adminOrg = null;
+      if (orgName) {
+        try { adminOrg = await ensureOrgLoaded(orgName); }
+        catch (err) {
+          var websiteEntry = findOrganization(orgName);
+          if (websiteEntry) adminOrg = createEmptyOrg(websiteEntry);
+        }
+      }
+      return { role: "websiteAdmin", name: name, orgName: orgName, label: "网站管理员", org: adminOrg };
+    }
+    if (!selectedOrgName) throw new Error("请选择要登录的组织");
+    var entry = approved.find(function (org) { return org.name === selectedOrgName; });
+    if (!entry) throw new Error("所选组织不存在或尚未通过审核");
+    var org = null;
+    try { org = await ensureOrgLoaded(entry.name); } catch (err) { }
+    if (org) {
+      if (org.previewAccount && org.previewAccount.name === name && org.previewAccount.password === password) {
+        return { role: "preview", name: name, orgName: org.name, label: "组织预览", org: org };
+      }
+      if (org.adminName === name && org.adminPassword === password) {
+        return { role: "orgAdmin", name: name, orgName: org.name, label: "组织管理员", org: org };
+      }
+      var member = (org.members || []).find(function (item) {
+        return item.name === name && item.password === password && item.status === "已通过";
+      });
+      if (member) return { role: "member", name: name, orgName: org.name, label: "组织成员", org: org };
+    }
+    if (!entry.repoVerified && entry.adminName === name && entry.adminPassword === password) {
+      return { role: "orgAdmin", name: name, orgName: entry.name, label: "组织管理员", org: createEmptyOrg(entry) };
+    }
+    throw new Error("用户名、密码或所选组织不正确");
+  }
+
+  async function loginUser(username, password) {
+    var result = await authenticate(username, password, loginOrgSelectEl.value);
+    session = { role: result.role, name: result.name, orgName: result.orgName, label: result.label };
+    currentOrg = result.org || (result.orgName ? await ensureOrgLoaded(result.orgName) : null);
+    if (currentOrg) currentOrg = normalizeOrg(currentOrg);
+    state = { tab: "programs", status: "" };
+    searchEl.value = "";
+    loginModal.hidden = true;
+    registerModal.hidden = true;
+    refreshSessionUI();
+    return session;
+  }
+
+  function logoutUser() {
+    session = null;
+    currentOrg = null;
+    state = { tab: "programs", status: "" };
+    loginModal.hidden = true;
+    registerModal.hidden = true;
+    addModal.hidden = true;
+    repoModal.hidden = true;
+    accountModal.hidden = true;
+    orgSettingsModal.hidden = true;
+    siteSettingsModal.hidden = true;
+    refreshSessionUI();
+  }
+
+  function lockButton(button, busyText, task) {
+    var oldText = button.textContent;
+    button.disabled = true;
+    button.textContent = busyText;
+    return Promise.resolve().then(task).finally(function () {
+      button.disabled = false;
+      button.textContent = oldText;
+    });
+  }
+
+  function normalizeRegistrationAnswer(value) {
+    return String(value || "").trim().toLocaleLowerCase();
+  }
+
+  function renderRegistrationQuestions(org) {
+    var field = document.getElementById("regQuestionsField");
+    var list = document.getElementById("regQuestionsList");
+    list.textContent = "";
+    var questions = org && Array.isArray(org.registrationQuestions) ? org.registrationQuestions : [];
+    field.hidden = questions.length === 0;
+    questions.forEach(function (question, index) {
+      var item = h("div", "question-item");
+      var label = h("label", "", (index + 1) + ". " + (question.question || ""));
+      var input = document.createElement("input");
+      input.type = "text";
+      input.className = "reg-question-answer";
+      input.dataset.index = String(index);
+      input.autocomplete = "off";
+      input.setAttribute("aria-label", question.question || ("注册问题" + (index + 1)));
+      item.appendChild(label);
+      item.appendChild(input);
+      list.appendChild(item);
+    });
+  }
+
+  function applyDefaultRegistrationPassword(org) {
+    var hint = document.getElementById("regPasswordHint");
+    if (!org || !org.passwordRule || !String(org.passwordRule.prefix || "")) {
+      hint.textContent = org ? "该组织未设置默认密码前缀，请自行填写两次密码。" : "";
+      hint.className = "hint";
+      return;
+    }
+    var prefix = String(org.passwordRule.prefix);
+    hint.textContent = "该组织默认密码为：" + prefix + " + 注册编号（编号上限 " + (org.passwordRule.maxNumber || 40) + "）";
+    hint.className = "hint";
+    var memberNo = document.getElementById("regMemberNo").value.trim();
+    if (/^\d+$/.test(memberNo)) {
+      var value = prefix + memberNo;
+      document.getElementById("regPassword").value = value;
+      document.getElementById("regPasswordConfirm").value = value;
+    }
+  }
+
+  function validateRegistrationAnswers(org) {
+    var questions = org && Array.isArray(org.registrationQuestions) ? org.registrationQuestions : [];
+    var inputs = document.querySelectorAll("#regQuestionsList .reg-question-answer");
+    var valid = true;
+    questions.forEach(function (question, index) {
+      var input = inputs[index];
+      var ok = input && normalizeRegistrationAnswer(input.value) === normalizeRegistrationAnswer(question.answer);
+      if (input) input.classList.toggle("invalid-answer", !ok);
+      if (!ok) valid = false;
+    });
+    return valid;
+  }
+
+  function resetRegistrationOrgState() {
+    registrationOrg = null;
+    renderRegistrationQuestions(null);
+    document.getElementById("regPasswordHint").textContent = "";
+  }
+
+  async function lookupRegistrationOrganization(showBusy) {
+    var name = document.getElementById("regOrgName").value.trim();
+    var status = document.getElementById("regOrgStatus");
+    if (!name) {
+      status.textContent = "请输入组织名称";
+      status.className = "hint bad";
+      return null;
+    }
+    if (showBusy) {
+      status.textContent = "正在检查组织列表并连接该组织的独立仓库...";
+      status.className = "hint";
+    }
+    try {
+      var org = await ensureOrgLoaded(name, true);
+      var sameOrg = registrationOrg && registrationOrg.name === org.name;
+      registrationOrg = org;
+      if (!sameOrg) renderRegistrationQuestions(org);
+      applyDefaultRegistrationPassword(org);
+      status.textContent = "已找到组织：" + name + "（管理员：" + org.adminName + "），可以继续注册";
+      status.className = "hint ok";
+      return org;
+    } catch (err) {
+      var entry = findOrganization(name);
+      if (entry && !entry.repoVerified) {
+        status.textContent = "该组织已存在，但尚未配置独立的数据仓库，暂时无法提交个人注册。";
+      } else {
+        status.textContent = "没有找到这个组织，请检查组织名称，或先注册组织并等待审核通过。";
+      }
+      status.className = "hint bad";
+      resetRegistrationOrgState();
+      return null;
+    }
+  }
+
+  async function submitPersonalRegistration() {
+    var name = document.getElementById("regUserName").value.trim();
+    var memberNo = document.getElementById("regMemberNo").value.trim();
+    var orgName = document.getElementById("regOrgName").value.trim();
+    if (!name || !memberNo || !orgName) {
+      notify("请完整填写用户名称、组织内编号和组织名称", "error");
+      return;
+    }
+    var org = await lookupRegistrationOrganization(true);
+    if (!org) {
+      notify("未找到该组织，或该组织尚未配置独立的数据仓库", "error");
+      return;
+    }
+    var password = document.getElementById("regPassword").value;
+    var confirm = document.getElementById("regPasswordConfirm").value;
+    if (!/^\d+$/.test(memberNo)) {
+      notify("在组织内的编号必须是数字", "error");
+      return;
+    }
+    var rule = org.passwordRule || { prefix: "", maxNumber: 40 };
+    var maxNumber = Number(rule.maxNumber) || 40;
+    var numericNo = parseInt(memberNo, 10);
+    if (numericNo < 1 || numericNo > maxNumber) {
+      notify("注册编号必须在 1 到 " + maxNumber + " 之间", "error");
+      return;
+    }
+    if (!validateRegistrationAnswers(org)) {
+      notify("注册问答回答错误，请重新填写", "error");
+      return;
+    }
+    if (!password || !confirm) {
+      notify("请完整填写两次密码", "error");
+      return;
+    }
+    if (password.length < 4) {
+      notify("密码至少需要 4 位", "error");
+      return;
+    }
+    if (password !== confirm) {
+      notify("两次输入的密码不一致", "error");
+      return;
+    }
+    if ((org.members || []).some(function (member) { return member.name === name; }) || (org.pendingMembers || []).some(function (member) { return member.name === name; })) {
+      notify("该用户名称已经存在或正在审核中，请更换用户名称", "error");
+      return;
+    }
+    if ((org.members || []).some(function (member) { return member.memberNo === memberNo; }) || (org.pendingMembers || []).some(function (member) { return member.memberNo === memberNo; })) {
+      notify("该组织内编号已经被使用，请更换编号", "error");
+      return;
+    }
+    var application = {
+      id: "M-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+      name: name,
+      memberNo: memberNo,
+      password: password,
+      role: "member",
+      status: "待审核",
+      createdAt: new Date().toISOString(),
+      reviewNote: ""
+    };
+    org.pendingMembers.push(application);
+    try {
+      await enqueueUpload(function () { return persistOrg(org); });
+      notify("个人注册申请已提交，请等待组织管理员审核");
+      document.getElementById("personalRegisterForm").reset();
+      document.getElementById("regOrgStatus").textContent = "";
+      document.getElementById("regOrgStatus").className = "hint";
+      resetRegistrationOrgState();
+      registerModal.hidden = true;
+    } catch (err) {
+      org.pendingMembers = org.pendingMembers.filter(function (item) { return item.id !== application.id; });
+      notify("提交个人注册失败：" + (err && err.message ? err.message : err), "error");
+    }
+  }
+
+  async function submitOrganizationRegistration() {
+    var name = document.getElementById("regOrgRegisterName").value.trim();
+    var purpose = document.getElementById("regOrgPurpose").value.trim();
+    var adminName = document.getElementById("regOrgAdminName").value.trim();
+    var adminPassword = document.getElementById("regOrgAdminPassword").value;
+    if (!name || !purpose || !adminName || !adminPassword) {
+      notify("请完整填写组织名称、组织用途、管理员名称和管理员密码", "error");
+      return;
+    }
+    if (/[\/\\:*?"<>|]/.test(name) || name.length > 30) {
+      notify("组织名称不能包含路径符号，且不能超过 30 个字符", "error");
+      return;
+    }
+    if (adminPassword.length < 4) {
+      notify("管理员密码至少需要 4 位", "error");
+      return;
+    }
+    if (registry.organizations.some(function (org) { return org.name === name; }) || registry.pendingOrganizations.some(function (org) { return org.name === name; })) {
+      notify("该组织已经被添加或正在审核中，请更换组织名称", "error");
+      return;
+    }
+    try {
+      var existing = await G.readFile(SITE_REPO, SITE_TOKEN, orgPath(name));
+      if (existing) {
+        notify("该组织已经被添加，请更换组织名称", "error");
+        return;
+      }
+    } catch (err) {
+      notify("检查组织列表失败，请稍后重试", "error");
+      return;
+    }
+    var pending = {
+      id: "O-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+      name: name,
+      purpose: purpose,
+      adminName: adminName,
+      adminPassword: adminPassword,
+      status: "待审核",
+      file: orgPath(name),
+      createdAt: new Date().toISOString()
+    };
+    registry.pendingOrganizations.push(pending);
+    try {
+      await enqueueUpload(pushRegistry);
+      notify("组织注册申请已提交，请等待网站管理员审核");
+      document.getElementById("organizationRegisterForm").reset();
+      registerModal.hidden = true;
+    } catch (err) {
+      registry.pendingOrganizations = registry.pendingOrganizations.filter(function (item) { return item.id !== pending.id; });
+      notify("提交组织注册失败：" + (err && err.message ? err.message : err), "error");
+    }
+  }
+
+  async function reviewOrganization(id, approve) {
+    var index = registry.pendingOrganizations.findIndex(function (item) { return item.id === id; });
+    if (index === -1) return;
+    var application = registry.pendingOrganizations[index];
+    var snapshot = JSON.stringify(registry);
+    var now = new Date().toISOString();
+    var note = approve ? "网站管理员审核通过组织注册申请" : "网站管理员拒绝组织注册申请";
+    if (approve) {
+      if (findOrganization(application.name)) {
+        notify("该组织已经存在，请要求申请人更换组织名称", "error");
+        return;
+      }
+      try {
+        var existing = await G.readFile(SITE_REPO, SITE_TOKEN, orgPath(application.name));
+        if (existing) {
+          notify("该组织名称已经存在，请拒绝申请并要求更换组织名称", "error");
+          return;
+        }
+      } catch (err) {
+        notify("检查组织列表失败，请稍后重试", "error");
+        return;
+      }
+      registry.organizations.push({
+        name: application.name,
+        purpose: application.purpose,
+        adminName: application.adminName,
+        adminPassword: application.adminPassword,
+        status: "已通过",
+        file: orgPath(application.name),
+        repoVerified: false,
+        githubOwner: "",
+        repoName: "",
+        githubToken: "",
+        managementLink: "",
+        reviewNote: note,
+        reviewText: "",
+        createdAt: application.createdAt,
+        approvedAt: now
+      });
+    }
+    registry.pendingOrganizations.splice(index, 1);
+    registry.history.push({ type: "organization", organization: application.name, action: approve ? "通过" : "拒绝", at: now, note: note });
+    try {
+      await enqueueUpload(pushRegistry);
+      notify(approve ? "已通过组织注册，组织管理员登录后配置自己的数据仓库" : "已拒绝该组织的注册申请", "success", 4200);
+    } catch (err) {
+      var restored = JSON.parse(snapshot);
+      Object.keys(registry).forEach(function (key) { delete registry[key]; });
+      Object.assign(registry, restored);
+      window.ORGANIZATIONAL_LIST = registry;
+      notify("处理组织审核失败：" + (err && err.message ? err.message : err), "error");
+    }
+    refreshSessionUI();
+  }
+
+  async function reviewMember(id, approve) {
+    if (!currentOrg || !canEditCurrentOrg()) return;
+    var index = currentOrg.pendingMembers.findIndex(function (item) { return item.id === id; });
+    if (index === -1) return;
+    var application = currentOrg.pendingMembers[index];
+    var snapshot = JSON.stringify(currentOrg);
+    var now = new Date().toISOString();
+    var note = approve ? "组织管理员审核通过个人注册" : "组织管理员拒绝个人注册";
+    currentOrg.pendingMembers.splice(index, 1);
+    if (approve) {
+      currentOrg.members.push({
+        name: application.name,
+        memberNo: application.memberNo,
+        password: application.password,
+        role: "member",
+        status: "已通过",
+        reviewNote: note
+      });
+    }
+    currentOrg.memberHistory.push({
+      name: application.name,
+      memberNo: application.memberNo,
+      action: approve ? "通过" : "拒绝",
+      at: now,
+      note: note
+    });
+    try {
+      await enqueueUpload(function () { return persistOrg(currentOrg); });
+      notify(approve ? "已通过个人注册，该用户现在可以登录" : "已拒绝该用户的注册申请");
+    } catch (err) {
+      Object.keys(currentOrg).forEach(function (key) { delete currentOrg[key]; });
+      Object.assign(currentOrg, JSON.parse(snapshot));
+      notify("处理个人审核失败：" + (err && err.message ? err.message : err), "error");
+    }
+    refreshSessionUI();
+  }
+
+  async function handleLoginSubmit(event) {
+    event.preventDefault();
+    var username = document.getElementById("loginUsername").value.trim();
+    var password = document.getElementById("loginPassword").value;
+    var button = document.getElementById("loginSubmitBtn");
+    try {
+      var result = await lockButton(button, "登录中...", function () { return loginUser(username, password); });
+      document.getElementById("loginPassword").value = "";
+      notify("登录成功：" + result.label + " · " + result.orgName, "success");
+    } catch (err) {
+      notify(err && err.message ? err.message : String(err), "error");
+    }
+  }
+
+  async function handleAddSubmit(event) {
+    event.preventDefault();
+    if (!session || !currentOrg) {
+      notify("请先登录后再提交", "error");
+      return;
+    }
+    var mode = addMode;
+    var title = document.getElementById("addTitle").value.trim();
+    var topic = document.getElementById("addTopic").value.trim();
+    var category = document.getElementById("addCategory").value.trim();
+    var content = document.getElementById("addContent").value.trim();
+    var transition = document.getElementById("addTransition").value.trim();
+    var remark = document.getElementById("addRemark").value.trim();
+    var musicList = collectMusic();
+    var originalConfirmed = document.getElementById("originalConfirm").checked;
+    if (mode === "program" && (!title || !content)) {
+      notify("请填写节目名和内容", "error");
+      return;
+    }
+    if (mode === "submission" && (!topic || !content)) {
+      notify("请填写投稿主题和内容", "error");
+      return;
+    }
+    var entries = collectPerformerEntries();
+    var rawNames = entries.map(function (entry) { return entry.name; });
+    var safetyFields = [];
+    if (mode === "program") {
+      safetyFields.push({ label: "节目名", value: title });
+      safetyFields.push({ label: "内容", value: content });
+      safetyFields.push({ label: "过场方式", value: transition });
+      rawNames.forEach(function (name) { safetyFields.push({ label: "表演者姓名", value: name }); });
+      musicList.forEach(function (music) { safetyFields.push({ label: "音乐", value: music }); });
+      safetyFields.push({ label: "备注", value: remark });
+    } else {
+      safetyFields.push({ label: "投稿主题", value: topic });
+      safetyFields.push({ label: "类别", value: category });
+      safetyFields.push({ label: "内容", value: content });
+      rawNames.forEach(function (name) { safetyFields.push({ label: "投稿人姓名", value: name }); });
+    }
+    var violation = findBannedWord(safetyFields);
+    if (violation) {
+      violation.title = mode === "program" ? title : topic;
+      recordViolation(violation, rawNames);
+      notify(VIOLATION_MESSAGE, "error", 7000);
+      queueUpload().catch(function (err) {
+        setTimeout(function () {
+          notify("警告已记录，但上传失败：" + (err && err.message ? err.message : err), "error", 5000);
+        }, 7200);
+      });
+      return;
+    }
+    if (!originalConfirmed) {
+      notify("请先勾选确认：这些内容由本人亲自创作或已取得合法授权", "error", 4200);
+      document.getElementById("originalConfirm").focus();
+      return;
+    }
+    var nameCheck = validatePerformerEntries(entries);
+    if (!nameCheck.ok) {
+      notify(nameCheck.message, "error", 3600);
+      return;
+    }
+    var nameText = nameCheck.names.join("、");
+    var now = new Date().toISOString();
+    var no = "";
+    if (mode === "program") {
+      currentOrg.programs = currentOrg.programs || [];
+      var maxProgram = -1;
+      currentOrg.programs.forEach(function (program) {
+        var match = String(program.no || "").match(/(\d+)/);
+        if (match) maxProgram = Math.max(maxProgram, parseInt(match[1], 10));
+      });
+      var nextProgram = maxProgram >= 0 ? maxProgram + 1 : currentOrg.programs.length;
+      no = "#" + String(nextProgram).padStart(2, "0");
+      currentOrg.programs.push({
+        no: no,
+        submittedAt: now,
+        applicant: nameText,
+        title: title,
+        content: content,
+        transition: transition,
+        name: nameText,
+        music: musicList.join("、"),
+        musicList: musicList,
+        remark: remark,
+        originalConfirmed: true,
+        status: "待审",
+        reason: "",
+        reviewComment: ""
+      });
+    } else {
+      currentOrg.submissions = currentOrg.submissions || [];
+      var maxSubmission = -1;
+      currentOrg.submissions.forEach(function (submission) {
+        var match = String(submission.no || "").match(/(\d+)/);
+        if (match) maxSubmission = Math.max(maxSubmission, parseInt(match[1], 10));
+      });
+      var nextSubmission = maxSubmission >= 0 ? maxSubmission + 1 : currentOrg.submissions.length;
+      no = "T#" + String(nextSubmission).padStart(2, "0");
+      currentOrg.submissions.push({
+        no: no,
+        submittedAt: now,
+        applicant: nameText,
+        topic: topic,
+        category: category,
+        content: content,
+        originalConfirmed: true,
+        status: "待审",
+        reason: "",
+        reviewComment: ""
+      });
+    }
+    currentOrg.updatedAt = now;
+    window.ORGANIZATION_DATA = orgFiles;
+    addModal.hidden = true;
+    searchEl.value = "";
+    renderSummary();
+    switchTab(mode === "program" ? "programs" : "submissions");
+    notify("已添加 " + no + "，正在上传至仓库...");
+    try {
+      await queueUpload();
+      notify("已添加 " + no + " 并已上传至仓库");
+    } catch (err) {
+      notify("已添加 " + no + "，但上传失败：" + (err && err.message ? err.message : err), "error");
+    }
+  }
+
+  async function doManualUpload() {
+    if (!session) {
+      notify("请先登录", "error");
+      return;
+    }
+    if (!canEditCurrentOrg()) {
+      notify("只有管理员可以上传至仓库", "error");
+      return;
+    }
+    uploadBtnEl.disabled = true;
+    uploadBtnEl.textContent = "上传中...";
+    try {
+      await queueUpload();
+      notify("已上传至仓库");
+    } catch (err) {
+      notify("上传失败：" + (err && err.message ? err.message : err), "error");
+    } finally {
+      uploadBtnEl.disabled = false;
+      uploadBtnEl.textContent = "上传至仓库";
+    }
+  }
+
+  function downloadData() {
+    if (!canManageCurrentOrg()) {
+      notify("只有管理员可以下载数据", "error");
+      return;
+    }
+    var programs = (currentOrg && currentOrg.programs) || [];
+    var submissions = (currentOrg && currentOrg.submissions) || [];
+    var visible = visibleWarnings();
+    if (!programs.length && !submissions.length && !visible.length) {
+      notify("目前没有可下载的数据", "warn");
+      return;
+    }
+    function cell(value) {
+      var s = value === null || value === undefined ? "" : String(value);
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    var rows = [["组织", currentOrg.name]];
+    rows.push(["节目报名"]);
+    rows.push(["编号", "节目名", "内容", "过场方式", "姓名", "音乐", "备注", "原创确认", "状态", "审核意见", "提交时间"]);
+    programs.forEach(function (program) {
+      rows.push([program.no, program.title, program.content, program.transition, program.name, musicText(program), program.remark, program.originalConfirmed ? "是" : "否", normalizeStatus(program.status), reviewOpinion(program), fmtTime(program.submittedAt)]);
+    });
+    rows.push([]);
+    rows.push(["投稿数据"]);
+    rows.push(["编号", "投稿主题", "投稿人", "类别", "内容", "原创确认", "状态", "审核意见", "提交时间"]);
+    submissions.forEach(function (submission) {
+      rows.push([submission.no, submission.topic, submission.applicant, submission.category, submission.content, submission.originalConfirmed ? "是" : "否", normalizeStatus(submission.status), reviewOpinion(submission), fmtTime(submission.submittedAt)]);
+    });
+    rows.push([]);
+    rows.push(["违规警告"]);
+    rows.push(["时间", "组织", "提交人", "节目或投稿", "字段", "类别", "命中词", "内容摘录"]);
+    visible.forEach(function (warning) {
+      rows.push([fmtTime(warning.createdAt), warning.orgName || currentOrg.name, warning.applicant, warning.title, warning.field, warning.category, warning.word, warning.excerpt]);
+    });
+    var csv = rows.map(function (row) { return row.map(cell).join(","); }).join("\r\n");
+    var blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "节目数据.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function renderRulePanels() {
+    var config = parseRules();
+    var panels = [
+      [document.getElementById("agreementPanel"), config.agreement || []],
+      [document.getElementById("rulesPanel"), config.rules || []]
+    ];
+    panels.forEach(function (pair) {
+      var panel = pair[0];
+      panel.textContent = "";
+      pair[1].forEach(function (entry) {
+        var section = h("section");
+        section.appendChild(h("h3", "", entry.title || ""));
+        section.appendChild(h("p", "", entry.text || ""));
+        panel.appendChild(section);
+      });
+    });
+  }
+
+  function switchRuleTab(tab) {
+    var isAgreement = tab === "agreement";
+    document.getElementById("agreementTab").classList.toggle("active", isAgreement);
+    document.getElementById("rulesTab").classList.toggle("active", !isAgreement);
+    document.getElementById("agreementPanel").hidden = !isAgreement;
+    document.getElementById("rulesPanel").hidden = isAgreement;
+  }
+
+  function readStoredTheme() {
+    try {
+      var stored = localStorage.getItem(THEME_STORAGE_KEY);
+      if (stored === "light" || stored === "dark") return stored;
+    } catch (err) { }
+    return "dark";
+  }
+
+  function applyTheme(theme, persist) {
+    document.documentElement.setAttribute("data-theme", theme);
+    document.getElementById("themeToggle").setAttribute("aria-label", theme === "dark" ? "切换浅色模式" : "切换深色模式");
+    if (persist) {
+      try { localStorage.setItem(THEME_STORAGE_KEY, theme); } catch (err) { }
+    }
+  }
+
+  function renderAccountManager() {
+    accountListEl.textContent = "";
+    if (!currentOrg || !canManageCurrentOrg() || !currentOrg.repoVerified) {
+      accountEmptyEl.hidden = false;
+      return;
+    }
+    var accounts = [];
+    accounts.push({ type: "admin", name: currentOrg.adminName, label: "组织管理员", password: currentOrg.adminPassword || "" });
+    accounts.push({ type: "preview", name: currentOrg.previewAccount.name, label: "预览账户", password: currentOrg.previewAccount.password || "" });
+    (currentOrg.members || []).forEach(function (member) {
+      accounts.push({ type: "member", name: member.name, label: "组织成员" + (member.memberNo ? " · 编号 " + member.memberNo : ""), password: member.password || "" });
+    });
+    accounts.forEach(function (account) {
+      var item = h("div", "account-item");
+      var title = h("div", "account-title");
+      title.appendChild(h("strong", "", account.label + " · " + account.name));
+      if (account.type === "member") {
+        var actions = h("div", "account-actions");
+        var deleteBtn = h("button", "btn review-reject account-delete-user", "删除用户");
+        deleteBtn.type = "button";
+        deleteBtn.addEventListener("click", function () { deleteOrganizationMember(account.name); });
+        actions.appendChild(deleteBtn);
+        title.appendChild(actions);
+      }
+      item.appendChild(title);
+      var row = h("div", "account-password-row");
+      var input = document.createElement("input");
+      input.type = "text";
+      input.className = "account-password-input";
+      input.value = account.password;
+      input.autocomplete = "off";
+      input.placeholder = "输入新密码";
+      input.setAttribute("aria-label", account.name + "的新密码");
+      var saveBtn = h("button", "btn primary account-save-password", "修改密码");
+      saveBtn.type = "button";
+      saveBtn.addEventListener("click", function () { updateAccountPassword(account, input, saveBtn); });
+      row.appendChild(input);
+      row.appendChild(saveBtn);
+      item.appendChild(row);
+      accountListEl.appendChild(item);
+    });
+    accountEmptyEl.hidden = accounts.length > 0;
+  }
+
+  function openAccountManager() {
+    if (!canManageCurrentOrg()) {
+      notify("只有管理员可以管理账户", "error");
+      return;
+    }
+    if (!currentOrg.repoVerified) {
+      notify("该组织尚未配置独立的数据仓库，暂时无法管理账户", "error");
+      return;
+    }
+    renderAccountManager();
+    accountModal.hidden = false;
+  }
+
+  async function updateAccountPassword(account, input, button) {
+    if (!canManageCurrentOrg() || !currentOrg.repoVerified) {
+      notify("当前账户没有修改密码的权限", "error");
+      return;
+    }
+    var password = input.value;
+    if (!password || password.length < 4) {
+      notify("新密码至少需要 4 位", "error");
+      return;
+    }
+    var snapshot = JSON.stringify(currentOrg);
+    if (account.type === "admin") currentOrg.adminPassword = password;
+    else if (account.type === "preview") currentOrg.previewAccount.password = password;
+    else {
+      var member = (currentOrg.members || []).find(function (item) { return item.name === account.name; });
+      if (!member) {
+        notify("没有找到该成员", "error");
+        return;
+      }
+      member.password = password;
+    }
+    try {
+      await lockButton(button, "保存中...", function () { return enqueueUpload(function () { return persistOrg(currentOrg); }); });
+      notify("已修改 " + account.name + " 的密码");
+      renderAccountManager();
+    } catch (err) {
+      Object.keys(currentOrg).forEach(function (key) { delete currentOrg[key]; });
+      Object.assign(currentOrg, JSON.parse(snapshot));
+      notify("修改密码失败：" + (err && err.message ? err.message : err), "error");
+    }
+  }
+
+  async function deleteOrganizationMember(name) {
+    if (!canManageCurrentOrg() || !currentOrg.repoVerified) {
+      notify("当前账户没有删除用户的权限", "error");
+      return;
+    }
+    if (!window.confirm("确定从组织“" + currentOrg.name + "”删除用户“" + name + "”吗？")) return;
+    var index = (currentOrg.members || []).findIndex(function (member) { return member.name === name; });
+    if (index === -1) return;
+    var snapshot = JSON.stringify(currentOrg);
+    var removed = currentOrg.members.splice(index, 1)[0];
+    currentOrg.memberHistory = currentOrg.memberHistory || [];
+    currentOrg.memberHistory.push({
+      name: removed.name,
+      memberNo: removed.memberNo,
+      action: "删除用户",
+      at: new Date().toISOString(),
+      note: "管理员删除组织成员"
+    });
+    try {
+      await enqueueUpload(function () { return persistOrg(currentOrg); });
+      notify("已删除用户：" + name);
+      renderAccountManager();
+      refreshSessionUI();
+    } catch (err) {
+      Object.keys(currentOrg).forEach(function (key) { delete currentOrg[key]; });
+      Object.assign(currentOrg, JSON.parse(snapshot));
+      notify("删除用户失败：" + (err && err.message ? err.message : err), "error");
+    }
+  }
+
+  function createRegistrationQuestionRow(question, answer) {
+    var row = h("div", "question-item");
+    var line = h("div", "performer-line");
+    var questionInput = document.createElement("input");
+    questionInput.type = "text";
+    questionInput.className = "question-text";
+    questionInput.placeholder = "问题内容";
+    questionInput.value = question || "";
+    questionInput.setAttribute("aria-label", "注册问题");
+    var answerInput = document.createElement("input");
+    answerInput.type = "text";
+    answerInput.className = "question-answer";
+    answerInput.placeholder = "标准答案";
+    answerInput.value = answer || "";
+    answerInput.setAttribute("aria-label", "标准答案");
+    var remove = h("button", "btn performer-remove", "×");
+    remove.type = "button";
+    remove.title = "移除这个问题";
+    remove.setAttribute("aria-label", "移除问题");
+    remove.addEventListener("click", function () { row.remove(); });
+    line.appendChild(questionInput);
+    line.appendChild(answerInput);
+    line.appendChild(remove);
+    row.appendChild(line);
+    return row;
+  }
+
+  function renderOrgSettings() {
+    if (!currentOrg) return;
+    var rule = currentOrg.passwordRule || { prefix: "", maxNumber: 40 };
+    document.getElementById("defaultPasswordPrefix").value = rule.prefix || "";
+    document.getElementById("maxMemberNumber").value = rule.maxNumber || 40;
+    var list = document.getElementById("registrationQuestionList");
+    list.textContent = "";
+    (currentOrg.registrationQuestions || []).forEach(function (item) {
+      list.appendChild(createRegistrationQuestionRow(item.question, item.answer));
+    });
+  }
+
+  function openOrgSettings() {
+    if (!canManageCurrentOrg()) {
+      notify("只有管理员可以修改组织设置", "error");
+      return;
+    }
+    if (!currentOrg.repoVerified) {
+      notify("该组织尚未配置独立的数据仓库，暂时无法修改组织设置", "error");
+      return;
+    }
+    renderOrgSettings();
+    orgSettingsModal.hidden = false;
+  }
+
+  async function saveOrgSettings(event) {
+    event.preventDefault();
+    if (!canManageCurrentOrg() || !currentOrg.repoVerified) {
+      notify("当前账户没有修改组织设置的权限", "error");
+      return;
+    }
+    var prefix = document.getElementById("defaultPasswordPrefix").value.trim();
+    var maxNumber = parseInt(document.getElementById("maxMemberNumber").value, 10);
+    if (!Number.isInteger(maxNumber) || maxNumber < 1 || maxNumber > 9999) {
+      notify("注册编号上限必须是 1 到 9999 之间的整数", "error");
+      return;
+    }
+    var questions = [];
+    var invalidQuestion = false;
+    Array.prototype.forEach.call(document.querySelectorAll("#registrationQuestionList .question-item"), function (row) {
+      var question = row.querySelector(".question-text").value.trim();
+      var answer = row.querySelector(".question-answer").value.trim();
+      if (!question && !answer) return;
+      if (!question || !answer) {
+        invalidQuestion = true;
+        return;
+      }
+      questions.push({ question: question, answer: answer });
+    });
+    if (invalidQuestion) {
+      notify("每个注册问题都必须同时填写问题和标准答案", "error");
+      return;
+    }
+    var snapshot = JSON.stringify(currentOrg);
+    currentOrg.passwordRule = { prefix: prefix, maxNumber: maxNumber };
+    currentOrg.registrationQuestions = questions;
+    var button = document.getElementById("orgSettingsSubmitBtn");
+    try {
+      await lockButton(button, "保存中...", function () { return enqueueUpload(function () { return persistOrg(currentOrg); }); });
+      orgSettingsModal.hidden = true;
+      notify("组织设置已保存");
+    } catch (err) {
+      Object.keys(currentOrg).forEach(function (key) { delete currentOrg[key]; });
+      Object.assign(currentOrg, JSON.parse(snapshot));
+      notify("保存组织设置失败：" + (err && err.message ? err.message : err), "error");
+    }
+  }
+
+  function renderSiteSettings() {
+    siteSettingsListEl.textContent = "";
+    if (!session || session.role !== "websiteAdmin") {
+      siteSettingsEmptyEl.hidden = false;
+      return;
+    }
+    var organizations = registry.organizations.filter(function (org) { return org.status === "已通过"; });
+    organizations.forEach(function (org) {
+      var item = h("div", "directory-item");
+      item.appendChild(h("h3", "", org.name));
+      item.appendChild(h("p", "directory-text", org.repoVerified ? "已配置独立仓库" : "尚未配置独立仓库"));
+      var actions = h("div", "item-actions");
+      var membersBtn = h("button", "btn site-manage-users", "管理成员 / 删除用户");
+      membersBtn.type = "button";
+      membersBtn.addEventListener("click", async function () {
+        if (!currentOrg || currentOrg.name !== org.name) await switchViewingOrganization(org.name);
+        siteSettingsModal.hidden = true;
+        openAccountManager();
+      });
+      var deleteBtn = h("button", "btn review-reject site-delete-org", "删除组织");
+      deleteBtn.type = "button";
+      deleteBtn.addEventListener("click", function () { deleteOrganization(org.name); });
+      actions.appendChild(membersBtn);
+      actions.appendChild(deleteBtn);
+      item.appendChild(actions);
+      siteSettingsListEl.appendChild(item);
+    });
+    siteSettingsEmptyEl.hidden = organizations.length > 0;
+  }
+
+  async function deleteOrganization(name) {
+    if (!session || session.role !== "websiteAdmin") {
+      notify("只有网站管理员可以删除组织", "error");
+      return;
+    }
+    var entry = findOrganization(name);
+    if (!entry) {
+      notify("组织列表中不存在该组织", "error");
+      return;
+    }
+    if (!window.confirm("确定删除组织“" + name + "”吗？该组织的独立仓库数据和成员数据也会删除，且无法恢复。")) return;
+    var registrySnapshot = JSON.stringify(registry);
+    var cachedOrg = orgFiles[name] || null;
+    try {
+      if (entry.repoVerified && entry.githubOwner && entry.repoName && entry.githubToken) {
+        await G.deleteFile(entry.githubOwner + "/" + entry.repoName, entry.githubToken, orgPath(name), "删除组织数据");
+      } else if (!entry.builtin) {
+        try { await G.deleteFile(SITE_REPO, SITE_TOKEN, orgPath(name), "删除旧组织数据"); } catch (cleanupError) { }
+      }
+      var index = registry.organizations.findIndex(function (org) { return org.name === name; });
+      registry.organizations.splice(index, 1);
+      registry.history = registry.history || [];
+      registry.history.push({ type: "organization", organization: name, action: "删除", at: new Date().toISOString(), note: "网站管理员删除组织" });
+      await enqueueUpload(pushRegistry);
+      delete orgFiles[name];
+      if (currentOrg && currentOrg.name === name) {
+        var next = registry.organizations.find(function (org) { return org.status === "已通过"; });
+        currentOrg = null;
+        if (next) {
+          try { currentOrg = await ensureOrgLoaded(next.name); }
+          catch (err) { currentOrg = createEmptyOrg(next); }
+        }
+        state = { tab: "programs", status: "" };
+        searchEl.value = "";
+      }
+      renderSiteSettings();
+      refreshSessionUI();
+      notify("已删除组织：" + name);
+    } catch (err) {
+      var restored = JSON.parse(registrySnapshot);
+      Object.keys(registry).forEach(function (key) { delete registry[key]; });
+      Object.assign(registry, restored);
+      if (cachedOrg) orgFiles[name] = cachedOrg;
+      window.ORGANIZATIONAL_LIST = registry;
+      notify("删除组织失败：" + (err && err.message ? err.message : err), "error");
+    }
+  }
+
+  function openRepoSettings() {
+    if (!canManageCurrentOrg()) {
+      notify("只有组织管理员可以配置仓库", "error");
+      return;
+    }
+    var repoName = currentOrg.repoVerified && currentOrg.repoName ? currentOrg.repoName : expectedRepoName(currentOrg);
+    document.getElementById("repoOwner").value = currentOrg.githubOwner || "";
+    document.getElementById("repoName").value = repoName;
+    document.getElementById("repoToken").value = currentOrg.githubToken || "";
+    document.getElementById("repoHashHint").textContent = "当前审核文字计算出的完整 MD5：" + window.MD5(reviewTextsOf(currentOrg)) + "，仓库名取前 16 位：" + repoName;
+    repoModal.hidden = false;
+    setTimeout(function () { document.getElementById("repoOwner").focus(); }, 0);
+  }
+
+  async function saveRepoSettings(event) {
+    event.preventDefault();
+    if (!currentOrg || !canManageCurrentOrg()) {
+      notify("只有组织管理员可以配置仓库", "error");
+      return;
+    }
+    var owner = document.getElementById("repoOwner").value.trim();
+    var repoName = document.getElementById("repoName").value.trim();
+    var token = document.getElementById("repoToken").value.trim();
+    if (!owner || !repoName || !token) {
+      notify("请填写 GitHub 名称、仓库名称和 Token", "error");
+      return;
+    }
+    if (!/^[A-Za-z0-9_.-]+$/.test(owner) || !/^[A-Za-z0-9_.-]+$/.test(repoName)) {
+      notify("GitHub 名称或仓库名称格式不正确", "error");
+      return;
+    }
+    var expected = currentOrg.repoVerified && currentOrg.repoName ? currentOrg.repoName : expectedRepoName(currentOrg);
+    if (repoName !== expected) {
+      notify("仓库名称必须为：" + expected, "error");
+      document.getElementById("repoName").value = expected;
+      return;
+    }
+    var registrySnapshot = JSON.stringify(registry);
+    var orgSnapshot = JSON.stringify(currentOrg);
+    var branch = SITE_BRANCH;
+    try {
+      var info = await G.repoInfo(owner + "/" + repoName, token);
+      branch = info.default_branch || "main";
+      if (info.permissions && info.permissions.push === false) throw new Error("当前 Token 对该仓库没有写入权限");
+      currentOrg.githubOwner = owner;
+      currentOrg.repoName = repoName;
+      currentOrg.githubToken = token;
+      currentOrg.repoVerified = true;
+      currentOrg.reviewText = reviewTextsOf(currentOrg);
+      currentOrg.managementLink = "https://github.com/" + owner + "/" + repoName + "/blob/" + encodeURIComponent(branch) + "/" + G.encodePath(orgPath(currentOrg.name));
+      var ownRepoFull = owner + "/" + repoName;
+      await G.writeFile(ownRepoFull, token, orgPath(currentOrg.name), buildOrgSource(currentOrg), "配置组织数据仓库");
+      var entryIndex = registry.organizations.findIndex(function (item) { return item.name === currentOrg.name; });
+      if (entryIndex === -1) throw new Error("组织列表中不存在当前组织");
+      var oldEntry = registry.organizations[entryIndex];
+      registry.organizations[entryIndex] = {
+        name: currentOrg.name,
+        status: "已通过",
+        builtin: oldEntry.builtin === true || currentOrg.name === "Fuey92",
+        repoVerified: true,
+        githubOwner: owner,
+        repoName: repoName,
+        githubToken: token,
+        managementLink: currentOrg.managementLink,
+        createdAt: oldEntry.createdAt || currentOrg.createdAt,
+        approvedAt: oldEntry.approvedAt || new Date().toISOString()
+      };
+      await enqueueUpload(pushRegistry);
+      orgFiles[currentOrg.name] = currentOrg;
+      window.ORGANIZATION_DATA = orgFiles;
+      if (ownRepoFull !== SITE_REPO) {
+        try {
+          await G.deleteFile(SITE_REPO, SITE_TOKEN, orgPath(currentOrg.name), "移除已迁移的组织数据");
+        } catch (cleanupError) { }
+      }
+      repoModal.hidden = true;
+      refreshSessionUI();
+      notify("仓库验证成功，组织列表已添加文件管理链接", "success");
+    } catch (err) {
+      Object.keys(currentOrg).forEach(function (key) { delete currentOrg[key]; });
+      Object.assign(currentOrg, JSON.parse(orgSnapshot));
+      var restored = JSON.parse(registrySnapshot);
+      Object.keys(registry).forEach(function (key) { delete registry[key]; });
+      Object.assign(registry, restored);
+      window.ORGANIZATIONAL_LIST = registry;
+      notify("仓库配置失败：" + (err && err.message ? err.message : err), "error", 4800);
+    }
+  }
+
+  async function syncSiteData() {
+    if (!SITE_TOKEN) return;
+    var registryAtStart = registryRevision;
+    var results = await Promise.allSettled([
+      G.readFile(SITE_REPO, SITE_TOKEN, REGISTRY_PATH),
+      G.readFile(SITE_REPO, SITE_TOKEN, ADMIN_PATH)
+    ]);
+    if (results[0].status === "fulfilled" && results[0].value && registryRevision === registryAtStart) {
+      try {
+        var rawRegistry = parseAssigned(results[0].value.text, "ORGANIZATIONAL_LIST");
+        var remoteRegistry = normalizeRegistry(rawRegistry);
+        if (rawRegistry.formatVersion !== 2) {
+          remoteRegistry.organizations = remoteRegistry.organizations.filter(function (org) {
+            return org.name !== "节目管理中心" && !builtinOrganizations.some(function (builtin) { return builtin.name === org.name; });
+          });
+          builtinOrganizations.forEach(function (builtin) {
+            remoteRegistry.organizations.unshift(JSON.parse(JSON.stringify(builtin)));
+          });
+          remoteRegistry.formatVersion = 2;
+        }
+        registry = remoteRegistry;
+        window.ORGANIZATIONAL_LIST = registry;
+      } catch (err) { }
+    }
+    if (results[1].status === "fulfilled" && results[1].value) {
+      try {
+        var parsedAdmin = parseAssigned(results[1].value.text, "WEBSITE_ADMINISTRATOR");
+        if (parsedAdmin && parsedAdmin.name) {
+          websiteAdmin = parsedAdmin;
+          window.WEBSITE_ADMINISTRATOR = websiteAdmin;
+        }
+      } catch (err) { }
+    }
+    renderDirectory();
+    if (session) refreshSessionUI();
+  }
+
+  function bindEvents() {
+    document.getElementById("themeToggle").addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next, true);
+    });
+    document.getElementById("rulesBtn").addEventListener("click", function () {
+      renderRulePanels();
+      switchRuleTab("agreement");
+      rulesModal.hidden = false;
+    });
+    document.getElementById("rulesClose").addEventListener("click", function () { rulesModal.hidden = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-rule-tab]"), function (button) {
+      button.addEventListener("click", function () { switchRuleTab(button.getAttribute("data-rule-tab")); });
+    });
+    document.getElementById("orgDirectoryBtn").addEventListener("click", function () {
+      renderDirectory();
+      orgDirectoryModal.hidden = false;
+    });
+    document.getElementById("orgDirectoryClose").addEventListener("click", function () { orgDirectoryModal.hidden = true; });
+    document.getElementById("headerLoginBtn").addEventListener("click", openLoginModal);
+    document.getElementById("gateLoginBtn").addEventListener("click", openLoginModal);
+    document.getElementById("headerRegisterBtn").addEventListener("click", function () { openRegisterModal("personal"); });
+    document.getElementById("gateRegisterBtn").addEventListener("click", function () { openRegisterModal("personal"); });
+    document.getElementById("loginCancel").addEventListener("click", function () { loginModal.hidden = true; });
+    document.getElementById("loginToRegister").addEventListener("click", function () { openRegisterModal("personal"); });
+    document.getElementById("loginForm").addEventListener("submit", handleLoginSubmit);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-register-tab]"), function (button) {
+      button.addEventListener("click", function () { setRegisterTab(button.getAttribute("data-register-tab")); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".register-cancel"), function (button) {
+      button.addEventListener("click", function () { registerModal.hidden = true; });
+    });
+    document.getElementById("regOrgLookupBtn").addEventListener("click", function () {
+      lookupRegistrationOrganization(true);
+    });
+    document.getElementById("regOrgName").addEventListener("change", function () {
+      lookupRegistrationOrganization(true);
+    });
+    document.getElementById("regOrgName").addEventListener("input", function () {
+      if (registrationOrg && registrationOrg.name !== this.value.trim()) resetRegistrationOrgState();
+    });
+    document.getElementById("regMemberNo").addEventListener("input", function () {
+      if (registrationOrg) applyDefaultRegistrationPassword(registrationOrg);
+    });
+    document.getElementById("personalRegisterForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      submitPersonalRegistration();
+    });
+    document.getElementById("organizationRegisterForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      submitOrganizationRegistration();
+    });
+    document.getElementById("logoutBtn").addEventListener("click", logoutUser);
+    document.getElementById("tab-programs").addEventListener("click", function () { switchTab("programs"); });
+    document.getElementById("tab-submissions").addEventListener("click", function () { switchTab("submissions"); });
+    searchEl.addEventListener("input", render);
+    statusEl.addEventListener("change", function () { state.status = statusEl.value; render(); });
+    document.getElementById("addBtn").addEventListener("click", openAddModal);
+    document.getElementById("addCancel").addEventListener("click", function () { addModal.hidden = true; });
+    document.getElementById("addMusicBtn").addEventListener("click", function () {
+      var row = createMusicRow("");
+      musicListEl.appendChild(row);
+      row.querySelector(".music-input").focus();
+    });
+    document.getElementById("addForm").addEventListener("submit", handleAddSubmit);
+    document.getElementById("uploadBtn").addEventListener("click", doManualUpload);
+    document.getElementById("downloadBtn").addEventListener("click", downloadData);
+    repoSettingsBtnEl.addEventListener("click", openRepoSettings);
+    document.getElementById("repoCancel").addEventListener("click", function () { repoModal.hidden = true; });
+    document.getElementById("repoForm").addEventListener("submit", saveRepoSettings);
+    orgViewSelectEl.addEventListener("change", function () { switchViewingOrganization(orgViewSelectEl.value); });
+    accountManageBtnEl.addEventListener("click", openAccountManager);
+    document.getElementById("accountClose").addEventListener("click", function () { accountModal.hidden = true; });
+    orgSettingsBtnEl.addEventListener("click", openOrgSettings);
+    document.getElementById("orgSettingsCancel").addEventListener("click", function () { orgSettingsModal.hidden = true; });
+    document.getElementById("orgSettingsForm").addEventListener("submit", saveOrgSettings);
+    document.getElementById("addRegistrationQuestionBtn").addEventListener("click", function () {
+      var list = document.getElementById("registrationQuestionList");
+      var row = createRegistrationQuestionRow("", "");
+      list.appendChild(row);
+      row.querySelector(".question-text").focus();
+    });
+    siteSettingsBtnEl.addEventListener("click", function () {
+      renderSiteSettings();
+      siteSettingsModal.hidden = false;
+    });
+    document.getElementById("siteSettingsClose").addEventListener("click", function () { siteSettingsModal.hidden = true; });
+    document.addEventListener("keydown", function (event) {
+      if (String(event.key || "").toUpperCase() !== "ESCAPE") return;
+      Array.prototype.forEach.call(document.querySelectorAll(".modal-backdrop"), function (modal) {
+        if (modal !== repoModal) modal.hidden = true;
+      });
+      loginModal.hidden = true;
+      registerModal.hidden = true;
+    });
+    document.addEventListener("studio-security-blocked", function () {
+      notify("开发者工具与右键菜单已被禁用", "warn", 2200);
+    });
+  }
+
+  function init() {
+    normalizeRegistry(registry);
+    window.ORGANIZATION_DATA = orgFiles;
+    window.ORGANIZATIONAL_LIST = registry;
+    renderRulePanels();
+    renderDirectory();
+    renderWarnings();
+    refreshSessionUI();
+    syncSiteData();
+  }
+
+  bindEvents();
+  applyTheme(readStoredTheme(), false);
+  enhanceAllSelects();
+  document.getElementById("footer").textContent = "© 2020-" + new Date().getFullYear() + " Fuey All Rights Reserved";
+  init();
+})();
+
+  </script>
+</body>
+</html>
