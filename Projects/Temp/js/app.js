@@ -162,6 +162,7 @@
       Array.isArray(e.programs) || (e.programs = []),
       Array.isArray(e.submissions) || (e.submissions = []),
       Array.isArray(e.warnings) || (e.warnings = []),
+      Array.isArray(e.announcements) || (e.announcements = []),
       e.previewAccount && "object" == typeof e.previewAccount
         ? ((e.previewAccount.name = e.name),
           e.previewAccount.password || (e.previewAccount.password = "password"),
@@ -309,6 +310,7 @@
       programs: [],
       submissions: [],
       warnings: [],
+      announcements: [],
       builtin: !0 === e.builtin,
       primary: !0 === e.primary,
       previewAccount: { name: e.name, password: "password", role: "preview" },
@@ -727,7 +729,96 @@
           t.appendChild(we("p", "warning-excerpt", "命中词：" + (e.word || "—") + "\n" + (e.excerpt || ""))),
           _.appendChild(t));
       }),
-      (q.hidden = e.length > 0));
+      (q.hidden = e.length > 0),
+      (document.getElementById("clearWarningsBtn").hidden = 0 === e.length));
+  }
+  async function clearWarnings() {
+    if (!He()) return be("只有管理员可以清除违规记录", "error");
+    if (!b || !Array.isArray(b.warnings) || !b.warnings.length) return be("当前没有违规警告", "warn");
+    if (
+      !(await askConfirm("确定一键清除全部违规警告吗？清除后会自动上传到仓库。", {
+        title: "清除违规警告",
+        okText: "一键清除",
+        danger: !0,
+      }))
+    )
+      return;
+    var oldWarnings = b.warnings;
+    b.warnings = [];
+    b.updatedAt = new Date().toISOString();
+    window.ORGANIZATION_DATA = h;
+    tt();
+    be("已清除全部违规警告，正在上传至仓库...");
+    try {
+      await Fe();
+      be("已清除全部违规警告并已上传至仓库");
+    } catch (err) {
+      b.warnings = oldWarnings;
+      tt();
+      be("清除违规警告失败：" + (err && err.message ? err.message : err), "error");
+    }
+  }
+  function orgAnnouncements() {
+    return b && Array.isArray(b.announcements) ? b.announcements : [];
+  }
+  function renderAnnouncements() {
+    var e = document.getElementById("announcementList"),
+      t = document.getElementById("announcementEmpty"),
+      n = document.getElementById("announcementForm"),
+      a = orgAnnouncements();
+    e.textContent = "";
+    a.forEach(function (t) {
+      var n = we("article", "announcement-item"),
+        r = we("div", "announcement-head");
+      r.appendChild(we("h3", "", t.title || "组织公告"));
+      if (He()) {
+        var i = we("button", "btn review-reject announcement-delete", "删除");
+        i.type = "button";
+        i.addEventListener("click", function () {
+          deleteAnnouncement(t);
+        });
+        r.appendChild(i);
+      }
+      n.appendChild(r);
+      n.appendChild(we("div", "announcement-meta", (t.author ? "发布人：" + t.author + " · " : "") + Ee(t.createdAt)));
+      n.appendChild(we("p", "announcement-content", t.content || ""));
+      e.appendChild(n);
+    });
+    t.hidden = a.length > 0;
+    n.hidden = !He();
+  }
+  function openAnnouncements(e) {
+    if (!E || !b) return be("请先登录", "error");
+    if (e && !orgAnnouncements().length) return;
+    renderAnnouncements();
+    document.getElementById("announcementModal").hidden = !1;
+  }
+  async function deleteAnnouncement(e) {
+    if (!He()) return be("只有管理员可以删除公告", "error");
+    if (
+      !(await askConfirm("确定删除公告“" + (e.title || "组织公告") + "”吗？删除后会自动上传到仓库。", {
+        title: "删除公告",
+        okText: "删除",
+        danger: !0,
+      }))
+    )
+      return;
+    var t = orgAnnouncements(),
+      n = t.indexOf(e);
+    if (-1 === n) return;
+    t.splice(n, 1);
+    b.updatedAt = new Date().toISOString();
+    window.ORGANIZATION_DATA = h;
+    renderAnnouncements();
+    be("已删除公告，正在上传至仓库...");
+    try {
+      await Fe();
+      be("已删除公告并已上传至仓库");
+    } catch (err) {
+      t.splice(n, 0, e);
+      renderAnnouncements();
+      be("删除公告失败：" + (err && err.message ? err.message : err), "error");
+    }
   }
   function nt() {
     var e = document.getElementById("orgDirectoryList"),
@@ -1703,7 +1794,8 @@
           })(t, n);
         });
         ((document.getElementById("loginPassword").value = ""),
-          be("登录成功：" + i.label + " · " + i.orgName, "success"));
+          be("登录成功：" + i.label + " · " + i.orgName, "success"),
+          E && b && openAnnouncements(!0));
       } catch (e) {
         be(e && e.message ? e.message : String(e), "error");
       }
@@ -2569,6 +2661,49 @@
     }),
     document.getElementById("confirmModal").addEventListener("click", function (e) {
       e.target === this && closeConfirm(!1);
+    }),
+    document.getElementById("clearWarningsBtn").addEventListener("click", clearWarnings),
+    document.getElementById("announcementBtn").addEventListener("click", function () {
+      openAnnouncements(!1);
+    }),
+    document.getElementById("announcementClose").addEventListener("click", function () {
+      document.getElementById("announcementModal").hidden = !0;
+    }),
+    document.getElementById("announcementForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (!He()) return be("只有管理员可以发布公告", "error");
+      var t = document.getElementById("announcementTitle").value.trim(),
+        n = document.getElementById("announcementContent").value.trim();
+      if (!n) return be("请填写公告内容", "error");
+      if (t.length > 100) return be("公告标题不能超过 100 字", "error");
+      if (n.length > 5000) return be("公告内容不能超过 5000 字", "error");
+      var r = new Date().toISOString(),
+        i = {
+          id: "A-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+          title: t || "组织公告",
+          content: n,
+          createdAt: r,
+          author: E.name,
+        };
+      b.announcements = orgAnnouncements();
+      b.announcements.unshift(i);
+      b.updatedAt = r;
+      window.ORGANIZATION_DATA = h;
+      document.getElementById("announcementTitle").value = "";
+      document.getElementById("announcementContent").value = "";
+      renderAnnouncements();
+      be("公告已发布，正在上传至仓库...");
+      try {
+        await Fe();
+        be("公告已发布并已上传至仓库");
+      } catch (err) {
+        var a = b.announcements.indexOf(i);
+        -1 !== a && b.announcements.splice(a, 1);
+        document.getElementById("announcementTitle").value = t;
+        document.getElementById("announcementContent").value = n;
+        renderAnnouncements();
+        be("公告发布失败：" + (err && err.message ? err.message : err), "error");
+      }
     }),
     Ct("dark"),
     Array.prototype.forEach.call(document.querySelectorAll("input[type=password]"), function (e) {

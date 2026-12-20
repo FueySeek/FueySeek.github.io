@@ -11,7 +11,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141413'/%3E%3Cpath d='M16 20h32M16 32h22M16 44h28' fill='none' stroke='%239ab7c8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='32' r='6' fill='%23e6b76f'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="css/style.css?v=20261220-3" />
+    <link rel="stylesheet" href="css/style.css?v=20261220-4" />
   </head>
   <body>
     <header>
@@ -119,11 +119,13 @@
         <button id="addBtn" class="btn" type="button">添加报名</button>
         <button id="downloadBtn" class="btn" type="button" hidden>下载数据</button>
         <button id="uploadBtn" class="btn" type="button" hidden>上传至仓库</button>
+        <button id="announcementBtn" class="btn" type="button">组织公告</button>
       </div>
       <section id="warningPanel" class="warning-panel" hidden>
         <div class="warning-head">
           <h2>违规警告</h2>
           <span id="warningCount" class="pill bad">0</span>
+          <button id="clearWarningsBtn" class="btn review-reject" type="button">一键清除违规记录</button>
         </div>
         <div id="warningList" class="warning-list"></div>
         <p id="warningEmpty" class="warning-empty">暂无违规警告</p>
@@ -430,6 +432,34 @@
         </form>
       </div>
     </div>
+    <div class="modal-backdrop" id="announcementModal" hidden>
+      <div class="modal rules-modal">
+        <h2>组织公告</h2>
+        <p class="rules-note">登录后会自动弹出最新公告，在这里可以查看全部历史公告。管理员可以发布或删除公告。</p>
+        <h3 class="section-title">历史公告</h3>
+        <div id="announcementList" class="announcement-list"></div>
+        <p id="announcementEmpty" class="panel-empty" hidden>暂无公告</p>
+        <form id="announcementForm" novalidate>
+          <h3 class="section-title">发布公告</h3>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="announcementTitle">公告标题</label>
+              <input id="announcementTitle" type="text" maxlength="100" autocomplete="off" placeholder="例如：本周活动安排" />
+            </div>
+            <div class="form-field">
+              <label for="announcementContent">公告内容</label>
+              <textarea id="announcementContent" maxlength="5000" placeholder="填写要通知组织成员的公告内容"></textarea>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button id="announcementSubmitBtn" class="btn primary" type="submit">发布公告</button>
+          </div>
+        </form>
+        <div class="modal-actions">
+          <button id="announcementClose" class="btn" type="button">关闭</button>
+        </div>
+      </div>
+    </div>
     <div class="modal-backdrop" id="confirmModal" hidden>
       <div class="modal small">
         <h2 id="confirmTitle">确认操作</h2>
@@ -441,11 +471,11 @@
       </div>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="js/md5.js?v=20261220-3"></script>
-    <script src="js/select.js?v=20261220-3"></script>
-    <script src="js/security.js?v=20261220-3"></script>
-    <script src="js/config.js?v=20261220-3"></script>
-    <script src="js/github.js?v=20261220-3"></script>
-    <script src="js/app.js?v=20261220-3"></script>
+    <script src="js/md5.js?v=20261220-4"></script>
+    <script src="js/select.js?v=20261220-4"></script>
+    <script src="js/security.js?v=20261220-4"></script>
+    <script src="js/config.js?v=20261220-4"></script>
+    <script src="js/github.js?v=20261220-4"></script>
+    <script src="js/app.js?v=20261220-4"></script>
   </body>
 </html>
