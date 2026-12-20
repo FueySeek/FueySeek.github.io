@@ -24,6 +24,7 @@
     I = { tab: "programs", status: "" },
     A = "program",
     editTarget = null,
+    confirmResolver = null,
     N = Promise.resolve(),
     B = null,
     C = !1,
@@ -521,6 +522,31 @@
       t
     );
   }
+  function askConfirm(e, t) {
+    var n = document.getElementById("confirmModal"),
+      r = document.getElementById("confirmMessage"),
+      i = document.getElementById("confirmTitle"),
+      a = document.getElementById("confirmOkBtn"),
+      o = document.getElementById("confirmCancelBtn");
+    return new Promise(function (s) {
+      (confirmResolver = s),
+        (i.textContent = (t && t.title) || "确认操作"),
+        (r.textContent = e || "确认操作？"),
+        (a.textContent = (t && t.okText) || "确定"),
+        (a.className = "btn " + (t && t.danger ? "review-reject" : "primary")),
+        (o.textContent = (t && t.cancelText) || "取消"),
+        (n.hidden = !1),
+        setTimeout(function () {
+          o.focus();
+        }, 0);
+    });
+  }
+  function closeConfirm(e) {
+    var t = document.getElementById("confirmModal");
+    t.hidden = !0;
+    var n = confirmResolver;
+    (confirmResolver = null), n && n(e);
+  }
   function editEntry(e, t) {
     if (!He()) return be("只有管理员可以编辑名单", "error");
     A = "program" === t ? "program" : "submission";
@@ -564,13 +590,20 @@
       i.focus();
     }, 0);
   }
-  function deleteEntry(e, t) {
+  async function deleteEntry(e, t) {
     if (!He()) return be("只有管理员可以删除名单", "error");
     var n = "program" === t ? "programs" : "submissions";
     if (!b || !Array.isArray(b[n])) return;
     var r = b[n].indexOf(e);
     if (-1 === r) return;
-    if (!window.confirm("确定删除“" + (e.title || e.topic || "未命名") + "”吗？删除后会自动上传到仓库。")) return;
+    if (
+      !(await askConfirm("确定删除“" + (e.title || e.topic || "未命名") + "”吗？删除后会自动上传到仓库。", {
+        title: "删除名单",
+        okText: "删除",
+        danger: !0,
+      }))
+    )
+      return;
     b[n].splice(r, 1);
     b.updatedAt = new Date().toISOString();
     window.ORGANIZATION_DATA = h;
@@ -1220,7 +1253,13 @@
               o.addEventListener("click", function () {
                 !(async function (e) {
                   if (Ze() && b.repoVerified) {
-                    if (window.confirm("确定从组织“" + b.name + "”删除用户“" + e + "”吗？")) {
+                    if (
+                      await askConfirm("确定从组织“" + b.name + "”删除用户“" + e + "”吗？", {
+                        title: "删除用户",
+                        okText: "删除",
+                        danger: !0,
+                      })
+                    ) {
                       var t = (b.members || []).findIndex(function (t) {
                         return t.name === e;
                       });
@@ -1384,7 +1423,11 @@
                 var t = xe(e);
                 if (t) {
                   if (
-                    window.confirm("确定删除组织“" + e + "”吗？该组织的独立仓库数据和成员数据也会删除，且无法恢复。")
+                    await askConfirm("确定删除组织“" + e + "”吗？该组织的独立仓库数据和成员数据也会删除，且无法恢复。", {
+                      title: "删除组织",
+                      okText: "删除",
+                      danger: !0,
+                    })
                   ) {
                     var n = JSON.stringify(c),
                       a = h[e] || null,
@@ -2108,7 +2151,15 @@
               try {
                 await Fe();
                 be((wasEdit ? "已修改 " : "已添加 ") + y + " 并已上传至仓库");
-                wasEdit || (window.confirm("报名已完成并上传至仓库。是否退出当前登录账号？") && ft());
+                if (
+                  !wasEdit &&
+                  (await askConfirm("报名已完成并上传至仓库。是否退出当前登录账号？", {
+                    title: "上传成功",
+                    okText: "退出登录",
+                    cancelText: "留在当前页",
+                  }))
+                )
+                  ft();
               } catch (e) {
                 be((wasEdit ? "已修改 " : "已添加 ") + y + "，但上传失败：" + (e && e.message ? e.message : e), "error");
               }
@@ -2499,15 +2550,25 @@
       } else be("当前账户没有主策略管理权限", "error");
     }),
     document.addEventListener("keydown", function (e) {
-      "ESCAPE" === String(e.key || "").toUpperCase() &&
-        (Array.prototype.forEach.call(document.querySelectorAll(".modal-backdrop"), function (e) {
-          e !== se && (e.hidden = !0);
-        }),
+      if ("ESCAPE" !== String(e.key || "").toUpperCase()) return;
+      if (!document.getElementById("confirmModal").hidden) return closeConfirm(!1);
+      (Array.prototype.forEach.call(document.querySelectorAll(".modal-backdrop"), function (e) {
+        e !== se && (e.hidden = !0);
+      }),
         (ie.hidden = !0),
         (ae.hidden = !0));
     }),
     document.addEventListener("studio-security-blocked", function () {
       be("开发者工具与右键菜单已被禁用", "warn", 2200);
+    }),
+    document.getElementById("confirmOkBtn").addEventListener("click", function () {
+      closeConfirm(!0);
+    }),
+    document.getElementById("confirmCancelBtn").addEventListener("click", function () {
+      closeConfirm(!1);
+    }),
+    document.getElementById("confirmModal").addEventListener("click", function (e) {
+      e.target === this && closeConfirm(!1);
     }),
     Ct("dark"),
     Array.prototype.forEach.call(document.querySelectorAll("input[type=password]"), function (e) {
