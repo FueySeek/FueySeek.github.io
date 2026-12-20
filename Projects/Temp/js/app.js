@@ -1188,15 +1188,9 @@
       (document.getElementById("agreementPanel").hidden = !t),
       (document.getElementById("rulesPanel").hidden = t));
   }
-  function Ct(e, t) {
-    if (
-      (document.documentElement.setAttribute("data-theme", e),
-      document.getElementById("themeToggle").setAttribute("aria-label", "dark" === e ? "切换浅色模式" : "切换深色模式"),
-      t)
-    )
-      try {
-        localStorage.setItem(o, e);
-      } catch (e) {}
+  function Ct(e) {
+    document.documentElement.setAttribute("data-theme", e);
+    document.getElementById("themeToggle").setAttribute("aria-label", "dark" === e ? "切换浅色模式" : "切换深色模式");
   }
   function Ot() {
     if (((le.textContent = ""), b && Ze() && b.repoVerified)) {
@@ -1555,7 +1549,7 @@
     }
   }
   (document.getElementById("themeToggle").addEventListener("click", function () {
-    Ct("dark" === document.documentElement.getAttribute("data-theme") ? "light" : "dark", !0);
+    Ct("dark" === document.documentElement.getAttribute("data-theme") ? "light" : "dark");
   }),
     document.getElementById("rulesBtn").addEventListener("click", function () {
       (Nt(), Bt("agreement"), (oe.hidden = !1));
@@ -2515,16 +2509,7 @@
     document.addEventListener("studio-security-blocked", function () {
       be("开发者工具与右键菜单已被禁用", "warn", 2200);
     }),
-    Ct(
-      (function () {
-        try {
-          var e = localStorage.getItem(o);
-          if ("light" === e || "dark" === e) return e;
-        } catch (e) {}
-        return "dark";
-      })(),
-      !1,
-    ),
+    Ct("dark"),
     Array.prototype.forEach.call(document.querySelectorAll("input[type=password]"), function (e) {
       if (!e._toggleWired) {
         var t = we("div", "password-wrap");
