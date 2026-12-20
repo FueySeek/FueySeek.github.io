@@ -23,6 +23,7 @@
     b = null,
     I = { tab: "programs", status: "" },
     A = "program",
+    editTarget = null,
     N = Promise.resolve(),
     B = null,
     C = !1,
@@ -520,6 +521,88 @@
       t
     );
   }
+  function editEntry(e, t) {
+    if (!He()) return be("只有管理员可以编辑名单", "error");
+    A = "program" === t ? "program" : "submission";
+    editTarget = e;
+    M.textContent = "program" === A ? "编辑报名" : "编辑投稿";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-program-field]"), function (e) {
+      e.hidden = "program" !== A;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-submission-field]"), function (e) {
+      e.hidden = "submission" !== A;
+    });
+    document.getElementById("addForm").reset();
+    document.getElementById("addTitle").value = "program" === A ? e.title || "" : "";
+    document.getElementById("addTopic").value = "submission" === A ? e.topic || "" : "";
+    document.getElementById("addCategory").value = "submission" === A ? e.category || "" : "";
+    document.getElementById("addContent").value = e.content || "";
+    document.getElementById("addTransition").value = "program" === A ? e.transition || "" : "";
+    document.getElementById("addRemark").value = "program" === A ? e.remark || "" : "";
+    document.getElementById("originalConfirm").checked = !0;
+    P.textContent = "";
+    var n = String(("program" === A ? e.name || e.applicant : e.applicant) || "")
+      .split("、")
+      .map(function (e) {
+        return e.trim();
+      })
+      .filter(Boolean);
+    n.length || n.push("");
+    n.forEach(function (e) {
+      var t = ut();
+      t.querySelector(".performer-name").value = e;
+      P.appendChild(t);
+    });
+    z.textContent = "";
+    var r = Array.isArray(e.musicList) && e.musicList.length ? e.musicList : e.music ? [e.music] : [""];
+    r.forEach(function (e) {
+      z.appendChild(mt(e));
+    });
+    D.hidden = !1;
+    var i = document.getElementById("program" === A ? "addTitle" : "addTopic");
+    setTimeout(function () {
+      i.focus();
+    }, 0);
+  }
+  function deleteEntry(e, t) {
+    if (!He()) return be("只有管理员可以删除名单", "error");
+    var n = "program" === t ? "programs" : "submissions";
+    if (!b || !Array.isArray(b[n])) return;
+    var r = b[n].indexOf(e);
+    if (-1 === r) return;
+    if (!window.confirm("确定删除“" + (e.title || e.topic || "未命名") + "”吗？删除后会自动上传到仓库。")) return;
+    b[n].splice(r, 1);
+    b.updatedAt = new Date().toISOString();
+    window.ORGANIZATION_DATA = h;
+    Ue();
+    We();
+    Ye();
+    be("已删除 " + (e.no || "") + "，正在上传至仓库...");
+    Fe()
+      .then(function () {
+        be("已删除 " + (e.no || "") + " 并已上传至仓库");
+      })
+      .catch(function (e) {
+        be("已删除，但上传失败：" + (e && e.message ? e.message : e), "error");
+      });
+  }
+  function entryAdminActions(e, t) {
+    if (!He()) return null;
+    var n = we("div", "card-admin-actions"),
+      r = we("button", "btn", "编辑"),
+      i = we("button", "btn review-reject", "删除");
+    r.type = "button";
+    i.type = "button";
+    r.addEventListener("click", function () {
+      editEntry(e, t);
+    });
+    i.addEventListener("click", function () {
+      deleteEntry(e, t);
+    });
+    n.appendChild(r);
+    n.appendChild(i);
+    return n;
+  }
   function Ye() {
     if (!b) return ((x.textContent = ""), (L.hidden = !1), void (L.textContent = "当前账号暂无所属组织"));
     var e = T.value.trim().toLowerCase(),
@@ -550,11 +633,11 @@
                   i.appendChild(Be("提交时间", Ee(e.submittedAt))),
                   t.appendChild(i));
                 var a = Je(e);
-                return (
-                  a && !He() && t.appendChild(we("p", "reason", "审核意见：" + a)),
-                  He() && t.appendChild(Ke(e)),
-                  t
-                );
+                a && !He() && t.appendChild(we("p", "reason", "审核意见：" + a));
+                He() && t.appendChild(Ke(e));
+                var o = entryAdminActions(e, "program");
+                o && t.appendChild(o);
+                return t;
               })(e)
             : (function (e) {
                 var t = we("article", "card"),
@@ -573,11 +656,11 @@
                   t.appendChild(i),
                   e.content && t.appendChild(we("p", "submission-content", e.content)));
                 var a = Je(e);
-                return (
-                  a && !He() && t.appendChild(we("p", "reason", "审核意见：" + a)),
-                  He() && t.appendChild(Ke(e)),
-                  t
-                );
+                a && !He() && t.appendChild(we("p", "reason", "审核意见：" + a));
+                He() && t.appendChild(Ke(e));
+                var o = entryAdminActions(e, "submission");
+                o && t.appendChild(o);
+                return t;
               })(e),
         );
       }),
@@ -1788,6 +1871,7 @@
       if (E && b)
         if ("preview" !== E.role)
           if (b.repoVerified) {
+            editTarget = null;
             var e;
             ((e = "submissions" === I.tab ? "submission" : "program"),
               (A = "submission" === e ? "submission" : "program"),
@@ -1812,6 +1896,7 @@
       else be("请先登录后再添加内容", "error");
     }),
     document.getElementById("addCancel").addEventListener("click", function () {
+      editTarget = null;
       D.hidden = !0;
     }),
     document.getElementById("addMusicBtn").addEventListener("click", function () {
@@ -1948,10 +2033,30 @@
               );
             })(l);
             if (g.ok) {
-              var f = g.names.join("、"),
+              var wasEdit = Boolean(editTarget),
+                f = g.names.join("、"),
                 v = new Date().toISOString(),
                 y = "";
-              if ("program" === t) {
+              if (editTarget) {
+                if ("program" === t) {
+                  (editTarget.applicant = f),
+                    (editTarget.title = n),
+                    (editTarget.content = a),
+                    (editTarget.transition = o),
+                    (editTarget.name = f),
+                    (editTarget.music = s.join("、")),
+                    (editTarget.musicList = s),
+                    (editTarget.remark = d),
+                    (editTarget.originalConfirmed = !0);
+                } else {
+                  (editTarget.applicant = f),
+                    (editTarget.topic = r),
+                    (editTarget.category = i),
+                    (editTarget.content = a),
+                    (editTarget.originalConfirmed = !0);
+                }
+                y = editTarget.no || "";
+              } else if ("program" === t) {
                 b.programs = b.programs || [];
                 var w = -1;
                 b.programs.forEach(function (e) {
@@ -1998,19 +2103,20 @@
                     reviewComment: "",
                   }));
               }
+              editTarget = null;
               ((b.updatedAt = v),
                 (window.ORGANIZATION_DATA = h),
                 (D.hidden = !0),
                 (T.value = ""),
                 Ue(),
                 Xe("program" === t ? "programs" : "submissions"),
-                be("已添加 " + y + "，正在上传至仓库..."));
+                be((wasEdit ? "已修改 " : "已添加 ") + y + "，正在上传至仓库..."));
               try {
-                (await Fe(),
-                  be("已添加 " + y + " 并已上传至仓库"),
-                  window.confirm("报名已完成并上传至仓库。是否退出当前登录账号？") && ft());
+                await Fe();
+                be((wasEdit ? "已修改 " : "已添加 ") + y + " 并已上传至仓库");
+                wasEdit || (window.confirm("报名已完成并上传至仓库。是否退出当前登录账号？") && ft());
               } catch (e) {
-                be("已添加 " + y + "，但上传失败：" + (e && e.message ? e.message : e), "error");
+                be((wasEdit ? "已修改 " : "已添加 ") + y + "，但上传失败：" + (e && e.message ? e.message : e), "error");
               }
             } else be(g.message, "error", 3600);
           } else be("请填写投稿主题和内容", "error");
