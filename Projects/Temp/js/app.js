@@ -3,7 +3,7 @@
     t = window.MAIN_CONFIG.repo,
     n = window.MAIN_CONFIG.token,
     r = e + "/" + t,
-    i = n,
+    i = n || (window.MAIN_CONFIG.apiBase ? "proxy" : ""),
     a = "main",
     o = "studio-theme",
     d = "js/data/organizational_list.js",
@@ -215,7 +215,6 @@
       (e.githubOwner = t.githubOwner || ""),
       (e.repoName = t.repoName || ""),
       (e.githubToken = t.githubToken || ""),
-      (e.managementLink = t.managementLink || ""),
       (e.purpose = t.purpose || e.purpose),
       e
     );
@@ -301,7 +300,6 @@
       githubOwner: "",
       repoName: "",
       githubToken: "",
-      managementLink: "",
       reviewText: "",
       members: [],
       pendingMembers: [],
@@ -630,12 +628,7 @@
         (r.appendChild(we("span", "", "管理员：" + (t.adminName || "未填写"))),
           r.appendChild(we("span", "", t.repoVerified ? "独立仓库已连接" : "等待管理员配置独立仓库")),
           n.appendChild(r));
-        var i = we("div", "item-actions");
-        if (t.repoVerified && t.managementLink) {
-          var a = we("a", "btn primary", "文件管理");
-          ((a.href = t.managementLink), (a.target = "_blank"), (a.rel = "noopener noreferrer"), i.appendChild(a));
-        } else i.appendChild(we("span", "hint", "尚未配置组织仓库，暂未生成文件管理链接"));
-        (n.appendChild(i), e.appendChild(n));
+        e.appendChild(n);
       }),
       (t.hidden = n.length > 0));
   }
@@ -1019,7 +1012,6 @@
           githubOwner: "",
           repoName: "",
           githubToken: "",
-          managementLink: "",
           reviewNote: s,
           reviewText: "",
           createdAt: a.createdAt,
@@ -2169,16 +2161,7 @@
                 (b.repoName = n),
                 (b.githubToken = o),
                 (b.repoVerified = !0),
-                (b.reviewText = Ge(b)),
-                (b.managementLink =
-                  "https://github.com/" +
-                  t +
-                  "/" +
-                  n +
-                  "/blob/" +
-                  encodeURIComponent(u) +
-                  "/" +
-                  m.encodePath(Se(b.name))));
+                (b.reviewText = Ge(b)));
               var p = t + "/" + n;
               await m.writeFile(p, o, Se(b.name), Me(b), "配置组织数据仓库");
               var g = c.organizations.findIndex(function (e) {
@@ -2196,7 +2179,6 @@
                   githubOwner: t,
                   repoName: n,
                   githubToken: o,
-                  managementLink: b.managementLink,
                   createdAt: f.createdAt || b.createdAt,
                   approvedAt: f.approvedAt || new Date().toISOString(),
                 }),
@@ -2208,7 +2190,7 @@
                 try {
                   await m.deleteFile(r, i, Se(b.name), "移除已迁移的组织数据");
                 } catch (e) {}
-              ((se.hidden = !0), rt(), be("仓库验证成功，组织列表已添加文件管理链接", "success"));
+              ((se.hidden = !0), rt(), be("仓库验证成功", "success"));
             } catch (e) {
               (Object.keys(b).forEach(function (e) {
                 delete b[e];
@@ -2369,11 +2351,9 @@
                     githubOwner: d.githubOwner || "",
                     repoName: d.repoName || "",
                     githubToken: "",
-                    managementLink: d.managementLink || "",
                     createdAt: d.createdAt || b.createdAt,
                     approvedAt: d.approvedAt || new Date().toISOString(),
                   }),
-                    (b.managementLink = c.organizations[e].managementLink),
                     (f = f.map(function (e) {
                       return e === t ? n : e;
                     })),

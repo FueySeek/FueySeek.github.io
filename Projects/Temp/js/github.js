@@ -1,4 +1,10 @@
 !(function () {
+  var API_BASE = (window.MAIN_CONFIG && window.MAIN_CONFIG.apiBase) || "https://api.github.com";
+  var RAW_BASE =
+    (window.MAIN_CONFIG && window.MAIN_CONFIG.rawBase) ||
+    (window.MAIN_CONFIG && window.MAIN_CONFIG.apiBase
+      ? window.MAIN_CONFIG.apiBase.replace(/\/+$/, "") + "/raw"
+      : "https://raw.githubusercontent.com");
   function t(t, e) {
     var r = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
     return (t && (r.Authorization = "Bearer " + t), e && (r["Content-Type"] = "application/json"), r);
@@ -17,7 +23,7 @@
   }
   window.StudioGitHub = {
     readFile: async function (a, o, n, s) {
-      var i = "https://api.github.com/repos/" + a + "/contents/" + e(n) + "?t=" + Date.now();
+      var i = API_BASE + "/repos/" + a + "/contents/" + e(n) + "?t=" + Date.now();
       s && (i += "&ref=" + encodeURIComponent(s));
       var c = await fetch(i, { headers: t(o), cache: "no-store" });
       if (404 === c.status) return null;
@@ -30,7 +36,8 @@
     },
     rawFile: async function (t, r, a, o) {
       var n =
-          "https://raw.githubusercontent.com/" +
+          RAW_BASE +
+          "/" +
           t +
           "/" +
           encodeURIComponent(a || "main") +
@@ -47,7 +54,7 @@
     writeFile: async function (a, o, n, s, i) {
       if (!o) throw new Error("缺少 GitHub Token");
       for (
-        var c = "https://api.github.com/repos/" + a + "/contents/" + e(n),
+        var c = API_BASE + "/repos/" + a + "/contents/" + e(n),
           h = new TextEncoder().encode(s),
           w = "",
           u = 0;
@@ -77,7 +84,7 @@
     },
     deleteFile: async function (a, o, n, s) {
       if (!o) throw new Error("缺少 GitHub Token");
-      var i = "https://api.github.com/repos/" + a + "/contents/" + e(n),
+      var i = API_BASE + "/repos/" + a + "/contents/" + e(n),
         c = await fetch(i, { headers: t(o), cache: "no-store" });
       if (404 === c.status) return !1;
       if (!c.ok) throw new Error("读取组织仓库失败：" + c.status + " " + (await r(c)));
@@ -91,7 +98,7 @@
       return !0;
     },
     repoInfo: async function (e, a) {
-      var o = await fetch("https://api.github.com/repos/" + e, { headers: t(a), cache: "no-store" });
+      var o = await fetch(API_BASE + "/repos/" + e, { headers: t(a), cache: "no-store" });
       if (404 === o.status) throw new Error("仓库不存在或当前令牌无权访问");
       if (401 === o.status || 403 === o.status) throw new Error("GitHub Token 无效或没有仓库权限");
       if (!o.ok) throw new Error("检查仓库失败：" + o.status + " " + (await r(o)));
