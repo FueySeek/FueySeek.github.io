@@ -41,13 +41,6 @@ window.__OTHER_DATA__ = {
                 en: "Fuey Mini Browser"
             },
             url: "https://fueyseek.github.io/Fuey-Mini-Browser"
-        },
-        {
-            name: {
-                zh: "报名工具",
-                en: "Registration Tool"
-            },
-            url: "https://fueyseek.github.io/Projects/Temp"
         }
     ]
 };
